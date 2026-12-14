@@ -1,0 +1,13 @@
+NOTICE
+======
+
+This repository contains public technical documentation, verified benchmark tables,
+figures, and issue templates for the sSAM inference framework.
+
+1. The MIT License in LICENSE applies exclusively to the text, markdown documentation,
+   and template files published in this repository.
+2. Compiled black-box evaluation binaries (Linux wheels and offline verification images)
+   are NOT included in this repository and, when distributed separately upon request,
+   are governed by separate non-redistribution evaluation terms.
+3. All model names and hardware trademarks referenced in benchmarks (including NVIDIA,
+   Qwen, PyTorch, Hugging Face, and vLLM) belong to their respective owners.

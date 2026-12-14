@@ -1,0 +1,41 @@
+name: Black-Box Evaluation Kit Request
+description: Request the audited offline black-box wheel or CPU verification image for independent testing on your own GPUs.
+title: "[Eval Request] "
+labels: ["evaluation", "black-box"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for your interest in independently evaluating **sSAM v0.2.1**!
+        All evaluation kits run 100% offline with zero telemetry. You may also email **mtj5576@gmail.com** directly.
+  - type: input
+    id: affiliation
+    attributes:
+      label: Affiliation / Research Group / Team
+      placeholder: e.g., University ML Systems Lab / Inference Team
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Contact Email
+      placeholder: name@organization.org
+    validations:
+      required: true
+  - type: checkboxes
+    id: artifacts
+    attributes:
+      label: Requested Artifacts
+      options:
+        - label: Linux x86_64 Wheel — Python 3.11 (cp311)
+        - label: Linux x86_64 Wheel — Python 3.12 (cp312)
+        - label: Linux x86_64 Wheel — Python 3.13 (cp313)
+        - label: Air-Gapped CPU Self-Verification Docker Image (0.2.1-cpu)
+  - type: textarea
+    id: environment
+    attributes:
+      label: Target Hardware & Workloads
+      description: Share your GPU model(s), target open-weight LLM(s), and benchmark scenarios (e.g., long-context prefill, recall, speculative decoding, continuous batching).
+      placeholder: e.g., 1x A100 80GB / H100, Qwen2.5-72B or Llama-3.1-70B, 128K-1M serving
+    validations:
+      required: true

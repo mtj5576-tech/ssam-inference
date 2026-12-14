@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you reference sSAM benchmarks or evaluation results, please cite this repository."
+title: "sSAM: Constant-VRAM Long-Context Inference, Exact Symbolic Recall, and Zero-VRAM Speculative Decoding"
+type: software
+version: "0.2.1"
+date-released: "2026-12-13"
+repository-code: "https://github.com/mtj5576-tech/ssam-inference"
+authors:
+  - name: "sSAM Research"
+    email: "mtj5576@gmail.com"
+keywords:
+  - llm-inference
+  - long-context
+  - kv-cache
+  - speculative-decoding
+  - continuous-batching
+  - neuro-symbolic
+license: MIT

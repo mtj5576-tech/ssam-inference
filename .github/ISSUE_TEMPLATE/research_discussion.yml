@@ -1,0 +1,30 @@
+name: Research Discussion & Benchmark Feedback
+description: Discuss long-context KV compression, symbolic recall, zero-VRAM speculative decoding, or suggest new baselines/benchmarks.
+title: "[Discussion] "
+labels: ["research", "discussion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We welcome technical questions, critiques, baseline suggestions, and collaboration ideas!
+        For private or direct correspondence, email **mtj5576@gmail.com**.
+  - type: dropdown
+    id: topic
+    attributes:
+      label: Topic Area
+      options:
+        - O(1) Ring KV Cache & Long-Context Scaling
+        - Exact Symbolic Recall & Hybrid Semantic-Literal Caching
+        - Zero-VRAM Speculative Decoding & Verification Determinism
+        - Continuous Batching / vLLM V1 / Kernel Integration
+        - New Baseline / Model / Benchmark Suggestion
+        - Other Collaboration
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Share your thoughts, questions, reproduction observations, or proposed benchmark setups.
+    validations:
+      required: true
