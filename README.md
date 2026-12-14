@@ -10,8 +10,10 @@
 [![Speculative Speedup](https://img.shields.io/badge/Zero--VRAM%20Speculative-12.72x%20Bit--Exact-16A34A?style=flat-square)](#3-zero-extra-vram-speculative-decoding-k-sweep)
 [![A100 30B MoE](https://img.shields.io/badge/1x%20A100%2080GB%2030B--A3B%20MoE-4M%20Context%20(4%2C013.6x%20KV)-6D28D9?style=flat-square)](#cross-tier-hardware-scaling)
 [![Black-Box Audit](https://img.shields.io/badge/Offline%20Black--Box%20Audit-5%2F5%20Gates%20PASS-0F766E?style=flat-square)](docs/BLACKBOX_VERIFICATION.md)
+[![Technical Report PDF](https://img.shields.io/badge/Technical%20Report%20v0.2.1-English%20PDF-374151?style=flat-square)](reports/sSAM_Technical_Report_External_v0.2.1_EN.pdf)
 [![Contact](https://img.shields.io/badge/Research%20Contact-mtj5576%40gmail.com-EA580C?style=flat-square)](mailto:mtj5576@gmail.com)
 
+[Technical Report (PDF)](reports/sSAM_Technical_Report_External_v0.2.1_EN.pdf) •
 [A100 72B Dense Spotlight](#spotlight-single-nvidia-a100-80gb--72b-dense-model) •
 [Cross-Tier Benchmarks](docs/BENCHMARK_RESULTS.md) •
 [Architecture](#architecture-at-a-glance) •
