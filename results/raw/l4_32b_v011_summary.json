@@ -1,0 +1,290 @@
+{
+  "run_tag": "Qwen3-32B-bnb-4bit__auto_from_config__20261212_105838",
+  "ssam_version": "0.1.1",
+  "torch_version": "2.14.1+cu130",
+  "transformers_version": "5.24.1",
+  "gpu": {
+    "name": "NVIDIA L4",
+    "total_gib": 22.03,
+    "compute_dtype": "torch.bfloat16"
+  },
+  "model": {
+    "target_id": "unsloth/Qwen3-32B-bnb-4bit",
+    "slug": "Qwen3-32B-bnb-4bit",
+    "load_precision": "auto_from_config",
+    "architectures": [
+      "Qwen3ForCausalLM"
+    ],
+    "num_hidden_layers": 64,
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "max_position_embeddings": 131072,
+    "theoretical_kv_mib_per_1k": 256.0,
+    "base_model_vram_mb": 18322.0
+  },
+  "ring_config": {
+    "sink_size": 4,
+    "window_size": 512,
+    "chunk_size": 256,
+    "max_draft_k": 16
+  },
+  "vram_scaling": [
+    {
+      "seq_len": 2048,
+      "dynamic": {
+        "seq_len": 2048,
+        "oom": false,
+        "error": null,
+        "prefill_sec": 5.455,
+        "kv_mb": 516.0,
+        "peak_vram_mb": 19303.2,
+        "decode_tok_s": 7.23,
+        "physical_len": 2064
+      },
+      "ring_sink": {
+        "seq_len": 2048,
+        "oom": false,
+        "error": null,
+        "prefill_sec": 5.344,
+        "kv_mb": 129.25,
+        "peak_vram_mb": 18940.8,
+        "decode_tok_s": 7.35,
+        "physical_len": 517
+      }
+    },
+    {
+      "seq_len": 4096,
+      "dynamic": {
+        "seq_len": 4096,
+        "oom": false,
+        "error": null,
+        "prefill_sec": 11.654,
+        "kv_mb": 1028.0,
+        "peak_vram_mb": 19812.1,
+        "decode_tok_s": 7.27,
+        "physical_len": 4112
+      },
+      "ring_sink": {
+        "seq_len": 4096,
+        "oom": false,
+        "error": null,
+        "prefill_sec": 10.837,
+        "kv_mb": 129.25,
+        "peak_vram_mb": 18940.8,
+        "decode_tok_s": 7.2,
+        "physical_len": 517
+      }
+    },
+    {
+      "seq_len": 8192,
+      "dynamic": {
+        "seq_len": 8192,
+        "oom": false,
+        "error": null,
+        "prefill_sec": 26.197,
+        "kv_mb": 2052.0,
+        "peak_vram_mb": 20834.5,
+        "decode_tok_s": 7.25,
+        "physical_len": 8208
+      },
+      "ring_sink": {
+        "seq_len": 8192,
+        "oom": false,
+        "error": null,
+        "prefill_sec": 22.064,
+        "kv_mb": 129.25,
+        "peak_vram_mb": 18940.8,
+        "decode_tok_s": 7.33,
+        "physical_len": 517
+      }
+    },
+    {
+      "seq_len": 16384,
+      "dynamic": {
+        "seq_len": 16384,
+        "oom": true,
+        "error": "OOM: CUDA out of memory. Tried to allocate 184.00 MiB. GPU 0 has a total capacity of 22.03 GiB of which 69.12 MiB is free. Including non-PyTorch memory, this process has 21.96 GiB memory in use. Of the allocated memory 21.12 GiB is allocated by PyTorch, and 625.85 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+        "prefill_sec": null,
+        "kv_mb": null,
+        "peak_vram_mb": null,
+        "decode_tok_s": null,
+        "physical_len": null
+      },
+      "ring_sink": {
+        "seq_len": 16384,
+        "oom": false,
+        "error": null,
+        "prefill_sec": 44.971,
+        "kv_mb": 129.25,
+        "peak_vram_mb": 18940.9,
+        "decode_tok_s": 7.27,
+        "physical_len": 517
+      }
+    },
+    {
+      "seq_len": 32768,
+      "dynamic": {
+        "seq_len": 32768,
+        "oom": true,
+        "error": "Skipped after prior OOM",
+        "peak_vram_mb": null,
+        "kv_mb": null,
+        "decode_tok_s": null
+      },
+      "ring_sink": {
+        "seq_len": 32768,
+        "oom": false,
+        "error": null,
+        "prefill_sec": 90.453,
+        "kv_mb": 129.25,
+        "peak_vram_mb": 18941.0,
+        "decode_tok_s": 7.19,
+        "physical_len": 517
+      }
+    },
+    {
+      "seq_len": 65536,
+      "dynamic": {
+        "seq_len": 65536,
+        "oom": true,
+        "error": "Skipped after prior 16K OOM",
+        "peak_vram_mb": null,
+        "kv_mb": null,
+        "decode_tok_s": null
+      },
+      "ring_sink": {
+        "seq_len": 65536,
+        "oom": false,
+        "error": null,
+        "prefill_sec": 176.748,
+        "kv_mb": 129.25,
+        "peak_vram_mb": 18944.8,
+        "decode_tok_s": 7.34,
+        "physical_len": 517
+      }
+    },
+    {
+      "seq_len": 131072,
+      "dynamic": {
+        "seq_len": 131072,
+        "oom": true,
+        "error": "Skipped after prior 16K OOM",
+        "peak_vram_mb": null,
+        "kv_mb": null,
+        "decode_tok_s": null
+      },
+      "ring_sink": {
+        "seq_len": 131072,
+        "oom": false,
+        "error": null,
+        "prefill_sec": 361.842,
+        "kv_mb": 129.25,
+        "peak_vram_mb": 18945.3,
+        "decode_tok_s": 7.37,
+        "physical_len": 517
+      }
+    }
+  ],
+  "long_context_retrieval": [
+    {
+      "task": "uuid_niah",
+      "prompt_tokens": 8162,
+      "physical_window": 516,
+      "expected": "sk-l4-9f8e-7d6c-5b4a-3210-alpha-z9x8",
+      "nosam_hit": false,
+      "nosam_kv_mb": 129.25,
+      "nosam_peak_mb": 18944.4,
+      "nosam_output_preview": "The recorded value is:  ``` s.748914488488484848484848484",
+      "ssam_hit": true,
+      "ssam_overran_filler": false,
+      "ssam_kv_mb": 129.25,
+      "ssam_peak_mb": 19103.4,
+      "ssam_output_preview": "sk-l4-9f8e-7d6c-5b4a-3210-alpha-z9x8 PROD_VAULT_TOKEN_SIG"
+    },
+    {
+      "task": "vartrack_3x",
+      "prompt_tokens": 8102,
+      "physical_window": 516,
+      "expected": "rel-2026-12-prod-9937",
+      "nosam_hit": false,
+      "nosam_kv_mb": 129.25,
+      "nosam_peak_mb": 18944.4,
+      "nosam_output_preview": "The LATEST value of ACTIVE_CLUSTER_RELEASE_ID_01 is 01.06.00.00.00.00.00.0",
+      "ssam_hit": true,
+      "ssam_overran_filler": false,
+      "ssam_kv_mb": 129.25,
+      "ssam_peak_mb": 19103.4,
+      "ssam_output_preview": "rel-2026-12-prod-9937 rel-2026-12-prod-9937 rel-"
+    }
+  ],
+  "speculative_decoding": {
+    "citation_qa": {
+      "ar_tok_s": 6.96,
+      "ar_peak_mb": 18923.2,
+      "greedy_tok_s": 47.66,
+      "greedy_speedup": 6.85,
+      "greedy_mat": 13.57,
+      "greedy_match_vs_ar": 1.0,
+      "greedy_peak_mb": 18931.8,
+      "guard_tok_s": 47.74,
+      "guard_speedup": 6.86,
+      "guard_mat": 13.57,
+      "guard_match_vs_ar": 1.0,
+      "guard_fallbacks": 0,
+      "guard_peak_mb": 19089.1
+    },
+    "code_completion": {
+      "ar_tok_s": 7.07,
+      "ar_peak_mb": 18715.0,
+      "greedy_tok_s": 10.45,
+      "greedy_speedup": 1.48,
+      "greedy_mat": 1.56,
+      "greedy_match_vs_ar": 1.0,
+      "greedy_peak_mb": 18718.0,
+      "guard_tok_s": 10.37,
+      "guard_speedup": 1.47,
+      "guard_mat": 1.56,
+      "guard_match_vs_ar": 1.0,
+      "guard_fallbacks": 0,
+      "guard_peak_mb": 18853.0
+    },
+    "natural_text": {
+      "ar_tok_s": 7.13,
+      "ar_peak_mb": 18636.6,
+      "greedy_tok_s": 7.33,
+      "greedy_speedup": 1.03,
+      "greedy_mat": 1.02,
+      "greedy_match_vs_ar": 0.9375,
+      "greedy_peak_mb": 18638.8,
+      "guard_tok_s": 7.33,
+      "guard_speedup": 1.03,
+      "guard_mat": 1.02,
+      "guard_match_vs_ar": 0.9375,
+      "guard_fallbacks": 0,
+      "guard_peak_mb": 18781.5
+    }
+  },
+  "sam_cpu_diagnostics": {
+    "16384": {
+      "build_ms": 490.1,
+      "states": 16385,
+      "python_heap_kb": 11183.2,
+      "tracemalloc_cur_mb": 9.66,
+      "tracemalloc_peak_mb": 12.9
+    },
+    "32768": {
+      "build_ms": 977.1,
+      "states": 32769,
+      "python_heap_kb": 22385.0,
+      "tracemalloc_cur_mb": 19.35,
+      "tracemalloc_peak_mb": 25.87
+    },
+    "65536": {
+      "build_ms": 1959.4,
+      "states": 65537,
+      "python_heap_kb": 44814.3,
+      "tracemalloc_cur_mb": 38.75,
+      "tracemalloc_peak_mb": 51.86
+    }
+  }
+}

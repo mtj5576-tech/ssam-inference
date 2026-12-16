@@ -1,0 +1,194 @@
+{
+  "cpu_rust_vs_python": {
+    "backend": "rust",
+    "scaling": [
+      {
+        "seq_len": 16384,
+        "python_ms": 34.67,
+        "rust_ms": 0.62,
+        "speedup_x": 56.03,
+        "python_heap_mib": 11.725,
+        "rust_heap_mib": 0.938,
+        "mem_reduction_x": 12.5
+      },
+      {
+        "seq_len": 32768,
+        "python_ms": 64.28,
+        "rust_ms": 1.13,
+        "speedup_x": 56.82,
+        "python_heap_mib": 23.477,
+        "rust_heap_mib": 1.876,
+        "mem_reduction_x": 12.52
+      },
+      {
+        "seq_len": 65536,
+        "python_ms": 130.73,
+        "rust_ms": 2.26,
+        "speedup_x": 57.88,
+        "python_heap_mib": 47.005,
+        "rust_heap_mib": 3.751,
+        "mem_reduction_x": 12.53
+      }
+    ],
+    "multi_tenant_256": {
+      "concurrent_users": 256,
+      "tokens_per_user": 4096,
+      "python_init_ms": 2168.68,
+      "rust_init_ms": 54.18,
+      "init_speedup_x": 40.03,
+      "python_step_256_ms": 26.518,
+      "rust_step_256_ms": 24.664,
+      "step_speedup_x": 1.08,
+      "python_total_heap_mib": 753.29,
+      "rust_total_heap_mib": 122.31,
+      "mem_reduction_x": 6.16
+    }
+  },
+  "gpu_continuous_batching": {
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "model": "Qwen/Qwen2.5-0.5B",
+    "base_model_vram_mb": 959.5,
+    "window_size": 256,
+    "max_new_tokens": 24,
+    "rows": [
+      {
+        "batch_size": 1,
+        "avg_prompt_tokens": 3116,
+        "dynamic": {
+          "oom": false,
+          "elapsed_sec": 1.286,
+          "agg_tok_s": 18.7,
+          "kv_mb": 36.79,
+          "peak_vram_mb": 1144.8
+        },
+        "ssam_continuous_batch": {
+          "oom": false,
+          "elapsed_sec": 1.611,
+          "agg_tok_s": 14.9,
+          "scaling_vs_b1": 1.0,
+          "kv_mb": 3.05,
+          "peak_vram_mb": 1006.9,
+          "sam_total_kb": 233.5,
+          "max_phys_kv_len": 260,
+          "uuid_recall_rate": 1.0,
+          "uuid_hits": "1/1"
+        }
+      },
+      {
+        "batch_size": 4,
+        "avg_prompt_tokens": 3116,
+        "dynamic": {
+          "oom": false,
+          "elapsed_sec": 1.902,
+          "agg_tok_s": 50.5,
+          "kv_mb": 147.14,
+          "peak_vram_mb": 1720.7
+        },
+        "ssam_continuous_batch": {
+          "oom": false,
+          "elapsed_sec": 2.078,
+          "agg_tok_s": 46.2,
+          "scaling_vs_b1": 3.1,
+          "kv_mb": 12.19,
+          "peak_vram_mb": 1144.2,
+          "sam_total_kb": 934.0,
+          "max_phys_kv_len": 260,
+          "uuid_recall_rate": 1.0,
+          "uuid_hits": "4/4"
+        }
+      },
+      {
+        "batch_size": 8,
+        "avg_prompt_tokens": 3116,
+        "dynamic": {
+          "oom": false,
+          "elapsed_sec": 3.472,
+          "agg_tok_s": 55.3,
+          "kv_mb": 294.28,
+          "peak_vram_mb": 2474.7
+        },
+        "ssam_continuous_batch": {
+          "oom": false,
+          "elapsed_sec": 2.781,
+          "agg_tok_s": 69.0,
+          "scaling_vs_b1": 4.63,
+          "kv_mb": 24.38,
+          "peak_vram_mb": 1328.2,
+          "sam_total_kb": 1868.1,
+          "max_phys_kv_len": 260,
+          "uuid_recall_rate": 1.0,
+          "uuid_hits": "8/8"
+        }
+      },
+      {
+        "batch_size": 16,
+        "avg_prompt_tokens": 3116,
+        "dynamic": {
+          "oom": false,
+          "elapsed_sec": 6.629,
+          "agg_tok_s": 57.9,
+          "kv_mb": 588.56,
+          "peak_vram_mb": 3923.9
+        },
+        "ssam_continuous_batch": {
+          "oom": false,
+          "elapsed_sec": 4.299,
+          "agg_tok_s": 89.3,
+          "scaling_vs_b1": 6.0,
+          "kv_mb": 48.75,
+          "peak_vram_mb": 1403.6,
+          "sam_total_kb": 3736.1,
+          "max_phys_kv_len": 260,
+          "uuid_recall_rate": 1.0,
+          "uuid_hits": "16/16"
+        }
+      },
+      {
+        "batch_size": 32,
+        "avg_prompt_tokens": 3116,
+        "dynamic": {
+          "oom": false,
+          "elapsed_sec": 19.97,
+          "agg_tok_s": 38.5,
+          "kv_mb": 1177.12,
+          "peak_vram_mb": 6888.3
+        },
+        "ssam_continuous_batch": {
+          "oom": false,
+          "elapsed_sec": 7.482,
+          "agg_tok_s": 102.6,
+          "scaling_vs_b1": 6.89,
+          "kv_mb": 97.5,
+          "peak_vram_mb": 1554.5,
+          "sam_total_kb": 7472.2,
+          "max_phys_kv_len": 260,
+          "uuid_recall_rate": 1.0,
+          "uuid_hits": "32/32"
+        }
+      },
+      {
+        "batch_size": 64,
+        "avg_prompt_tokens": 3116,
+        "dynamic": {
+          "oom": true,
+          "elapsed_sec": null,
+          "agg_tok_s": null,
+          "kv_mb": null,
+          "peak_vram_mb": null
+        },
+        "ssam_continuous_batch": {
+          "oom": false,
+          "elapsed_sec": 14.338,
+          "agg_tok_s": 107.1,
+          "scaling_vs_b1": 7.19,
+          "kv_mb": 195.0,
+          "peak_vram_mb": 1856.3,
+          "sam_total_kb": 14945.0,
+          "max_phys_kv_len": 260,
+          "uuid_recall_rate": 1.0,
+          "uuid_hits": "64/64"
+        }
+      }
+    ]
+  }
+}

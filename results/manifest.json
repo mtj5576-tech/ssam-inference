@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "release_version": "v0.2.1",
+  "note": "Sanitized raw JSON outputs exported from real-hardware runs. Only internal key labels and opaque wheel reflection fields were renamed/removed; all measured numerical metrics are preserved verbatim.",
+  "runs": [
+    {
+      "id": "a100_72b_dense_2m",
+      "file": "results/raw/a100_72b_int8_v021_summary.json",
+      "hardware": "1x NVIDIA A100-SXM4-80GB (79.25 GiB usable)",
+      "model_hf_id": "Qwen/Qwen2.5-72B-Instruct-GPTQ-Int8",
+      "precision": "GPTQ-Int8 (FP16 compute)",
+      "ring_config": {
+        "sink_size": 4,
+        "window_size": 512,
+        "chunk_size": 256
+      },
+      "rope_handling": "Per-length in-place rotary_emb rebuild (native <=32K, dynamic YaRN 2x..64x up to 2M)",
+      "repeats": 1,
+      "deterministic_seed": "fixed synthetic token stream + greedy argmax"
+    },
+    {
+      "id": "a100_30b_moe_4m",
+      "file": "results/raw/a100_30b_a3b_v02_summary.json",
+      "hardware": "1x NVIDIA A100-SXM4-80GB (79.25 GiB usable)",
+      "model_hf_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "precision": "Pure BF16",
+      "ring_config": {
+        "sink_size": 4,
+        "window_size": 1024,
+        "chunk_size": 1024
+      },
+      "rope_handling": "Per-length in-place rotary_emb rebuild (native <=256K, dynamic YaRN up to 4M)",
+      "repeats": 1,
+      "deterministic_seed": "fixed synthetic token stream + greedy argmax"
+    },
+    {
+      "id": "l4_14b_hardened_blackbox",
+      "file": "results/raw/l4_14b_blackbox_v021_summary.json",
+      "hardware": "1x NVIDIA L4 24GB (22.03 GiB usable)",
+      "model_hf_id": "unsloth/Qwen2.5-14B-Instruct-1M-bnb-4bit",
+      "precision": "4-bit NF4 (BF16 compute)",
+      "ring_config": {
+        "sink_size": 4,
+        "window_size": 256,
+        "chunk_size": 512
+      },
+      "rope_handling": "Native 1M RoPE (no YaRN scaling needed up to 256K)",
+      "wheel_audit_note": "Recorded on the 2-binary hardened cp313 wheel prior to final Round-2 metadata/comment stripping (identical runtime logic; Round-2 Release digests in artifacts/SHA256SUMS.txt).",
+      "repeats": 1
+    },
+    {
+      "id": "l4_32b_4bit_128k",
+      "file": "results/raw/l4_32b_v011_summary.json",
+      "hardware": "1x NVIDIA L4 24GB (22.03 GiB usable)",
+      "model_hf_id": "unsloth/Qwen3-32B-bnb-4bit",
+      "precision": "4-bit NF4 (BF16 compute)",
+      "ring_config": {
+        "sink_size": 4,
+        "window_size": 512,
+        "chunk_size": 256
+      },
+      "repeats": 1
+    },
+    {
+      "id": "l4_7b_bf16_quality_and_sampling",
+      "file": "results/raw/l4_7b_v011_summary.json",
+      "hardware": "1x NVIDIA L4 24GB (22.03 GiB usable)",
+      "model_hf_id": "Qwen/Qwen2.5-7B",
+      "precision": "Pure BF16",
+      "ring_config": {
+        "sink_size": 4,
+        "window_size": 256,
+        "chunk_size": 512
+      },
+      "repeats": 1
+    },
+    {
+      "id": "rtx3060_6gb_local_batch_and_rust",
+      "file": "results/raw/rtx3060_6gb_v02_summary.json",
+      "hardware": "1x NVIDIA GeForce RTX 3060 Laptop GPU (6 GB)",
+      "model_hf_id": "Qwen/Qwen2.5-0.5B",
+      "precision": "Pure BF16",
+      "ring_config": {
+        "sink_size": 4,
+        "window_size": 256,
+        "chunk_size": 256
+      },
+      "repeats": 1
+    }
+  ]
+}

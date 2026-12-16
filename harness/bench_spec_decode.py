@@ -160,7 +160,13 @@ def _token_agreement(ref: List[int], cand: List[int]) -> Dict[str, Any]:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="sSAM black-box fair Ring AR vs speculative K-Sweep benchmark")
     parser.add_argument("--model-path", required=True, help="Local directory containing HuggingFace model weights")
-    parser.add_argument("--k-list", default="4,8,16", help="Comma-separated max_draft_k values to sweep")
+    parser.add_argument(
+        "--k-list",
+        "--k-values",
+        dest="k_list",
+        default="4,8,16",
+        help="Comma-separated max_draft_k values to sweep",
+    )
     parser.add_argument("--max-new-tokens", type=int, default=128, help="Number of tokens to generate")
     parser.add_argument("--sink-size", type=int, default=4, help="Attention sink token count")
     parser.add_argument("--window-size", type=int, default=256, help="Sliding ring window token count")

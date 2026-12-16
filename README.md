@@ -1,13 +1,13 @@
 <div align="center">
 
-# sSAM: Constant-VRAM Long-Context Inference, Exact Symbolic Recall & Zero-VRAM Speculative Decoding
-### sSAM：恒定显存超长上下文推理、精确符号召回与零显存投机解码
+# sSAM: Constant-VRAM Long-Context Inference, Exact Symbolic Recall & Zero-Draft-Model-VRAM Speculative Decoding
+### sSAM：恒定显存超长上下文推理、精确符号召回与零草稿模型显存投机解码
 
-**A Neuro-Symbolic Heterogeneous Inference Framework — Running 72B Dense Models to 2M Context & 12.72x Speculative Speedup on a Single NVIDIA A100 80GB**  
-**面向上下文显存受限场景的神经-符号异构推理加速与显存压缩架构 — 单卡 A100 80GB 驱动 72B 稠密模型稳跑 2M 上下文并实现 12.72 倍零显存投机加速**
+**A Neuro-Symbolic Heterogeneous Inference Framework — Running 72B Dense Models to 2M Context & 12.72x Zero-Draft-Model Speculative Speedup on a Single NVIDIA A100 80GB**  
+**面向上下文显存受限场景的神经-符号异构推理加速与显存压缩架构 — 单卡 A100 80GB 驱动 72B 稠密模型稳跑 2M 上下文并实现 12.72 倍零草稿模型显存投机加速**
 
 [![A100 72B Dense](https://img.shields.io/badge/1x%20A100%2080GB%2072B%20Dense-2M%20Context%20(3%2C934.6x%20KV)-0B5FFF?style=flat-square)](#spotlight-single-nvidia-a100-80gb--72b-dense-model)
-[![Speculative Speedup](https://img.shields.io/badge/Zero--VRAM%20Speculative-12.72x%20Bit--Exact-16A34A?style=flat-square)](#3-zero-extra-vram-speculative-decoding-k-sweep)
+[![Speculative Speedup](https://img.shields.io/badge/Zero--Draft--Model%20Speculative-12.72x%20Bit--Exact-16A34A?style=flat-square)](#3-zero-draft-model-vram-speculative-decoding-k-sweep)
 [![A100 30B MoE](https://img.shields.io/badge/1x%20A100%2080GB%2030B--A3B%20MoE-4M%20Context%20(4%2C013.6x%20KV)-6D28D9?style=flat-square)](#cross-tier-hardware-scaling)
 [![Black-Box Audit](https://img.shields.io/badge/Offline%20Black--Box%20Audit-5%2F5%20Gates%20PASS-0F766E?style=flat-square)](docs/BLACKBOX_VERIFICATION.md)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mtj5576-tech/ssam-inference/blob/main/notebooks/sSAM_v0.2.1_Public_Blackbox_Repro_Colab.ipynb)
@@ -19,6 +19,7 @@
 [One-Click Colab Repro](https://colab.research.google.com/github/mtj5576-tech/ssam-inference/blob/main/notebooks/sSAM_v0.2.1_Public_Blackbox_Repro_Colab.ipynb) •
 [Release v0.2.1 Binaries](https://github.com/mtj5576-tech/ssam-inference/releases/tag/v0.2.1) •
 [Harness Scripts](harness/) •
+[Raw JSON Logs](results/raw/) •
 [A100 72B Dense Spotlight](#spotlight-single-nvidia-a100-80gb--72b-dense-model) •
 [Cross-Tier Benchmarks](docs/BENCHMARK_RESULTS.md) •
 [Architecture](#architecture-at-a-glance) •
@@ -31,7 +32,7 @@
 ---
 
 > **Repository Scope & Direct Black-Box Reproducibility**  
-> This repository publishes the external English Technical Report v0.2.1 ([PDF](reports/sSAM_Technical_Report_External_v0.2.1_EN.pdf)), the audited Round-2 hardened **black-box evaluation artifacts** ([GitHub Release `v0.2.1`](https://github.com/mtj5576-tech/ssam-inference/releases/tag/v0.2.1): Linux `cp311`/`cp312`/`cp313` wheels + read-only offline CPU verification image + `SHA256SUMS.txt`), a zero-Drive **public Google Colab notebook** ([`notebooks/sSAM_v0.2.1_Public_Blackbox_Repro_Colab.ipynb`](notebooks/sSAM_v0.2.1_Public_Blackbox_Repro_Colab.ipynb)), and transparent open-source **evaluation harness scripts** ([`harness/`](harness/)). Core proprietary engine source code is not open-sourced here; every benchmark timer, memory counter, baseline comparison, and recall check is fully inspectable and independently reproducible on your own GPUs and weights. Reach out anytime at **[mtj5576@gmail.com](mailto:mtj5576@gmail.com)**.
+> This repository publishes the external English Technical Report v0.2.1 ([PDF](reports/sSAM_Technical_Report_External_v0.2.1_EN.pdf)), sanitized raw JSON benchmark logs ([`results/raw/`](results/raw/) + [`results/manifest.json`](results/manifest.json) + [`scripts/verify_benchmark_tables.py`](scripts/verify_benchmark_tables.py)), audited Round-2 hardened **black-box evaluation artifacts** ([GitHub Release `v0.2.1`](https://github.com/mtj5576-tech/ssam-inference/releases/tag/v0.2.1): Linux `cp311`/`cp312`/`cp313` wheels + read-only offline CPU verification image + `SHA256SUMS.txt`), a zero-Drive **public Google Colab notebook** ([`notebooks/sSAM_v0.2.1_Public_Blackbox_Repro_Colab.ipynb`](notebooks/sSAM_v0.2.1_Public_Blackbox_Repro_Colab.ipynb)), and transparent open-source **evaluation harness scripts** ([`harness/`](harness/)). Core proprietary engine source code is not open-sourced here; every harness timer, memory counter, baseline comparison, and recall check is inspectable and independently runnable on your own GPUs and weights. Reach out anytime at **[mtj5576@gmail.com](mailto:mtj5576@gmail.com)**.
 
 ---
 
@@ -43,7 +44,7 @@ Modern long-context LLM serving faces a fundamental memory-bandwidth wall: stand
 
 - **Physical $O(1)$ Constant-VRAM KV Cache**: In-place ring-buffer physical eviction bounds GPU KV memory to a fixed window and maintains strictly linear $O(L)$ chunked prefill throughput from 2K to **2M–4M tokens**.
 - **Mathematically Bounded Exact Symbolic Recall**: A linear-time $O(n)$ online symbolic index maintained on host CPU (accelerated via Rust) compensates evicted literal memory with **0 MiB extra GPU VRAM**, applying bounded probability-space compensation with a provable per-step cross-entropy upper bound.
-- **Zero-Extra-VRAM Speculative Decoding**: The same CPU symbolic index proposes multi-token drafts ($K \in \{4, 8, 16\}$) verified in a single GPU forward pass, amortizing weight-loading bandwidth for up to **12.72x bit-exact speedup** on dense 72B models without loading any draft model.
+- **Zero-Draft-Model-VRAM Speculative Decoding**: The same CPU symbolic index proposes multi-token drafts ($K \in \{4, 8, 16\}$) verified in a single GPU forward pass (using only a small temporary KV verification slack of $+0.0$–$5.0\text{ MiB}$, with $0\text{ MiB}$ draft model weights), amortizing weight-loading bandwidth for up to **12.72x bit-exact speedup** on dense 72B models.
 - **Chunked Continuous Batching**: Combines bounded physical KV slots with multi-tenant CPU symbolic tracking to eliminate concurrency OOM walls while outperforming native full-KV throughput and maintaining **100% concurrent exact UUID recall**.
 
 ### Headline Real-Hardware Benchmark Summary
@@ -107,9 +108,9 @@ At **32,768 tokens** (where native `DynamicCache` already OOMs on A100 80GB), sS
 
 ---
 
-### 3. Zero-Extra-VRAM Speculative Decoding K-Sweep
+### 3. Zero-Draft-Model-VRAM Speculative Decoding K-Sweep
 
-Compared against an isomorphic **Fair Ring AR** baseline (`3.71–3.72 tok/s`, identical `4+512` physical geometry), sSAM reuses its CPU suffix index to propose $K \in \{4, 8, 16\}$ draft tokens without loading any auxiliary draft model (requiring only `+1.25 / +2.50 / +5.00 MiB` temporary verification slots and `<1.3 ms` CPU time):
+Compared against an isomorphic **Fair Ring AR** baseline (`3.71–3.72 tok/s`, identical `4+512` physical geometry), sSAM reuses its CPU suffix index to propose $K \in \{4, 8, 16\}$ draft tokens with **0 MiB draft-model VRAM** (requiring only `+1.25 / +2.50 / +5.00 MiB` temporary KV verification slots and `<1.3 ms` CPU time):
 
 | Workload | Fair Ring AR (`tok/s`) | Best Mode (`K=16`) | sSAM Throughput (`tok/s`) | Speedup vs Fair AR | Mean Accepted Tokens (MAT) | Bit-Exact vs AR | Extra Draft Model VRAM |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -176,7 +177,7 @@ Beyond the flagship 72B dense run, sSAM v0.2.1 has been validated end-to-end acr
 To verify that binary hardening and zero-source packaging introduce **zero runtime regression**, we executed the full 4-experiment suite directly against the compiled 2-binary black-box Linux wheel (`cp313`, 0 business `.py` files, strictly 14 public APIs) on a single **NVIDIA L4 24GB** (`22.03 GiB` usable):
 
 - **256K Constant VRAM**: Native hits **CUDA OOM at 64K** (`21.98 GiB`); black-box sSAM runs to **256K** with **+2.26 MiB** VRAM drift (`9,720.4 -> 9,722.7 MiB`), **1,004.4x** KV compression (`48.94 MiB` vs 48.0 GiB), linear **`1,004.7 tok/s`** prefill (**2.31x** faster than native 48K), and **`11.50 tok/s`** steady decode (**1.89x** faster than native 48K).
-- **Zero-VRAM Speculative Decoding**: `citation_qa` reaches **95.80 tok/s (8.53x fast)** and **93.53 tok/s (8.33x strict)**; `code_completion` reaches **55.30 tok/s (4.93x strict)** — all 12 citation/code configurations **100% bit-exact** with **+0.0 MiB** extra VRAM.
+- **Zero-Draft-Model-VRAM Speculative Decoding**: `citation_qa` reaches **95.80 tok/s (8.53x fast)** and **93.53 tok/s (8.33x strict)**; `code_completion` reaches **55.30 tok/s (4.93x strict)** — all 12 citation/code configurations **100% bit-exact** with **+0.0 MiB** extra VRAM over the isomorphic ring baseline.
 - **Continuous Batching (`B=8`)**: Saves **7.59 GiB VRAM** (`10,265.0` vs `18,040.7 MiB`), compresses KV **15.86x** (`390.0` vs `6,184.5 MiB`), beats native throughput (`8.04 vs 7.70 tok/s`, **+4.4%**), and delivers **15/15 (100%)** concurrent UUID recall.
 
 <p align="center">
@@ -236,7 +237,7 @@ To verify that binary hardening and zero-source packaging introduce **zero runti
 
 1. **Physical $O(1)$ Ring KV Cache**: Allocates fixed-size sink and sliding-window tensors once per sequence or slot, eliminating tensor reallocation fragmentation and turning attention prefill cost from $O(L^2)$ into strictly linear $O(L)$.
 2. **Mathematically Bounded Exact Symbolic Recall**: Instead of unconstrained logit heuristics that can corrupt distribution tails, sSAM applies bounded probability-space compensation with a provable per-step cross-entropy upper bound, restoring evicted exact identifiers, latest-value updates, and tokenizer boundary splits with zero extra GPU memory.
-3. **Zero-Extra-VRAM Speculative Decoding**: Reuses the same CPU symbolic state to propose $K$-step continuations verified in one GPU forward pass. Supports both deterministic verification (with optional Strict Guard protection against low-confidence tie-break flips) and mathematically lossless stochastic speculative sampling under full KV.
+3. **Zero-Draft-Model-VRAM Speculative Decoding**: Reuses the same CPU symbolic state to propose $K$-step continuations verified in one GPU forward pass (0 MiB auxiliary draft weights, only small temporary KV verification slack). Supports both deterministic verification (with optional Strict Guard protection against low-confidence tie-break flips) and mathematically lossless stochastic speculative sampling under full KV.
 4. **Drop-In Ecosystem Compatibility**: Requires zero custom CUDA kernels by default, integrates cleanly with Hugging Face `transformers` (`4.48`–`5.40+`) via a compact 14-symbol public API, and includes a standardized vLLM V1 adapter layer.
 
 ---
@@ -262,9 +263,9 @@ Every release artifact passes an automated **Five-Gate Security Audit** before d
 - **Gate 2 (Section Audit)**: `readelf -S` confirms **0 `.debug_*`** and **0 `.comment`** sections across all binaries.
 - **Gate 3 (Symbol Whitelist)**: `nm -D --defined-only` confirms strict module entry-point-only exports with zero internal symbol leakage.
 - **Gate 4 (Static & Reflection Audit)**: Zero leaked internal symbols, variable names, numeric constants, or build paths across static `strings` and live runtime reflection.
-- **Gate 5 (Air-Gapped Container Forensics)**: Single-layer pure-UTC (`Z`) image, non-root `UID 1000`, `0` SUID/SGID binaries, root-owned read-only evaluation directory, 100% `RECORD` SHA256 integrity, passing all 7 automated black-box checks (A–G) under `--network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges:true`.
+- **Gate 5 (Air-Gapped Container Forensics)**: Flattened minimal-layer (2-layer OCI: rootfs + 32 B empty metadata layer) pure-UTC (`Z`) image, non-root `UID 1000`, `0` SUID/SGID binaries, root-owned read-only evaluation directory, 100% `RECORD` SHA256 integrity, passing all 7 automated black-box checks (A–G) under `--network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges:true`.
 
-See [`docs/BLACKBOX_VERIFICATION.md`](docs/BLACKBOX_VERIFICATION.md), [`notebooks/sSAM_v0.2.1_Public_Blackbox_Repro_Colab.ipynb`](notebooks/sSAM_v0.2.1_Public_Blackbox_Repro_Colab.ipynb), [`harness/`](harness/), [`SECURITY.md`](SECURITY.md), [`artifacts/SHA256SUMS.txt`](artifacts/SHA256SUMS.txt), and [GitHub Release `v0.2.1`](https://github.com/mtj5576-tech/ssam-inference/releases/tag/v0.2.1) for direct downloads, one-click Colab reproduction, and SHA256 digests.
+See [`docs/BLACKBOX_VERIFICATION.md`](docs/BLACKBOX_VERIFICATION.md), [`notebooks/sSAM_v0.2.1_Public_Blackbox_Repro_Colab.ipynb`](notebooks/sSAM_v0.2.1_Public_Blackbox_Repro_Colab.ipynb), [`harness/`](harness/), [`results/raw/`](results/raw/), [`scripts/verify_benchmark_tables.py`](scripts/verify_benchmark_tables.py), [`SECURITY.md`](SECURITY.md), [`artifacts/SHA256SUMS.txt`](artifacts/SHA256SUMS.txt), and [GitHub Release `v0.2.1`](https://github.com/mtj5576-tech/ssam-inference/releases/tag/v0.2.1) for direct downloads, raw JSON logs, one-click Colab reproduction, and SHA256 digests.
 
 ---
 

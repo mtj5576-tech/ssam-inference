@@ -1,6 +1,6 @@
 # Complete Cross-Hardware Benchmark Results (sSAM v0.2.1)
 
-All metrics in this document are verified directly against raw JSON benchmark logs collected on real GPUs across three hardware tiers: **NVIDIA A100-SXM4-80GB**, **NVIDIA L4 24GB**, and **NVIDIA GeForce RTX 3060 6GB**.
+All metrics in this document are verified directly against the sanitized raw JSON benchmark logs published in [`results/raw/`](../results/raw/) (with run metadata in [`results/manifest.json`](../results/manifest.json)) collected on real GPUs across three hardware tiers: **NVIDIA A100-SXM4-80GB**, **NVIDIA L4 24GB**, and **NVIDIA GeForce RTX 3060 6GB**. Run `python scripts/verify_benchmark_tables.py` to programmatically cross-check headline figures against the raw JSON logs.
 
 ---
 

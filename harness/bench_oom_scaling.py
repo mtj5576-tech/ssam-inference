@@ -11,8 +11,11 @@ and records Rust index overhead via ssam.benchmark_index_overhead.
 from __future__ import annotations
 
 import argparse
+import copy
 import gc
+import inspect
 import json
+import math
 import os
 import time
 from pathlib import Path
@@ -76,66 +79,118 @@ def _get_rotary_module(model: Any) -> Optional[Any]:
     return getattr(base, "rotary_emb", None)
 
 
-def ensure_rope_capacity_inplace(model: Any, target_seq_len: int) -> Dict[str, Any]:
-    """Extend RoPE/YaRN capacity in-place if target_seq_len exceeds native context."""
+def _snapshot_native_rope(model: Any) -> Dict[str, Any]:
+    """Capture original RoPE configuration once before any per-length sweep."""
     cfg = model.config
     native_max = int(getattr(cfg, "max_position_embeddings", 32768))
-    state: Dict[str, Any] = {
-        "modified": False,
+    rope_params = getattr(cfg, "rope_parameters", None)
+    if isinstance(rope_params, dict) and "rope_theta" in rope_params:
+        native_theta = float(rope_params["rope_theta"])
+    else:
+        native_theta = float(getattr(cfg, "rope_theta", 10000.0))
+    return {
         "native_max_position_embeddings": native_max,
-        "native_rope_scaling": getattr(cfg, "rope_scaling", None),
-        "native_rope_parameters": getattr(cfg, "rope_parameters", None),
+        "native_rope_theta": native_theta,
+        "native_rope_scaling": copy.deepcopy(getattr(cfg, "rope_scaling", None)),
+        "native_rope_parameters": copy.deepcopy(rope_params) if isinstance(rope_params, dict) else None,
+        "active_mode": "native",
+        "active_max_pos": native_max,
+        "active_factor": 1.0,
     }
-    if target_seq_len <= native_max:
-        return state
 
-    factor = max(2.0, float(target_seq_len) / float(max(native_max, 1)))
+
+def _rebuild_rotary_emb_inplace(model: Any) -> Dict[str, Any]:
+    """Re-instantiate base.rotary_emb from model.config so inv_freq, rope_type, and attention_scaling truly update."""
+    base = getattr(model, "model", None) or getattr(model, "transformer", None)
+    if base is None or not hasattr(base, "rotary_emb"):
+        return {"rope_type": "unknown", "attention_scaling": None}
+    rotary_cls = type(base.rotary_emb)
+    dev = next(model.parameters()).device
+    try:
+        new_rotary = rotary_cls(config=model.config, device=dev)
+    except TypeError:
+        new_rotary = rotary_cls(config=model.config)
+    base.rotary_emb = new_rotary.to(dev)
+    actual_type = str(getattr(base.rotary_emb, "rope_type", "unknown"))
+    actual_scale = getattr(base.rotary_emb, "attention_scaling", None)
+    return {
+        "rope_type": actual_type,
+        "attention_scaling": round(float(actual_scale), 6) if actual_scale is not None else None,
+    }
+
+
+def _inspect_rotary_state(model: Any, snapshot: Dict[str, Any]) -> Dict[str, Any]:
     rotary = _get_rotary_module(model)
-    native_theta = float(getattr(cfg, "rope_theta", 10000.0))
-    if isinstance(state["native_rope_parameters"], dict) and "rope_theta" in state["native_rope_parameters"]:
-        native_theta = float(state["native_rope_parameters"]["rope_theta"])
-
-    new_scaling = {
-        "rope_type": "yarn",
-        "type": "yarn",
-        "factor": factor,
-        "original_max_position_embeddings": native_max,
-        "rope_theta": native_theta,
+    actual_type = str(getattr(rotary, "rope_type", "unknown")) if rotary is not None else "unknown"
+    actual_scale = getattr(rotary, "attention_scaling", None) if rotary is not None else None
+    return {
+        "rope_mode": snapshot["active_mode"],
+        "rope_type": actual_type,
+        "rope_factor": float(snapshot["active_factor"]),
+        "max_position_embeddings": int(getattr(model.config, "max_position_embeddings", snapshot["active_max_pos"])),
+        "attention_scaling": round(float(actual_scale), 6) if actual_scale is not None else None,
     }
-    cfg.max_position_embeddings = int(target_seq_len)
-    if hasattr(cfg, "rope_scaling"):
-        cfg.rope_scaling = new_scaling
-    if hasattr(cfg, "rope_parameters") and isinstance(getattr(cfg, "rope_parameters", None), dict):
-        updated_params = dict(cfg.rope_parameters)
-        updated_params.update(new_scaling)
-        cfg.rope_parameters = updated_params
-
-    if rotary is not None:
-        state["native_rotary_max_seq"] = getattr(rotary, "max_seq_len_cached", None)
-        if hasattr(rotary, "max_seq_len_cached"):
-            rotary.max_seq_len_cached = int(target_seq_len)
-        if hasattr(rotary, "original_max_seq_len"):
-            rotary.original_max_seq_len = native_max
-        if hasattr(rotary, "config"):
-            rotary.config = cfg
-
-    state["modified"] = True
-    return state
 
 
-def restore_native_rope_inplace(model: Any, state: Dict[str, Any]) -> None:
-    """Restore original model RoPE configuration after long-context runs."""
-    if not state.get("modified"):
-        return
+def restore_native_rope_inplace(model: Any, snapshot: Dict[str, Any]) -> Dict[str, Any]:
+    """Restore original model RoPE configuration and rebuild rotary_emb in-place."""
+    if snapshot.get("active_mode") == "native":
+        return _inspect_rotary_state(model, snapshot)
     cfg = model.config
-    cfg.max_position_embeddings = state["native_max_position_embeddings"]
-    if hasattr(cfg, "rope_scaling"):
-        cfg.rope_scaling = state["native_rope_scaling"]
-    if hasattr(cfg, "rope_parameters"):
-        cfg.rope_parameters = state["native_rope_parameters"]
-    rotary = _get_rotary_module(model)
-    if rotary is not None and state.get("native_rotary_max_seq") is not None:
-        rotary.max_seq_len_cached = state["native_rotary_max_seq"]
+    native_max = int(snapshot["native_max_position_embeddings"])
+    cfg.max_position_embeddings = native_max
+    if snapshot.get("native_rope_parameters") is not None and hasattr(cfg, "rope_parameters"):
+        cfg.rope_parameters = copy.deepcopy(snapshot["native_rope_parameters"])
+    elif hasattr(cfg, "rope_scaling"):
+        cfg.rope_scaling = copy.deepcopy(snapshot["native_rope_scaling"])
+    _rebuild_rotary_emb_inplace(model)
+    snapshot.update({"active_mode": "native", "active_max_pos": native_max, "active_factor": 1.0})
+    return _inspect_rotary_state(model, snapshot)
+
+
+def ensure_rope_capacity_inplace(model: Any, snapshot: Dict[str, Any], target_seq_len: int) -> Dict[str, Any]:
+    """Configure and rebuild rotary_emb per sequence length so native lengths remain untouched."""
+    native_max = int(snapshot["native_max_position_embeddings"])
+    if target_seq_len <= native_max:
+        return restore_native_rope_inplace(model, snapshot)
+
+    ratio = float(target_seq_len) / float(max(native_max, 1))
+    pow2_factor = float(2 ** math.ceil(math.log2(max(1.0, ratio))))
+    new_max_pos = int(native_max * pow2_factor)
+    if snapshot["active_mode"] != "native" and int(snapshot["active_max_pos"]) == new_max_pos:
+        return _inspect_rotary_state(model, snapshot)
+
+    native_theta = float(snapshot["native_rope_theta"])
+    yarn_params = {
+        "rope_type": "yarn",
+        "rope_theta": native_theta,
+        "factor": pow2_factor,
+        "original_max_position_embeddings": native_max,
+    }
+    cfg = model.config
+    cfg.max_position_embeddings = new_max_pos
+    if hasattr(cfg, "rope_parameters") and isinstance(getattr(cfg, "rope_parameters", None), dict):
+        updated_params = copy.deepcopy(snapshot["native_rope_parameters"] or dict(cfg.rope_parameters))
+        updated_params.update(yarn_params)
+        cfg.rope_parameters = updated_params
+    elif hasattr(cfg, "rope_scaling"):
+        cfg.rope_scaling = {
+            "rope_type": "yarn",
+            "factor": pow2_factor,
+            "original_max_position_embeddings": native_max,
+        }
+
+    rebuilt = _rebuild_rotary_emb_inplace(model)
+    snapshot.update(
+        {
+            "active_mode": f"yarn_{pow2_factor:.1f}x",
+            "active_max_pos": new_max_pos,
+            "active_factor": pow2_factor,
+        }
+    )
+    state = _inspect_rotary_state(model, snapshot)
+    state.update(rebuilt)
+    return state
 
 
 def _make_synthetic_input_ids(tokenizer: Any, seq_len: int, device: torch.device) -> torch.Tensor:
@@ -183,6 +238,7 @@ def _measure_baseline_dynamic_cache(
     except (torch.cuda.OutOfMemoryError, RuntimeError) as exc:
         msg = str(exc)
         is_oom = isinstance(exc, torch.cuda.OutOfMemoryError) or "out of memory" in msg.lower()
+        peak_mb = _peak_vram_mb(device)
         _reset_vram_stats(device)
         if not is_oom:
             raise
@@ -190,6 +246,7 @@ def _measure_baseline_dynamic_cache(
             "seq_len": seq_len,
             "status": "oom",
             "oom": True,
+            "peak_vram_mb": round(peak_mb, 2),
             "error": msg.splitlines()[0][:240],
         }
 
@@ -284,8 +341,12 @@ def main() -> int:
     load_kwargs: Dict[str, Any] = {
         "local_files_only": True,
         "low_cpu_mem_usage": True,
-        "torch_dtype": dtype,
     }
+    _fp_sig = inspect.signature(AutoModelForCausalLM.from_pretrained)
+    if "dtype" in _fp_sig.parameters:
+        load_kwargs["dtype"] = dtype
+    else:
+        load_kwargs["torch_dtype"] = dtype
     if device.type == "cuda":
         load_kwargs["device_map"] = {"": 0}
     model = AutoModelForCausalLM.from_pretrained(args.model_path, **load_kwargs)
@@ -293,6 +354,7 @@ def main() -> int:
         model.to(device)
     model.eval()
 
+    rope_snapshot = _snapshot_native_rope(model)
     report: Dict[str, Any] = {
         "benchmark": "oom_scaling",
         "ssam_version": ssam.__version__,
@@ -300,6 +362,8 @@ def main() -> int:
         "device": str(device),
         "gpu_name": torch.cuda.get_device_name(0) if device.type == "cuda" else "cpu",
         "dtype": str(dtype),
+        "native_max_position_embeddings": rope_snapshot["native_max_position_embeddings"],
+        "native_rope_theta": rope_snapshot["native_rope_theta"],
         "sink_size": args.sink_size,
         "window_size": args.window_size,
         "chunk_size": args.chunk_size,
@@ -309,29 +373,34 @@ def main() -> int:
     }
     out_path = Path(args.output)
 
-    rope_state = ensure_rope_capacity_inplace(model, max(lengths) + args.chunk_size)
     try:
         if not args.skip_baseline:
             print("\n=== Phase 1: Native DynamicCache Baseline ===", flush=True)
             for seq_len in lengths:
                 if args.max_baseline_len is not None and seq_len > args.max_baseline_len:
                     break
+                rope_info = ensure_rope_capacity_inplace(model, rope_snapshot, seq_len + args.chunk_size)
                 input_ids = _make_synthetic_input_ids(tokenizer, seq_len, device)
                 res = _measure_baseline_dynamic_cache(model, input_ids, args.chunk_size, device)
+                res.update(rope_info)
                 del input_ids
                 report["baseline_dynamic_cache"].append(res)
                 _save_json_atomic(out_path, report)
                 if res["oom"]:
-                    print(f"  seq={seq_len:>7d} | OOM ({res['error']})", flush=True)
+                    print(
+                        f"  seq={seq_len:>7d} ({res['rope_type']}) | OOM (peak={res['peak_vram_mb']:.1f} MB): {res['error']}",
+                        flush=True,
+                    )
                     break
                 print(
-                    f"  seq={seq_len:>7d} | {res['prefill_tok_per_sec']:>9.1f} tok/s | "
+                    f"  seq={seq_len:>7d} ({res['rope_type']}) | {res['prefill_tok_per_sec']:>9.1f} tok/s | "
                     f"kv={res['kv_cache_mb']:>8.2f} MB | peak={res['peak_vram_mb']:>8.1f} MB",
                     flush=True,
                 )
 
         print("\n=== Phase 2: sSAM RingSinkWindowCache Linear Prefill ===", flush=True)
         for seq_len in lengths:
+            rope_info = ensure_rope_capacity_inplace(model, rope_snapshot, seq_len + args.chunk_size)
             input_ids = _make_synthetic_input_ids(tokenizer, seq_len, device)
             res = _measure_ssam_prefill(
                 model,
@@ -341,18 +410,19 @@ def main() -> int:
                 chunk_size=args.chunk_size,
                 device=device,
             )
+            res.update(rope_info)
             del input_ids
             report["ssam_ring_cache"].append(res)
             _save_json_atomic(out_path, report)
             print(
-                f"  seq={seq_len:>7d} | {res['prefill_tok_per_sec']:>9.1f} tok/s | "
+                f"  seq={seq_len:>7d} ({res['rope_type']}) | {res['prefill_tok_per_sec']:>9.1f} tok/s | "
                 f"phys_kv={res['physical_kv_len']:>4d} | kv={res['kv_cache_mb']:>7.3f} MB | "
                 f"peak={res['peak_vram_mb']:>8.1f} MB | idx={res['index_cpu_ms']:>6.2f} ms / "
                 f"{res['index_heap_mib']:>5.2f} MiB",
                 flush=True,
             )
     finally:
-        restore_native_rope_inplace(model, rope_state)
+        restore_native_rope_inplace(model, rope_snapshot)
 
     _save_json_atomic(out_path, report)
     print(f"\n[DONE] Saved OOM scaling report to {out_path}", flush=True)

@@ -18,14 +18,15 @@ Exits with code 0 and prints a [PASS] summary only when all checks succeed.
 
 from __future__ import annotations
 
-import importlib
 import os
 import sys
+import time
 from pathlib import Path
 from typing import Any, Dict, List, Sequence, Tuple, Union
 
 import torch
 from transformers import Qwen2Config, Qwen2ForCausalLM
+from transformers.cache_utils import DynamicCache
 
 import ssam
 
@@ -262,11 +263,21 @@ def _check_b_ring_cache_constant_memory(model: Qwen2ForCausalLM, device: torch.d
 
 
 def _check_c_rust_index_overhead() -> None:
-    print("[CHECK C] benchmark_index_overhead(65536) Rust speed & heap ...", flush=True)
+    print("[CHECK C] benchmark_index_overhead(65536) with independent external wall-clock ...", flush=True)
+    t0 = time.perf_counter()
     elapsed_ms, heap_mib = ssam.benchmark_index_overhead(65536)
+    ext_wall_ms = (time.perf_counter() - t0) * 1000.0
     assert elapsed_ms > 0.0 and elapsed_ms < 5000.0, f"Unexpected index latency: {elapsed_ms} ms"
+    assert ext_wall_ms > 0.0 and ext_wall_ms < 5000.0, f"External wall-clock exceeded limit: {ext_wall_ms:.2f} ms"
+    assert elapsed_ms <= ext_wall_ms * 1.05 + 1.0, (
+        f"Reported latency ({elapsed_ms:.2f} ms) inconsistent with external wall-clock ({ext_wall_ms:.2f} ms)"
+    )
     assert heap_mib > 0.0 and heap_mib < 64.0, f"Unexpected index memory: {heap_mib} MiB"
-    print(f"  [OK] 65536 tokens indexed in {elapsed_ms:.2f} ms using {heap_mib:.2f} MiB.", flush=True)
+    print(
+        f"  [OK] 65536 tokens indexed in {elapsed_ms:.2f} ms (external wall-clock {ext_wall_ms:.2f} ms) "
+        f"using {heap_mib:.2f} MiB.",
+        flush=True,
+    )
 
 
 def _check_d_recall_heal_and_copy_boundary(
@@ -411,13 +422,78 @@ def _run_fair_ar_reference(
     return generated
 
 
+def _run_native_full_kv_reference(
+    model: Qwen2ForCausalLM,
+    input_ids: torch.Tensor,
+    max_new_tokens: int,
+    eos_token_id: int,
+    device: torch.device,
+) -> List[int]:
+    """Pure HuggingFace DynamicCache greedy reference with zero sSAM components."""
+    cache = DynamicCache()
+    generated: List[int] = []
+    with torch.inference_mode():
+        out = model(input_ids=input_ids, past_key_values=cache, use_cache=True)
+        cache = out.past_key_values
+        next_tok = int(torch.argmax(out.logits[:, -1, :], dim=-1).item())
+        generated.append(next_tok)
+        for _ in range(max_new_tokens - 1):
+            if next_tok == eos_token_id:
+                break
+            step_ids = torch.tensor([[next_tok]], dtype=torch.long, device=device)
+            out = model(input_ids=step_ids, past_key_values=cache, use_cache=True)
+            cache = out.past_key_values
+            next_tok = int(torch.argmax(out.logits[:, -1, :], dim=-1).item())
+            generated.append(next_tok)
+    return generated
+
+
 def _check_e_speculative_decoding(
     model: Qwen2ForCausalLM,
     tokenizer: SyntheticSpaceTokenizer,
     device: torch.device,
 ) -> None:
-    print("[CHECK E] sam_generate speculative decoding (strict_greedy bit-exact + do_sample) ...", flush=True)
-    # Construct repetitive pattern so suffix automaton drafts actively
+    print("[CHECK E] sam_generate speculative decoding (full-KV & Fair Ring parity + stochastic TVD) ...", flush=True)
+    # E1: In-window non-evicted 100% bit-exact parity vs pure HuggingFace DynamicCache
+    short_unit = "K1=AB;K2=CD;"
+    inwin_prompt = short_unit * 3 + "K1="
+    inwin_ids = tokenizer.encode(inwin_prompt, return_tensors="pt").to(device)
+    inwin_new = 16
+    assert int(inwin_ids.shape[1]) + inwin_new <= 128
+
+    native_full_kv_ids = _run_native_full_kv_reference(
+        model=model,
+        input_ids=inwin_ids,
+        max_new_tokens=inwin_new,
+        eos_token_id=tokenizer.eos_token_id,
+        device=device,
+    )
+    cache_inwin = ssam.RingSinkWindowCache(sink_size=4, window_size=128, draft_capacity=8)
+    cfg_inwin = ssam.SpeculativeConfig(
+        max_draft_k=8,
+        min_match_len=4,
+        adaptive_k=True,
+        do_sample=False,
+        strict_greedy=True,
+        enable_memory=False,
+        eos_token_id=tokenizer.eos_token_id,
+    )
+    res_inwin = ssam.sam_generate(
+        model=model,
+        input_ids=inwin_ids,
+        max_new_tokens=inwin_new,
+        config=cfg_inwin,
+        cache=cache_inwin,
+        chunk_size=64,
+        tokenizer=tokenizer,
+    )
+    inwin_spec_ids = _to_id_list(res_inwin.generated_ids)
+    assert inwin_spec_ids == native_full_kv_ids, (
+        f"In-window strict_greedy mismatch vs vanilla HF DynamicCache!\n"
+        f"  HF_FULL_KV: {native_full_kv_ids}\n  SSAM_SPEC : {inwin_spec_ids}"
+    )
+
+    # E2: Evicted regime 100% bit-exact parity vs isomorphic Fair Ring AR
     unit = "BLOCK_01=AABBCCDD;BLOCK_02=EEFFGGHH;"
     prompt_text = unit * 4 + "BLOCK_01="
     input_ids = tokenizer.encode(prompt_text, return_tensors="pt").to(device)
@@ -461,34 +537,50 @@ def _check_e_speculative_decoding(
     assert res_greedy.elapsed_sec > 0.0 and res_greedy.tokens_per_sec > 0.0
     assert res_greedy.kv_cache_mb > 0.0
 
-    # Sampling mode smoke check
+    # E3: Full-KV stochastic speculative sampling distribution consistency vs vanilla model softmax
     torch.manual_seed(7)
-    cache_samp = ssam.RingSinkWindowCache(sink_size=4, window_size=32, draft_capacity=4)
+    with torch.inference_mode():
+        ref_logits = model(input_ids=inwin_ids, use_cache=False).logits[:, -1, :].float()
+        ref_probs = torch.softmax(ref_logits, dim=-1)[0].cpu()
+    n_draws = 160
+    emp_counts = torch.zeros_like(ref_probs)
     cfg_samp = ssam.SpeculativeConfig(
         max_draft_k=4,
         min_match_len=4,
         do_sample=True,
-        temperature=0.8,
-        top_p=0.9,
-        top_k=32,
+        temperature=1.0,
+        top_p=1.0,
+        top_k=0,
         enable_memory=False,
         eos_token_id=tokenizer.eos_token_id,
     )
-    res_samp = ssam.sam_generate(
-        model=model,
-        input_ids=input_ids,
-        max_new_tokens=16,
-        config=cfg_samp,
-        cache=cache_samp,
-        chunk_size=64,
-        tokenizer=tokenizer,
-    )
-    samp_ids = _to_id_list(res_samp.generated_ids)
-    assert 1 <= len(samp_ids) <= 16
-    assert all(0 <= tid < 256 for tid in samp_ids)
+    for _ in range(n_draws):
+        cache_samp = ssam.RingSinkWindowCache(sink_size=4, window_size=128, draft_capacity=4)
+        res_samp = ssam.sam_generate(
+            model=model,
+            input_ids=inwin_ids,
+            max_new_tokens=2,
+            config=cfg_samp,
+            cache=cache_samp,
+            chunk_size=64,
+            tokenizer=tokenizer,
+        )
+        tok0 = _to_id_list(res_samp.generated_ids)[0]
+        assert 0 <= tok0 < int(ref_probs.numel())
+        emp_counts[tok0] += 1.0
+    emp_probs = emp_counts / float(n_draws)
+    # Compare coarse top-8 + tail bin TVD against exact reference softmax (statistical bound for N=160)
+    top_idx = torch.topk(ref_probs, k=8).indices
+    mask = torch.zeros_like(ref_probs, dtype=torch.bool)
+    mask[top_idx] = True
+    ref_binned = torch.cat([ref_probs[top_idx], ref_probs[~mask].sum().unsqueeze(0)])
+    emp_binned = torch.cat([emp_probs[top_idx], emp_probs[~mask].sum().unsqueeze(0)])
+    tvd = float(0.5 * torch.abs(ref_binned - emp_binned).sum().item())
+    assert tvd < 0.15, f"Stochastic speculative sampling TVD too high vs reference softmax: {tvd:.4f}"
     print(
-        f"  [OK] strict_greedy 100% bit-exact ({len(spec_ids)}/{len(ar_ids)} tokens), "
-        f"do_sample generated {len(samp_ids)} valid tokens.",
+        f"  [OK] Full-KV HF DynamicCache parity 100% ({len(inwin_spec_ids)}/{len(native_full_kv_ids)}), "
+        f"Evicted Fair Ring AR 100% ({len(spec_ids)}/{len(ar_ids)}), "
+        f"stochastic sampling TVD={tvd:.4f} (<0.15 over {n_draws} draws).",
         flush=True,
     )
 
@@ -556,8 +648,47 @@ def _check_g_hf_generate_integration(
     tokenizer: SyntheticSpaceTokenizer,
     device: torch.device,
 ) -> None:
-    print("[CHECK G] make_hf_components + HuggingFace model.generate() end-to-end ...", flush=True)
+    print("[CHECK G] make_hf_components + HuggingFace model.generate() parity & bounded KV ...", flush=True)
     boundary_ids = ssam.boundary_token_ids_from_tokenizer(tokenizer, paragraph_only=False)
+
+    # G1: In-window non-evicted exact output parity vs vanilla HuggingFace model.generate()
+    short_prompt = "SINK\nabcd efgh ijkl mnop"
+    short_ids = tokenizer.encode(short_prompt, return_tensors="pt").to(device)
+    with torch.inference_mode():
+        vanilla_out = model.generate(
+            input_ids=short_ids,
+            max_new_tokens=12,
+            do_sample=False,
+            use_cache=True,
+            pad_token_id=tokenizer.pad_token_id,
+            eos_token_id=tokenizer.eos_token_id,
+        )
+    cache_inwin, procs_inwin = ssam.make_hf_components(
+        sink_size=4,
+        window_size=128,
+        eos_token_id=tokenizer.eos_token_id,
+        boundary_token_ids=boundary_ids,
+        tokenizer=tokenizer,
+        enable_memory=False,
+        enable_boundary_heal=False,
+    )
+    with torch.inference_mode():
+        ssam_inwin_out = model.generate(
+            input_ids=short_ids,
+            max_new_tokens=12,
+            do_sample=False,
+            past_key_values=cache_inwin,
+            logits_processor=procs_inwin,
+            use_cache=True,
+            pad_token_id=tokenizer.pad_token_id,
+            eos_token_id=tokenizer.eos_token_id,
+        )
+    assert torch.equal(ssam_inwin_out, vanilla_out), (
+        f"In-window HF model.generate() mismatch!\n"
+        f"  Vanilla: {vanilla_out[0].tolist()}\n  sSAM   : {ssam_inwin_out[0].tolist()}"
+    )
+
+    # G2: Evicted long-prompt model.generate() bounded physical KV verification
     cache, logits_processors = ssam.make_hf_components(
         sink_size=4,
         window_size=32,
@@ -586,8 +717,8 @@ def _check_g_hf_generate_integration(
         f"HF generate physical KV exceeded 37: {cache.physical_seq_length()}"
     )
     print(
-        f"  [OK] HF model.generate() produced {out_ids.shape[1] - prompt_len} tokens, "
-        f"phys_kv={cache.physical_seq_length()} <= 37.",
+        f"  [OK] In-window HF model.generate() 100% exact parity ({int(vanilla_out.shape[1] - short_ids.shape[1])} tokens); "
+        f"evicted run produced {out_ids.shape[1] - prompt_len} tokens at phys_kv={cache.physical_seq_length()} <= 37.",
         flush=True,
     )
 

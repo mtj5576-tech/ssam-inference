@@ -1,0 +1,784 @@
+{
+  "env": {
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "gpu_total_vram_mb": 81152.75,
+    "torch_version": "2.14.1+cu130",
+    "cuda_version": "13.0",
+    "transformers_version": "5.24.1",
+    "ssam_version": "0.2.0",
+    "ssam_backend": "rust"
+  },
+  "model": {
+    "preset": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "model_type": "qwen3_moe",
+    "dtype": "bfloat16",
+    "num_hidden_layers": 48,
+    "num_key_value_heads": 4,
+    "head_dim": 128,
+    "native_max_position_embeddings": 262144,
+    "rope_theta": 10000000.0,
+    "theoretical_kv_mib_per_1k": 96.0,
+    "base_model_vram_mb": 58296.43,
+    "est_dynamic_oom_k": 216.75
+  },
+  "config": {
+    "ring_sink_size": 4,
+    "ring_window_size": 1024,
+    "prefill_chunk_size": 1024,
+    "exp1_max_seq_len": 1048576
+  },
+  "exp1_vram_and_prefill": {
+    "dynamic": [
+      {
+        "status": "ok",
+        "seq_len": 2048,
+        "rope_mode": "native",
+        "prefill_sec": 2.917,
+        "prefill_tok_per_sec": 702.05,
+        "decode_tok_per_sec": 6.04,
+        "kv_mb": 194.25,
+        "peak_vram_mb": 58670.51,
+        "activation_overhead_mb": 179.84,
+        "physical_kv_len": 2072
+      },
+      {
+        "status": "ok",
+        "seq_len": 8192,
+        "rope_mode": "native",
+        "prefill_sec": 2.244,
+        "prefill_tok_per_sec": 3650.7,
+        "decode_tok_per_sec": 6.16,
+        "kv_mb": 770.25,
+        "peak_vram_mb": 59261.0,
+        "activation_overhead_mb": 194.32,
+        "physical_kv_len": 8216
+      },
+      {
+        "status": "ok",
+        "seq_len": 32768,
+        "rope_mode": "native",
+        "prefill_sec": 13.73,
+        "prefill_tok_per_sec": 2386.64,
+        "decode_tok_per_sec": 6.25,
+        "kv_mb": 3074.25,
+        "peak_vram_mb": 62018.19,
+        "activation_overhead_mb": 647.51,
+        "physical_kv_len": 32792
+      },
+      {
+        "status": "ok",
+        "seq_len": 65536,
+        "rope_mode": "native",
+        "prefill_sec": 41.437,
+        "prefill_tok_per_sec": 1581.59,
+        "decode_tok_per_sec": 6.36,
+        "kv_mb": 6146.25,
+        "peak_vram_mb": 65694.44,
+        "activation_overhead_mb": 1251.76,
+        "physical_kv_len": 65560
+      },
+      {
+        "status": "ok",
+        "seq_len": 131072,
+        "rope_mode": "native",
+        "prefill_sec": 140.709,
+        "prefill_tok_per_sec": 931.51,
+        "decode_tok_per_sec": 6.26,
+        "kv_mb": 12290.25,
+        "peak_vram_mb": 73055.94,
+        "activation_overhead_mb": 2469.26,
+        "physical_kv_len": 131096
+      },
+      {
+        "status": "oom",
+        "seq_len": 262144,
+        "rope_mode": "yarn_2.0x",
+        "peak_vram_mb": 74491.94,
+        "error": "CUDA out of memory. Tried to allocate 282.00 MiB. GPU 0 has a total capacity of 79.25 GiB of which 158.81 MiB is free. Including non-PyTorch memory, this process has 79.08 GiB memory in use. Of the allocated memory 72.46 GiB is allocated by"
+      }
+    ],
+    "ring_sink": [
+      {
+        "status": "ok",
+        "seq_len": 2048,
+        "rope_mode": "native",
+        "prefill_sec": 0.547,
+        "prefill_tok_per_sec": 3741.36,
+        "decode_tok_per_sec": 6.3,
+        "kv_mb": 97.97,
+        "peak_vram_mb": 58600.51,
+        "activation_overhead_mb": 206.12,
+        "physical_kv_len": 1045
+      },
+      {
+        "status": "ok",
+        "seq_len": 8192,
+        "rope_mode": "native",
+        "prefill_sec": 2.063,
+        "prefill_tok_per_sec": 3971.21,
+        "decode_tok_per_sec": 6.34,
+        "kv_mb": 97.97,
+        "peak_vram_mb": 58600.58,
+        "activation_overhead_mb": 206.18,
+        "physical_kv_len": 1045
+      },
+      {
+        "status": "ok",
+        "seq_len": 32768,
+        "rope_mode": "native",
+        "prefill_sec": 7.958,
+        "prefill_tok_per_sec": 4117.63,
+        "decode_tok_per_sec": 6.36,
+        "kv_mb": 97.97,
+        "peak_vram_mb": 58600.77,
+        "activation_overhead_mb": 206.37,
+        "physical_kv_len": 1045
+      },
+      {
+        "status": "ok",
+        "seq_len": 65536,
+        "rope_mode": "native",
+        "prefill_sec": 16.119,
+        "prefill_tok_per_sec": 4065.79,
+        "decode_tok_per_sec": 6.34,
+        "kv_mb": 97.97,
+        "peak_vram_mb": 58601.02,
+        "activation_overhead_mb": 206.62,
+        "physical_kv_len": 1045
+      },
+      {
+        "status": "ok",
+        "seq_len": 131072,
+        "rope_mode": "native",
+        "prefill_sec": 31.683,
+        "prefill_tok_per_sec": 4137.0,
+        "decode_tok_per_sec": 6.39,
+        "kv_mb": 97.97,
+        "peak_vram_mb": 58601.52,
+        "activation_overhead_mb": 207.12,
+        "physical_kv_len": 1045
+      },
+      {
+        "status": "ok",
+        "seq_len": 262144,
+        "rope_mode": "yarn_2.0x",
+        "prefill_sec": 64.281,
+        "prefill_tok_per_sec": 4078.07,
+        "decode_tok_per_sec": 6.28,
+        "kv_mb": 97.97,
+        "peak_vram_mb": 58603.56,
+        "activation_overhead_mb": 209.16,
+        "physical_kv_len": 1045
+      },
+      {
+        "status": "ok",
+        "seq_len": 524288,
+        "rope_mode": "yarn_4.0x",
+        "prefill_sec": 129.421,
+        "prefill_tok_per_sec": 4051.02,
+        "decode_tok_per_sec": 6.36,
+        "kv_mb": 97.97,
+        "peak_vram_mb": 58605.56,
+        "activation_overhead_mb": 211.16,
+        "physical_kv_len": 1045
+      },
+      {
+        "status": "ok",
+        "seq_len": 1048576,
+        "rope_mode": "yarn_4.0x",
+        "prefill_sec": 256.014,
+        "prefill_tok_per_sec": 4095.77,
+        "decode_tok_per_sec": 6.33,
+        "kv_mb": 97.97,
+        "peak_vram_mb": 58609.52,
+        "activation_overhead_mb": 215.12,
+        "physical_kv_len": 1045
+      },
+      {
+        "status": "ok",
+        "seq_len": 2097152,
+        "rope_mode": "yarn_16.0x",
+        "prefill_sec": 531.596,
+        "prefill_tok_per_sec": 3945.01,
+        "decode_tok_per_sec": 6.34,
+        "kv_mb": 97.97,
+        "peak_vram_mb": 58616.56,
+        "activation_overhead_mb": 222.16,
+        "physical_kv_len": 1045,
+        "rust_sam_ms": 193.35,
+        "rust_sam_heap_mib": 120.56,
+        "theoretical_native_kv_gib": 192.0,
+        "kv_compression_ratio": 2006.8
+      },
+      {
+        "status": "ok",
+        "seq_len": 4194304,
+        "rope_mode": "yarn_32.0x",
+        "prefill_sec": 1067.264,
+        "prefill_tok_per_sec": 3929.96,
+        "decode_tok_per_sec": 6.38,
+        "kv_mb": 97.97,
+        "peak_vram_mb": 58632.56,
+        "activation_overhead_mb": 238.16,
+        "physical_kv_len": 1045,
+        "rust_sam_ms": 403.88,
+        "rust_sam_heap_mib": 240.56,
+        "theoretical_native_kv_gib": 384.0,
+        "kv_compression_ratio": 4013.6
+      }
+    ]
+  },
+  "exp2_long_recall_and_healing": [
+    {
+      "case": "uuid_recall",
+      "mode": "nosam",
+      "prompt_tokens": 65536,
+      "dropped_history_pct": 98.43,
+      "expected": "9f4c2a7e-8b13-4d60-a519-3e7b0c82f1d4",
+      "generated_preview": "12345678-1234-1234-1234-123456789012",
+      "exact_hit": false,
+      "overran_filler": false,
+      "peak_vram_mb": 58601.02,
+      "kv_cache_mb": 97.97,
+      "index_mem_kb": 4893.44,
+      "elapsed_sec": 20.5
+    },
+    {
+      "case": "uuid_recall",
+      "mode": "ssam_with_heal",
+      "prompt_tokens": 65536,
+      "dropped_history_pct": 98.43,
+      "expected": "9f4c2a7e-8b13-4d60-a519-3e7b0c82f1d4",
+      "generated_preview": "9f4c2a7e-8b13-4d60-a519-3e7b0c82f1d4\\n",
+      "exact_hit": true,
+      "overran_filler": false,
+      "peak_vram_mb": 58601.02,
+      "kv_cache_mb": 97.97,
+      "index_mem_kb": 4893.67,
+      "elapsed_sec": 16.29
+    },
+    {
+      "case": "var_overwrite_3x",
+      "mode": "nosam",
+      "prompt_tokens": 65592,
+      "dropped_history_pct": 98.43,
+      "expected": "gamma-9402-delta",
+      "generated_preview": "The latest value of ACTIVE_RELEASE_TAG is: 2.1.0.1.1.1.1.1.1.1.1.1.1.",
+      "exact_hit": false,
+      "overran_filler": false,
+      "peak_vram_mb": 58601.02,
+      "kv_cache_mb": 97.97,
+      "index_mem_kb": 4110.81,
+      "elapsed_sec": 20.86
+    },
+    {
+      "case": "var_overwrite_3x",
+      "mode": "ssam_with_heal",
+      "prompt_tokens": 65592,
+      "dropped_history_pct": 98.43,
+      "expected": "gamma-9402-delta",
+      "generated_preview": "The latest value of ACTIVE_RELEASE_TAG is: 2.1.0.1.1.1.1.1.1.1.1.1.1.",
+      "exact_hit": false,
+      "overran_filler": false,
+      "peak_vram_mb": 58601.02,
+      "kv_cache_mb": 97.97,
+      "index_mem_kb": 4110.81,
+      "elapsed_sec": 19.44
+    },
+    {
+      "case": "trailing_space_token_healing",
+      "mode": "nosam",
+      "prompt_tokens": 65536,
+      "dropped_history_pct": 98.43,
+      "expected": "K8S-PROD-7741-OMEGA",
+      "generated_preview": "1234567890abcdef1234567890abcdef1234567890abcdef123",
+      "exact_hit": false,
+      "overran_filler": false,
+      "peak_vram_mb": 58601.02,
+      "kv_cache_mb": 97.97,
+      "index_mem_kb": 4893.61,
+      "elapsed_sec": 20.38
+    },
+    {
+      "case": "trailing_space_token_healing",
+      "mode": "ssam_no_heal",
+      "prompt_tokens": 65536,
+      "dropped_history_pct": 98.43,
+      "expected": "K8S-PROD-7741-OMEGA",
+      "generated_preview": "1234567890abcdef1234567890abcdef1234567890abcdef123",
+      "exact_hit": false,
+      "overran_filler": false,
+      "peak_vram_mb": 58601.02,
+      "kv_cache_mb": 97.97,
+      "index_mem_kb": 4893.61,
+      "elapsed_sec": 17.66
+    },
+    {
+      "case": "trailing_space_token_healing",
+      "mode": "ssam_with_heal",
+      "prompt_tokens": 65536,
+      "dropped_history_pct": 98.43,
+      "expected": "K8S-PROD-7741-OMEGA",
+      "generated_preview": "K10000000000000000000000000000000000",
+      "exact_hit": false,
+      "overran_filler": false,
+      "peak_vram_mb": 58601.02,
+      "kv_cache_mb": 97.97,
+      "index_mem_kb": 4893.77,
+      "elapsed_sec": 18.77
+    }
+  ],
+  "exp2_diagnostic_patch": [
+    {
+      "case": "var_overwrite_3x_with_short_ow",
+      "prompt_tokens": 65592,
+      "expected": "gamma-9402-delta",
+      "exact_hit": false,
+      "overran_filler": false,
+      "generated_preview": "The latest value of ACTIVE_RELEASE_TAG is: 2.1.0.1.1.1.1.1.1.1.1.1.1."
+    },
+    {
+      "case": "trailing_space_heal_longkey_off",
+      "prompt_tokens": 65536,
+      "expected": "K8S-PROD-7741-OMEGA",
+      "exact_hit": false,
+      "overran_filler": false,
+      "generated_preview": "1234567890abcdef1234567890abcdef1234567890abcdef123"
+    },
+    {
+      "case": "trailing_space_heal_longkey_on",
+      "prompt_tokens": 65536,
+      "expected": "K8S-PROD-7741-OMEGA",
+      "exact_hit": true,
+      "overran_filler": false,
+      "generated_preview": "K8S-PROD-7741-OMEGA\\nPRIMARY_CLUSTER_PROVISIONING_ACCESS_TOKEN: 1234567890\\nPRIMARY"
+    }
+  ],
+  "exp3_speculative_and_k_sweep": {
+    "citation_qa": {
+      "fair_ring_ar": {
+        "num_tokens": 96,
+        "elapsed_sec": 15.2098,
+        "tokens_per_sec": 6.31,
+        "peak_vram_mb": 58452.77,
+        "kv_cache_mb": 96.47
+      },
+      "ssam_k_sweep": [
+        {
+          "k": 4,
+          "mode": "greedy",
+          "tokens_per_sec": 24.31,
+          "speedup_vs_ar": 3.852,
+          "mat": 5.0,
+          "acceptance_rate": 1.0,
+          "match_vs_ar": 1.0,
+          "fallbacks": 0,
+          "extra_vram_mb": 0.01,
+          "peak_vram_mb": 58452.78,
+          "index_cpu_ms": 1.32
+        },
+        {
+          "k": 4,
+          "mode": "margin_guard",
+          "tokens_per_sec": 19.86,
+          "speedup_vs_ar": 3.147,
+          "mat": 3.96,
+          "acceptance_rate": 1.0,
+          "match_vs_ar": 1.0,
+          "fallbacks": 0,
+          "extra_vram_mb": 0.01,
+          "peak_vram_mb": 58452.78,
+          "index_cpu_ms": 1.37
+        },
+        {
+          "k": 8,
+          "mode": "greedy",
+          "tokens_per_sec": 37.74,
+          "speedup_vs_ar": 5.982,
+          "mat": 8.64,
+          "acceptance_rate": 1.0,
+          "match_vs_ar": 1.0,
+          "fallbacks": 0,
+          "extra_vram_mb": 0.02,
+          "peak_vram_mb": 58452.79,
+          "index_cpu_ms": 0.88
+        },
+        {
+          "k": 8,
+          "mode": "margin_guard",
+          "tokens_per_sec": 35.6,
+          "speedup_vs_ar": 5.642,
+          "mat": 7.92,
+          "acceptance_rate": 1.0,
+          "match_vs_ar": 1.0,
+          "fallbacks": 0,
+          "extra_vram_mb": 0.02,
+          "peak_vram_mb": 58452.79,
+          "index_cpu_ms": 0.91
+        },
+        {
+          "k": 16,
+          "mode": "greedy",
+          "tokens_per_sec": 58.89,
+          "speedup_vs_ar": 9.333,
+          "mat": 15.83,
+          "acceptance_rate": 1.0,
+          "match_vs_ar": 1.0,
+          "fallbacks": 0,
+          "extra_vram_mb": 0.03,
+          "peak_vram_mb": 58452.8,
+          "index_cpu_ms": 0.78
+        },
+        {
+          "k": 16,
+          "mode": "margin_guard",
+          "tokens_per_sec": 57.44,
+          "speedup_vs_ar": 9.103,
+          "mat": 15.83,
+          "acceptance_rate": 1.0,
+          "match_vs_ar": 1.0,
+          "fallbacks": 0,
+          "extra_vram_mb": 0.03,
+          "peak_vram_mb": 58452.8,
+          "index_cpu_ms": 0.64
+        }
+      ]
+    },
+    "code_completion": {
+      "fair_ring_ar": {
+        "num_tokens": 96,
+        "elapsed_sec": 14.9938,
+        "tokens_per_sec": 6.4,
+        "peak_vram_mb": 58444.93,
+        "kv_cache_mb": 96.47
+      },
+      "ssam_k_sweep": [
+        {
+          "k": 4,
+          "mode": "greedy",
+          "tokens_per_sec": 11.84,
+          "speedup_vs_ar": 1.851,
+          "mat": 2.07,
+          "acceptance_rate": 0.721,
+          "match_vs_ar": 0.6354,
+          "fallbacks": 0,
+          "extra_vram_mb": 0.0,
+          "peak_vram_mb": 58444.93,
+          "index_cpu_ms": 1.81
+        },
+        {
+          "k": 4,
+          "mode": "margin_guard",
+          "tokens_per_sec": 10.71,
+          "speedup_vs_ar": 1.674,
+          "mat": 1.79,
+          "acceptance_rate": 0.811,
+          "match_vs_ar": 1.0,
+          "fallbacks": 1,
+          "extra_vram_mb": 0.0,
+          "peak_vram_mb": 58444.93,
+          "index_cpu_ms": 1.94
+        },
+        {
+          "k": 8,
+          "mode": "greedy",
+          "tokens_per_sec": 11.33,
+          "speedup_vs_ar": 1.771,
+          "mat": 1.94,
+          "acceptance_rate": 0.676,
+          "match_vs_ar": 1.0,
+          "fallbacks": 0,
+          "extra_vram_mb": 0.0,
+          "peak_vram_mb": 58444.93,
+          "index_cpu_ms": 1.9
+        },
+        {
+          "k": 8,
+          "mode": "margin_guard",
+          "tokens_per_sec": 11.03,
+          "speedup_vs_ar": 1.723,
+          "mat": 1.9,
+          "acceptance_rate": 0.625,
+          "match_vs_ar": 1.0,
+          "fallbacks": 0,
+          "extra_vram_mb": 0.0,
+          "peak_vram_mb": 58444.93,
+          "index_cpu_ms": 1.88
+        },
+        {
+          "k": 16,
+          "mode": "greedy",
+          "tokens_per_sec": 12.7,
+          "speedup_vs_ar": 1.985,
+          "mat": 2.21,
+          "acceptance_rate": 0.5,
+          "match_vs_ar": 0.6354,
+          "fallbacks": 0,
+          "extra_vram_mb": 0.0,
+          "peak_vram_mb": 58444.93,
+          "index_cpu_ms": 1.68
+        },
+        {
+          "k": 16,
+          "mode": "margin_guard",
+          "tokens_per_sec": 11.5,
+          "speedup_vs_ar": 1.797,
+          "mat": 1.98,
+          "acceptance_rate": 0.552,
+          "match_vs_ar": 1.0,
+          "fallbacks": 1,
+          "extra_vram_mb": 0.0,
+          "peak_vram_mb": 58444.93,
+          "index_cpu_ms": 1.8
+        }
+      ]
+    },
+    "natural_text": {
+      "fair_ring_ar": {
+        "num_tokens": 96,
+        "elapsed_sec": 15.0502,
+        "tokens_per_sec": 6.38,
+        "peak_vram_mb": 58439.12,
+        "kv_cache_mb": 96.47
+      },
+      "ssam_k_sweep": [
+        {
+          "k": 4,
+          "mode": "greedy",
+          "tokens_per_sec": 7.88,
+          "speedup_vs_ar": 1.235,
+          "mat": 1.28,
+          "acceptance_rate": 0.477,
+          "match_vs_ar": 1.0,
+          "fallbacks": 0,
+          "extra_vram_mb": 0.0,
+          "peak_vram_mb": 58439.12,
+          "index_cpu_ms": 2.35
+        },
+        {
+          "k": 4,
+          "mode": "margin_guard",
+          "tokens_per_sec": 7.21,
+          "speedup_vs_ar": 1.13,
+          "mat": 1.17,
+          "acceptance_rate": 0.389,
+          "match_vs_ar": 0.8021,
+          "fallbacks": 0,
+          "extra_vram_mb": 0.0,
+          "peak_vram_mb": 58439.12,
+          "index_cpu_ms": 2.52
+        },
+        {
+          "k": 8,
+          "mode": "greedy",
+          "tokens_per_sec": 7.93,
+          "speedup_vs_ar": 1.243,
+          "mat": 1.28,
+          "acceptance_rate": 0.477,
+          "match_vs_ar": 1.0,
+          "fallbacks": 0,
+          "extra_vram_mb": 0.0,
+          "peak_vram_mb": 58439.12,
+          "index_cpu_ms": 2.33
+        },
+        {
+          "k": 8,
+          "mode": "margin_guard",
+          "tokens_per_sec": 7.9,
+          "speedup_vs_ar": 1.238,
+          "mat": 1.28,
+          "acceptance_rate": 0.477,
+          "match_vs_ar": 1.0,
+          "fallbacks": 0,
+          "extra_vram_mb": 0.0,
+          "peak_vram_mb": 58439.12,
+          "index_cpu_ms": 2.29
+        },
+        {
+          "k": 16,
+          "mode": "greedy",
+          "tokens_per_sec": 7.84,
+          "speedup_vs_ar": 1.229,
+          "mat": 1.28,
+          "acceptance_rate": 0.375,
+          "match_vs_ar": 1.0,
+          "fallbacks": 0,
+          "extra_vram_mb": 0.0,
+          "peak_vram_mb": 58439.12,
+          "index_cpu_ms": 2.57
+        },
+        {
+          "k": 16,
+          "mode": "margin_guard",
+          "tokens_per_sec": 7.87,
+          "speedup_vs_ar": 1.234,
+          "mat": 1.28,
+          "acceptance_rate": 0.375,
+          "match_vs_ar": 1.0,
+          "fallbacks": 0,
+          "extra_vram_mb": 0.0,
+          "peak_vram_mb": 58439.12,
+          "index_cpu_ms": 2.3
+        }
+      ]
+    }
+  },
+  "exp4a_rust_sam_scaling": [
+    {
+      "seq_len": 16384,
+      "rust_ms": 2.31,
+      "rust_heap_mib": 1.6,
+      "rust_match_len": 0,
+      "python_ms": 394.57,
+      "python_heap_mib": 10.83,
+      "speedup_vs_python": 170.96,
+      "mem_reduction_vs_python": 6.79
+    },
+    {
+      "seq_len": 65536,
+      "rust_ms": 6.63,
+      "rust_heap_mib": 5.82,
+      "rust_match_len": 32768,
+      "python_ms": 1840.41,
+      "python_heap_mib": 42.49,
+      "speedup_vs_python": 277.61,
+      "mem_reduction_vs_python": 7.31
+    },
+    {
+      "seq_len": 131072,
+      "rust_ms": 11.01,
+      "rust_heap_mib": 11.07,
+      "rust_match_len": 98304,
+      "python_ms": null,
+      "python_heap_mib": null,
+      "speedup_vs_python": null,
+      "mem_reduction_vs_python": null
+    },
+    {
+      "seq_len": 262144,
+      "rust_ms": 25.69,
+      "rust_heap_mib": 21.57,
+      "rust_match_len": 229376,
+      "python_ms": null,
+      "python_heap_mib": null,
+      "speedup_vs_python": null,
+      "mem_reduction_vs_python": null
+    },
+    {
+      "seq_len": 524288,
+      "rust_ms": 50.16,
+      "rust_heap_mib": 42.57,
+      "rust_match_len": 491520,
+      "python_ms": null,
+      "python_heap_mib": null,
+      "speedup_vs_python": null,
+      "mem_reduction_vs_python": null
+    },
+    {
+      "seq_len": 1048576,
+      "rust_ms": 98.03,
+      "rust_heap_mib": 84.57,
+      "rust_match_len": 1015808,
+      "python_ms": null,
+      "python_heap_mib": null,
+      "speedup_vs_python": null,
+      "mem_reduction_vs_python": null
+    }
+  ],
+  "exp4b_continuous_batching": [
+    {
+      "batch_size": 1,
+      "prompt_len": 4096,
+      "window_size": 512,
+      "ssam_throughput_tok_per_sec": 4.72,
+      "ssam_kv_cache_mb": 48.38,
+      "ssam_peak_vram_mb": 58503.41,
+      "ssam_index_memory_mb": 0.3,
+      "ssam_max_phys_kv_len": 516,
+      "ssam_uuid_hits": 0,
+      "ssam_uuid_total": 1,
+      "dynamic_baseline": {
+        "status": "ok",
+        "batch_size": 1,
+        "throughput_tok_per_sec": 5.22,
+        "kv_cache_mb": 386.16,
+        "peak_vram_mb": 59290.97
+      }
+    },
+    {
+      "batch_size": 4,
+      "prompt_len": 4096,
+      "window_size": 512,
+      "ssam_throughput_tok_per_sec": 11.24,
+      "ssam_kv_cache_mb": 193.5,
+      "ssam_peak_vram_mb": 58809.59,
+      "ssam_index_memory_mb": 1.2,
+      "ssam_max_phys_kv_len": 516,
+      "ssam_uuid_hits": 0,
+      "ssam_uuid_total": 4,
+      "dynamic_baseline": {
+        "status": "ok",
+        "batch_size": 4,
+        "throughput_tok_per_sec": 17.17,
+        "kv_cache_mb": 1544.62,
+        "peak_vram_mb": 62236.56
+      }
+    },
+    {
+      "batch_size": 8,
+      "prompt_len": 4096,
+      "window_size": 512,
+      "ssam_throughput_tok_per_sec": 15.27,
+      "ssam_kv_cache_mb": 387.0,
+      "ssam_peak_vram_mb": 59087.4,
+      "ssam_index_memory_mb": 2.41,
+      "ssam_max_phys_kv_len": 516,
+      "ssam_uuid_hits": 0,
+      "ssam_uuid_total": 8,
+      "dynamic_baseline": {
+        "status": "ok",
+        "batch_size": 8,
+        "throughput_tok_per_sec": 27.11,
+        "kv_cache_mb": 3089.25,
+        "peak_vram_mb": 66160.68
+      }
+    },
+    {
+      "batch_size": 16,
+      "prompt_len": 4096,
+      "window_size": 512,
+      "ssam_throughput_tok_per_sec": 18.31,
+      "ssam_kv_cache_mb": 774.0,
+      "ssam_peak_vram_mb": 59663.05,
+      "ssam_index_memory_mb": 4.82,
+      "ssam_max_phys_kv_len": 516,
+      "ssam_uuid_hits": 0,
+      "ssam_uuid_total": 16,
+      "dynamic_baseline": {
+        "status": "ok",
+        "batch_size": 16,
+        "throughput_tok_per_sec": 39.78,
+        "kv_cache_mb": 6178.5,
+        "peak_vram_mb": 74009.93
+      }
+    },
+    {
+      "batch_size": 32,
+      "prompt_len": 4096,
+      "window_size": 512,
+      "ssam_throughput_tok_per_sec": 20.46,
+      "ssam_kv_cache_mb": 1548.0,
+      "ssam_peak_vram_mb": 60453.44,
+      "ssam_index_memory_mb": 9.63,
+      "ssam_max_phys_kv_len": 516,
+      "ssam_uuid_hits": 0,
+      "ssam_uuid_total": 32,
+      "dynamic_baseline": {
+        "status": "oom",
+        "batch_size": 32,
+        "peak_vram_mb": 77253.44,
+        "error": "CUDA out of memory. Tried to allocate 1024.00 MiB. GPU 0 has a total capacity of 79.25 GiB of which 838.81 MiB is free. Including non-PyTorch memory, this process has 78.42 GiB memory in use. Of the a"
+      }
+    }
+  ]
+}
