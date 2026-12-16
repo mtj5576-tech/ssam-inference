@@ -10,10 +10,15 @@
 [![Speculative Speedup](https://img.shields.io/badge/Zero--VRAM%20Speculative-12.72x%20Bit--Exact-16A34A?style=flat-square)](#3-zero-extra-vram-speculative-decoding-k-sweep)
 [![A100 30B MoE](https://img.shields.io/badge/1x%20A100%2080GB%2030B--A3B%20MoE-4M%20Context%20(4%2C013.6x%20KV)-6D28D9?style=flat-square)](#cross-tier-hardware-scaling)
 [![Black-Box Audit](https://img.shields.io/badge/Offline%20Black--Box%20Audit-5%2F5%20Gates%20PASS-0F766E?style=flat-square)](docs/BLACKBOX_VERIFICATION.md)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mtj5576-tech/ssam-inference/blob/main/notebooks/sSAM_v0.2.1_Public_Blackbox_Repro_Colab.ipynb)
+[![GitHub Release v0.2.1](https://img.shields.io/badge/Black--Box%20Release-v0.2.1%20Wheels%20%26%20Docker-2563EB?style=flat-square)](https://github.com/mtj5576-tech/ssam-inference/releases/tag/v0.2.1)
 [![Technical Report PDF](https://img.shields.io/badge/Technical%20Report%20v0.2.1-English%20PDF-374151?style=flat-square)](reports/sSAM_Technical_Report_External_v0.2.1_EN.pdf)
 [![Contact](https://img.shields.io/badge/Research%20Contact-mtj5576%40gmail.com-EA580C?style=flat-square)](mailto:mtj5576@gmail.com)
 
 [Technical Report (PDF)](reports/sSAM_Technical_Report_External_v0.2.1_EN.pdf) •
+[One-Click Colab Repro](https://colab.research.google.com/github/mtj5576-tech/ssam-inference/blob/main/notebooks/sSAM_v0.2.1_Public_Blackbox_Repro_Colab.ipynb) •
+[Release v0.2.1 Binaries](https://github.com/mtj5576-tech/ssam-inference/releases/tag/v0.2.1) •
+[Harness Scripts](harness/) •
 [A100 72B Dense Spotlight](#spotlight-single-nvidia-a100-80gb--72b-dense-model) •
 [Cross-Tier Benchmarks](docs/BENCHMARK_RESULTS.md) •
 [Architecture](#architecture-at-a-glance) •
@@ -25,8 +30,8 @@
 
 ---
 
-> **Repository Scope & Collaboration Note**  
-> This repository publishes verified real-hardware benchmark data, high-resolution figures, architectural principles, honest capability boundaries, and offline black-box verification protocols for **sSAM v0.2.1** (summarizing Technical Report v0.2 and subsequent hardened black-box runs). Core proprietary engine source code is not open-sourced here; however, **audited, zero-source, air-gapped black-box evaluation packages** (Linux `cp311`/`cp312`/`cp313` wheels + read-only offline verification image) are available to researchers and inference engineering teams upon request for independent reproduction on your own GPUs and weights. Reach out anytime at **[mtj5576@gmail.com](mailto:mtj5576@gmail.com)**.
+> **Repository Scope & Direct Black-Box Reproducibility**  
+> This repository publishes the external English Technical Report v0.2.1 ([PDF](reports/sSAM_Technical_Report_External_v0.2.1_EN.pdf)), the audited Round-2 hardened **black-box evaluation artifacts** ([GitHub Release `v0.2.1`](https://github.com/mtj5576-tech/ssam-inference/releases/tag/v0.2.1): Linux `cp311`/`cp312`/`cp313` wheels + read-only offline CPU verification image + `SHA256SUMS.txt`), a zero-Drive **public Google Colab notebook** ([`notebooks/sSAM_v0.2.1_Public_Blackbox_Repro_Colab.ipynb`](notebooks/sSAM_v0.2.1_Public_Blackbox_Repro_Colab.ipynb)), and transparent open-source **evaluation harness scripts** ([`harness/`](harness/)). Core proprietary engine source code is not open-sourced here; every benchmark timer, memory counter, baseline comparison, and recall check is fully inspectable and independently reproducible on your own GPUs and weights. Reach out anytime at **[mtj5576@gmail.com](mailto:mtj5576@gmail.com)**.
 
 ---
 
@@ -259,7 +264,7 @@ Every release artifact passes an automated **Five-Gate Security Audit** before d
 - **Gate 4 (Static & Reflection Audit)**: Zero leaked internal symbols, variable names, numeric constants, or build paths across static `strings` and live runtime reflection.
 - **Gate 5 (Air-Gapped Container Forensics)**: Single-layer pure-UTC (`Z`) image, non-root `UID 1000`, `0` SUID/SGID binaries, root-owned read-only evaluation directory, 100% `RECORD` SHA256 integrity, passing all 7 automated black-box checks (A–G) under `--network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges:true`.
 
-See [`docs/BLACKBOX_VERIFICATION.md`](docs/BLACKBOX_VERIFICATION.md), [`SECURITY.md`](SECURITY.md), and [`artifacts/SHA256SUMS.txt`](artifacts/SHA256SUMS.txt) for exact verification commands and SHA256 digests.
+See [`docs/BLACKBOX_VERIFICATION.md`](docs/BLACKBOX_VERIFICATION.md), [`notebooks/sSAM_v0.2.1_Public_Blackbox_Repro_Colab.ipynb`](notebooks/sSAM_v0.2.1_Public_Blackbox_Repro_Colab.ipynb), [`harness/`](harness/), [`SECURITY.md`](SECURITY.md), [`artifacts/SHA256SUMS.txt`](artifacts/SHA256SUMS.txt), and [GitHub Release `v0.2.1`](https://github.com/mtj5576-tech/ssam-inference/releases/tag/v0.2.1) for direct downloads, one-click Colab reproduction, and SHA256 digests.
 
 ---
 

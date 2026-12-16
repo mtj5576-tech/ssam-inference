@@ -4,14 +4,16 @@ External research labs and engineering teams can independently verify sSAM v0.2.
 
 ---
 
-## 1. Audited Artifact Variants
+## 1. Audited Artifact Variants & Direct Downloads
 
-Two complementary delivery artifacts are produced from the same audited build pipeline:
+All Round-2 hardened evaluation artifacts are published directly on [GitHub Release `v0.2.1`](https://github.com/mtj5576-tech/ssam-inference/releases/tag/v0.2.1), alongside open reproduction scripts in [`harness/`](../harness/) and a zero-Drive [Public Google Colab Notebook](../notebooks/sSAM_v0.2.1_Public_Blackbox_Repro_Colab.ipynb):
 
 | Artifact | Purpose | Environment |
 | :--- | :--- | :--- |
 | `ssam-0.2.1-cp31{1,2,3}-cp31{1,2,3}-linux_x86_64.whl` | **GPU & CPU Benchmarking** (~818–891 KB) | Install directly via `pip install --no-deps` into an existing Linux CUDA PyTorch environment (Python 3.11 / 3.12 / 3.13) |
 | `ssam-blackbox-eval-0.2.1-cpu.tar.gz` | **Air-Gapped Functional & Security Self-Check** (270 MB) | Single-layer pure-UTC read-only CPU Docker image for zero-trust offline verification (Checks A–G). *Not for `--gpus all` LLM runs; use the wheels above on GPU hosts.* |
+| `notebooks/sSAM_v0.2.1_Public_Blackbox_Repro_Colab.ipynb` | **Zero-Setup Cloud GPU Reproduction** | [Open in Google Colab](https://colab.research.google.com/github/mtj5576-tech/ssam-inference/blob/main/notebooks/sSAM_v0.2.1_Public_Blackbox_Repro_Colab.ipynb) on T4 15GB, L4 24GB, or A100 40/80GB with automatic SHA256 verification and open HF weights |
+| `harness/*.py` | **Inspectable Evaluation Scripts** | `verify_blackbox_suite.py`, `bench_oom_scaling.py`, `bench_long_recall.py`, `bench_spec_decode.py`, `bench_continuous_batch.py` |
 
 SHA256 digests for the latest Round-2 hardened release are published in [`artifacts/SHA256SUMS.txt`](../artifacts/SHA256SUMS.txt).
 
@@ -110,9 +112,7 @@ output_ids = model.generate(
 
 ---
 
-## 4. How to Request an Evaluation Kit
+## 4. Direct Download & Custom Enterprise Evaluation
 
-To request the audited offline black-box evaluation wheels or CPU verification image:
-
-1. Email **[mtj5576@gmail.com](mailto:mtj5576@gmail.com)**, or open a [Black-Box Evaluation Kit Request](../.github/ISSUE_TEMPLATE/blackbox_eval_request.yml) issue.
-2. Include your affiliation or research focus, target GPU model, Python version (`3.11`, `3.12`, or `3.13`), and models/workloads you plan to benchmark.
+- **Direct Public Download**: Download the audited Round-2 wheels (`cp311`/`cp312`/`cp313`), offline CPU Docker image, and `SHA256SUMS.txt` directly from [GitHub Release `v0.2.1`](https://github.com/mtj5576-tech/ssam-inference/releases/tag/v0.2.1), or launch the zero-setup [Google Colab Notebook](https://colab.research.google.com/github/mtj5576-tech/ssam-inference/blob/main/notebooks/sSAM_v0.2.1_Public_Blackbox_Repro_Colab.ipynb).
+- **Custom ABI / Joint Benchmarks**: Email **[mtj5576@gmail.com](mailto:mtj5576@gmail.com)**, or open a [Black-Box Evaluation Kit Request](../.github/ISSUE_TEMPLATE/blackbox_eval_request.yml) issue with your target GPU, Python ABI, and benchmark workload.
