@@ -4,18 +4,18 @@ External research labs and engineering teams can independently verify sSAM v0.2.
 
 ---
 
-## 1. Audited Artifact Variants & Direct Downloads
+## 1. Evaluation Access Update (Transition to Hosted API)
 
-All Round-2 hardened evaluation artifacts are published directly on [GitHub Release `v0.2.1`](https://github.com/mtj5576-tech/ssam-inference/releases/tag/v0.2.1), alongside open reproduction scripts in [`harness/`](../harness/) and a zero-Drive [Public Google Colab Notebook](../notebooks/sSAM_v0.2.1_Public_Blackbox_Repro_Colab.ipynb):
+> **Notice**: Public GitHub Release `v0.2.1` black-box binary downloads (`cp311`/`cp312`/`cp313` wheels, the offline CPU Docker archive, and the release-linked Colab notebook) have been taken offline. We are transitioning external evaluation to an **upcoming invite-only hosted API endpoint** (OpenAI-compatible) backed by the next-generation sSAM architecture, providing zero-setup testing while keeping proprietary inference binaries strictly server-side.
 
-| Artifact | Purpose | Environment |
-| :--- | :--- | :--- |
-| `ssam-0.2.1-cp31{1,2,3}-cp31{1,2,3}-linux_x86_64.whl` | **GPU & CPU Benchmarking** (~818–891 KB) | Install directly via `pip install --no-deps` into an existing Linux CUDA PyTorch environment (Python 3.11 / 3.12 / 3.13) |
-| `ssam-blackbox-eval-0.2.1-cpu.tar.gz` | **Air-Gapped Functional & Security Self-Check** (270 MB) | Flattened minimal-layer (2-layer OCI: rootfs + 32 B empty metadata layer) pure-UTC read-only CPU Docker image for zero-trust offline verification (Checks A–G). *Not for `--gpus all` LLM runs; use the wheels above on GPU hosts.* |
-| `notebooks/sSAM_v0.2.1_Public_Blackbox_Repro_Colab.ipynb` | **Zero-Setup Cloud GPU Reproduction** | [Open in Google Colab](https://colab.research.google.com/github/mtj5576-tech/ssam-inference/blob/main/notebooks/sSAM_v0.2.1_Public_Blackbox_Repro_Colab.ipynb) on T4 15GB, L4 24GB, or A100 40/80GB with automatic SHA256 verification and open HF weights |
-| `harness/*.py` | **Inspectable Evaluation Scripts** | `verify_blackbox_suite.py`, `bench_oom_scaling.py`, `bench_long_recall.py`, `bench_spec_decode.py`, `bench_continuous_batch.py` |
+The open-source evaluation harness scripts ([`harness/`](../harness/)), sanitized raw JSON benchmark logs ([`results/raw/`](../results/raw/)), and table audit script ([`scripts/verify_benchmark_tables.py`](../scripts/verify_benchmark_tables.py)) remain publicly inspectable in this repository:
 
-SHA256 digests for the latest Round-2 hardened release are published in [`artifacts/SHA256SUMS.txt`](../artifacts/SHA256SUMS.txt).
+| Resource | Status | Purpose |
+| :--- | :---: | :--- |
+| **Invite-Only Hosted API Endpoint** | Upcoming | Zero-setup OpenAI-compatible evaluation endpoint for next-generation sSAM; request early access via email |
+| `harness/*.py` | Public | Inspectable evaluation scripts (`verify_blackbox_suite.py`, `bench_oom_scaling.py`, `bench_long_recall.py`, `bench_spec_decode.py`, `bench_continuous_batch.py`) |
+| `results/raw/` + `scripts/verify_benchmark_tables.py` | Public | Sanitized raw JSON run logs and automated verification script for all published benchmark tables |
+| `v0.2.1` public wheels, CPU Docker archive & Colab notebook | Retired | Public binary downloads removed; historical SHA256 record archived in [`artifacts/SHA256SUMS.txt`](../artifacts/SHA256SUMS.txt) |
 
 ---
 
@@ -128,7 +128,6 @@ output_ids = model.generate(
 
 ---
 
-## 4. Direct Download & Custom Enterprise Evaluation
+## 4. Requesting Hosted API Access & Joint Benchmarks
 
-- **Direct Public Download**: Download the audited Round-2 wheels (`cp311`/`cp312`/`cp313`), offline CPU Docker image, and `SHA256SUMS.txt` directly from [GitHub Release `v0.2.1`](https://github.com/mtj5576-tech/ssam-inference/releases/tag/v0.2.1), or launch the zero-setup [Google Colab Notebook](https://colab.research.google.com/github/mtj5576-tech/ssam-inference/blob/main/notebooks/sSAM_v0.2.1_Public_Blackbox_Repro_Colab.ipynb).
-- **Custom ABI / Joint Benchmarks**: Email **[mtj5576@gmail.com](mailto:mtj5576@gmail.com)**, or open a [Black-Box Evaluation Kit Request](../.github/ISSUE_TEMPLATE/blackbox_eval_request.yml) issue with your target GPU, Python ABI, and benchmark workload.
+- **Invite-Only Hosted API Preview**: Public v0.2.1 black-box binary downloads have been retired. Email **[mtj5576@gmail.com](mailto:mtj5576@gmail.com)** or open an [Evaluation Request](../.github/ISSUE_TEMPLATE/blackbox_eval_request.yml) issue with your target context length and benchmark workload to request early API access.
