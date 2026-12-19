@@ -1,0 +1,2872 @@
+{
+  "benchmark": "nvidia_ruler_13task_v04",
+  "ruler_repo": "https://github.com/NVIDIA/RULER.git",
+  "ruler_commit": "db43f92ff634bbce1c33d1fb15858aec4bba509a",
+  "lengths": [
+    4096,
+    16384
+  ],
+  "methods": [
+    "native_full_kv",
+    "ext_streaming_llm",
+    "ext_knorm",
+    "ext_snapkv",
+    "ext_pyramidkv",
+    "ext_expected_attn",
+    "ext_h2o",
+    "ssam_v04_full"
+  ],
+  "tasks": [
+    "niah_single_1",
+    "niah_single_2",
+    "niah_single_3",
+    "niah_multikey_1",
+    "niah_multikey_2",
+    "niah_multikey_3",
+    "niah_multivalue",
+    "niah_multiquery",
+    "vt",
+    "cwe",
+    "fwe",
+    "qa_1",
+    "qa_2"
+  ],
+  "categories": {
+    "Retrieval (NIAH)": [
+      "niah_single_1",
+      "niah_single_2",
+      "niah_single_3",
+      "niah_multikey_1",
+      "niah_multikey_2",
+      "niah_multikey_3",
+      "niah_multivalue",
+      "niah_multiquery"
+    ],
+    "Multi-Hop Tracing": [
+      "vt"
+    ],
+    "Aggregation": [
+      "cwe",
+      "fwe"
+    ],
+    "Question Answering": [
+      "qa_1",
+      "qa_2"
+    ]
+  },
+  "method_display_names": {
+    "native_full_kv": "Native Full-KV (DynamicCache)",
+    "ext_streaming_llm": "StreamingLLM (ICLR 2024)",
+    "ext_knorm": "KnormPress (EMNLP 2024)",
+    "ext_snapkv": "SnapKV (NeurIPS 2024)",
+    "ext_pyramidkv": "PyramidKV (2024)",
+    "ext_expected_attn": "ExpectedAttention (NVIDIA KVPress)",
+    "ext_h2o": "H2O / TOVA Streaming (NeurIPS 2023)",
+    "ssam_v04_full": "sSAM v0.4.2 Full (Cognitive Hybrid + Dual-Gate)"
+  },
+  "scores": {
+    "4096": {
+      "native_full_kv": {
+        "status": "ok",
+        "tasks": {
+          "niah_single_1": 100.0,
+          "niah_single_2": 100.0,
+          "niah_single_3": 100.0,
+          "niah_multikey_1": 100.0,
+          "niah_multikey_2": 100.0,
+          "niah_multikey_3": 100.0,
+          "niah_multivalue": 100.0,
+          "niah_multiquery": 100.0,
+          "vt": 100.0,
+          "cwe": 99.0,
+          "fwe": 80.0,
+          "qa_1": 50.0,
+          "qa_2": 60.0
+        },
+        "categories": {
+          "Retrieval (NIAH)": 100.0,
+          "Multi-Hop Tracing": 100.0,
+          "Aggregation": 89.5,
+          "Question Answering": 55.0
+        },
+        "overall": 91.46,
+        "evaluated_tasks": 13,
+        "max_peak_vram_mb": 14834.04,
+        "mean_kv_mb": 209.967,
+        "mean_prefill_tps": 2488.08,
+        "mean_prefill_tok_s": 2488.08,
+        "full_scan_prefill_tok_s": 2488.08,
+        "full_scan_task_count": 13,
+        "fast_path_task_count": 0,
+        "mean_decode_tps": 16.51,
+        "total_elapsed_sec": 1090.81,
+        "total_elapsed_s": 1090.81,
+        "rope_mode": "native",
+        "backend_used": "hf:DynamicCache",
+        "routing_counts": {}
+      },
+      "ext_streaming_llm": {
+        "status": "ok",
+        "tasks": {
+          "niah_single_1": 10.0,
+          "niah_single_2": 10.0,
+          "niah_single_3": 0.0,
+          "niah_multikey_1": 10.0,
+          "niah_multikey_2": 30.0,
+          "niah_multikey_3": 30.0,
+          "niah_multivalue": 10.0,
+          "niah_multiquery": 5.0,
+          "vt": 0.0,
+          "cwe": 71.0,
+          "fwe": 90.0,
+          "qa_1": 50.0,
+          "qa_2": 40.0
+        },
+        "categories": {
+          "Retrieval (NIAH)": 13.12,
+          "Multi-Hop Tracing": 0.0,
+          "Aggregation": 80.5,
+          "Question Answering": 45.0
+        },
+        "overall": 27.38,
+        "evaluated_tasks": 13,
+        "max_peak_vram_mb": 14625.26,
+        "mean_kv_mb": 21.273,
+        "mean_prefill_tps": 2618.82,
+        "mean_prefill_tok_s": 2618.82,
+        "full_scan_prefill_tok_s": 2618.82,
+        "full_scan_task_count": 13,
+        "fast_path_task_count": 0,
+        "mean_decode_tps": 16.9,
+        "total_elapsed_sec": 1066.97,
+        "total_elapsed_s": 1066.97,
+        "rope_mode": "native",
+        "backend_used": "ssam:RingSinkWindowCache(StreamingLLM)",
+        "routing_counts": {}
+      },
+      "ext_knorm": {
+        "status": "ok",
+        "tasks": {
+          "niah_single_1": 10.0,
+          "niah_single_2": 0.0,
+          "niah_single_3": 0.0,
+          "niah_multikey_1": 10.0,
+          "niah_multikey_2": 20.0,
+          "niah_multikey_3": 10.0,
+          "niah_multivalue": 7.5,
+          "niah_multiquery": 5.0,
+          "vt": 0.0,
+          "cwe": 76.0,
+          "fwe": 93.33,
+          "qa_1": 40.0,
+          "qa_2": 40.0
+        },
+        "categories": {
+          "Retrieval (NIAH)": 7.81,
+          "Multi-Hop Tracing": 0.0,
+          "Aggregation": 84.66,
+          "Question Answering": 40.0
+        },
+        "overall": 23.99,
+        "evaluated_tasks": 13,
+        "max_peak_vram_mb": 14625.21,
+        "mean_kv_mb": 21.219,
+        "mean_prefill_tps": 2615.5,
+        "mean_prefill_tok_s": 2615.5,
+        "full_scan_prefill_tok_s": 2615.5,
+        "full_scan_task_count": 13,
+        "fast_path_task_count": 0,
+        "mean_decode_tps": 16.41,
+        "total_elapsed_sec": 1087.01,
+        "total_elapsed_s": 1087.01,
+        "rope_mode": "native",
+        "backend_used": "builtin:KnormStreamingCache",
+        "routing_counts": {}
+      },
+      "ext_snapkv": {
+        "status": "ok",
+        "tasks": {
+          "niah_single_1": 100.0,
+          "niah_single_2": 90.0,
+          "niah_single_3": 0.0,
+          "niah_multikey_1": 20.0,
+          "niah_multikey_2": 20.0,
+          "niah_multikey_3": 10.0,
+          "niah_multivalue": 0.0,
+          "niah_multiquery": 20.0,
+          "vt": 40.0,
+          "cwe": 68.0,
+          "fwe": 43.33,
+          "qa_1": 50.0,
+          "qa_2": 60.0
+        },
+        "categories": {
+          "Retrieval (NIAH)": 32.5,
+          "Multi-Hop Tracing": 40.0,
+          "Aggregation": 55.66,
+          "Question Answering": 55.0
+        },
+        "overall": 40.1,
+        "evaluated_tasks": 13,
+        "max_peak_vram_mb": 14830.27,
+        "mean_kv_mb": 26.582,
+        "mean_prefill_tps": 2315.55,
+        "mean_prefill_tok_s": 2315.55,
+        "full_scan_prefill_tok_s": 2315.55,
+        "full_scan_task_count": 13,
+        "fast_path_task_count": 0,
+        "mean_decode_tps": 17.05,
+        "total_elapsed_sec": 1075.2,
+        "total_elapsed_s": 1075.2,
+        "rope_mode": "native",
+        "backend_used": "builtin:SnapKV_SDPA",
+        "routing_counts": {}
+      },
+      "ext_pyramidkv": {
+        "status": "ok",
+        "tasks": {
+          "niah_single_1": 100.0,
+          "niah_single_2": 50.0,
+          "niah_single_3": 0.0,
+          "niah_multikey_1": 10.0,
+          "niah_multikey_2": 20.0,
+          "niah_multikey_3": 10.0,
+          "niah_multivalue": 2.5,
+          "niah_multiquery": 10.0,
+          "vt": 24.0,
+          "cwe": 63.0,
+          "fwe": 40.0,
+          "qa_1": 50.0,
+          "qa_2": 60.0
+        },
+        "categories": {
+          "Retrieval (NIAH)": 25.31,
+          "Multi-Hop Tracing": 24.0,
+          "Aggregation": 51.5,
+          "Question Answering": 55.0
+        },
+        "overall": 33.81,
+        "evaluated_tasks": 13,
+        "max_peak_vram_mb": 14830.27,
+        "mean_kv_mb": 26.582,
+        "mean_prefill_tps": 2321.5,
+        "mean_prefill_tok_s": 2321.5,
+        "full_scan_prefill_tok_s": 2321.5,
+        "full_scan_task_count": 13,
+        "fast_path_task_count": 0,
+        "mean_decode_tps": 17.04,
+        "total_elapsed_sec": 1075.81,
+        "total_elapsed_s": 1075.81,
+        "rope_mode": "native",
+        "backend_used": "builtin:PyramidKV_SDPA",
+        "routing_counts": {}
+      },
+      "ext_expected_attn": {
+        "status": "ok",
+        "tasks": {
+          "niah_single_1": 20.0,
+          "niah_single_2": 0.0,
+          "niah_single_3": 0.0,
+          "niah_multikey_1": 10.0,
+          "niah_multikey_2": 20.0,
+          "niah_multikey_3": 10.0,
+          "niah_multivalue": 7.5,
+          "niah_multiquery": 5.0,
+          "vt": 2.0,
+          "cwe": 75.0,
+          "fwe": 83.33,
+          "qa_1": 50.0,
+          "qa_2": 60.0
+        },
+        "categories": {
+          "Retrieval (NIAH)": 9.06,
+          "Multi-Hop Tracing": 2.0,
+          "Aggregation": 79.16,
+          "Question Answering": 55.0
+        },
+        "overall": 26.37,
+        "evaluated_tasks": 13,
+        "max_peak_vram_mb": 14883.42,
+        "mean_kv_mb": 26.582,
+        "mean_prefill_tps": 2251.22,
+        "mean_prefill_tok_s": 2251.22,
+        "full_scan_prefill_tok_s": 2251.22,
+        "full_scan_task_count": 13,
+        "fast_path_task_count": 0,
+        "mean_decode_tps": 17.04,
+        "total_elapsed_sec": 1080.9,
+        "total_elapsed_s": 1080.9,
+        "rope_mode": "native",
+        "backend_used": "builtin:ExpectedAttention_SDPA",
+        "routing_counts": {}
+      },
+      "ext_h2o": {
+        "status": "ok",
+        "tasks": {
+          "niah_single_1": 10.0,
+          "niah_single_2": 0.0,
+          "niah_single_3": 0.0,
+          "niah_multikey_1": 10.0,
+          "niah_multikey_2": 20.0,
+          "niah_multikey_3": 10.0,
+          "niah_multivalue": 7.5,
+          "niah_multiquery": 5.0,
+          "vt": 6.0,
+          "cwe": 85.0,
+          "fwe": 60.0,
+          "qa_1": 60.0,
+          "qa_2": 60.0
+        },
+        "categories": {
+          "Retrieval (NIAH)": 7.81,
+          "Multi-Hop Tracing": 6.0,
+          "Aggregation": 72.5,
+          "Question Answering": 60.0
+        },
+        "overall": 25.65,
+        "evaluated_tasks": 13,
+        "max_peak_vram_mb": 14625.38,
+        "mean_kv_mb": 21.385,
+        "mean_prefill_tps": 2598.74,
+        "mean_prefill_tok_s": 2598.74,
+        "full_scan_prefill_tok_s": 2598.74,
+        "full_scan_task_count": 13,
+        "fast_path_task_count": 0,
+        "mean_decode_tps": 11.15,
+        "total_elapsed_sec": 1453.36,
+        "total_elapsed_s": 1453.36,
+        "rope_mode": "native",
+        "backend_used": "builtin:H2OStreamingCache",
+        "routing_counts": {}
+      },
+      "ssam_v04_full": {
+        "status": "ok",
+        "tasks": {
+          "niah_single_1": 100.0,
+          "niah_single_2": 100.0,
+          "niah_single_3": 100.0,
+          "niah_multikey_1": 100.0,
+          "niah_multikey_2": 100.0,
+          "niah_multikey_3": 100.0,
+          "niah_multivalue": 100.0,
+          "niah_multiquery": 100.0,
+          "vt": 96.0,
+          "cwe": 96.0,
+          "fwe": 93.33,
+          "qa_1": 60.0,
+          "qa_2": 40.0
+        },
+        "categories": {
+          "Retrieval (NIAH)": 100.0,
+          "Multi-Hop Tracing": 96.0,
+          "Aggregation": 94.66,
+          "Question Answering": 50.0
+        },
+        "overall": 91.18,
+        "evaluated_tasks": 13,
+        "max_peak_vram_mb": 14684.19,
+        "mean_kv_mb": 21.226,
+        "mean_prefill_tps": 6316.24,
+        "mean_prefill_tok_s": 6316.24,
+        "full_scan_prefill_tok_s": 2285.38,
+        "full_scan_task_count": 11,
+        "fast_path_task_count": 2,
+        "mean_decode_tps": 16.76,
+        "total_elapsed_sec": 1069.25,
+        "total_elapsed_s": 1069.25,
+        "rope_mode": "native",
+        "backend_used": "ssam:v04(sparse:11,agg:2)",
+        "routing_counts": {
+          "sparse_evidence": 11,
+          "aggregation_window": 2
+        }
+      }
+    },
+    "16384": {
+      "native_full_kv": {
+        "status": "ok",
+        "tasks": {
+          "niah_single_1": 100.0,
+          "niah_single_2": 100.0,
+          "niah_single_3": 100.0,
+          "niah_multikey_1": 100.0,
+          "niah_multikey_2": 100.0,
+          "niah_multikey_3": 90.0,
+          "niah_multivalue": 95.0,
+          "niah_multiquery": 100.0,
+          "vt": 98.0,
+          "cwe": 83.0,
+          "fwe": 90.0,
+          "qa_1": 50.0,
+          "qa_2": 50.0
+        },
+        "categories": {
+          "Retrieval (NIAH)": 98.12,
+          "Multi-Hop Tracing": 98.0,
+          "Aggregation": 86.5,
+          "Question Answering": 50.0
+        },
+        "overall": 88.92,
+        "evaluated_tasks": 13,
+        "max_peak_vram_mb": 15699.49,
+        "mean_kv_mb": 876.274,
+        "mean_prefill_tps": 1895.18,
+        "mean_prefill_tok_s": 1895.18,
+        "full_scan_prefill_tok_s": 1895.18,
+        "full_scan_task_count": 13,
+        "fast_path_task_count": 0,
+        "mean_decode_tps": 15.02,
+        "total_elapsed_sec": 2071.17,
+        "total_elapsed_s": 2071.17,
+        "rope_mode": "native",
+        "backend_used": "hf:DynamicCache",
+        "routing_counts": {}
+      },
+      "ext_streaming_llm": {
+        "status": "ok",
+        "tasks": {
+          "niah_single_1": 0.0,
+          "niah_single_2": 0.0,
+          "niah_single_3": 0.0,
+          "niah_multikey_1": 0.0,
+          "niah_multikey_2": 0.0,
+          "niah_multikey_3": 0.0,
+          "niah_multivalue": 0.0,
+          "niah_multiquery": 2.5,
+          "vt": 4.0,
+          "cwe": 30.0,
+          "fwe": 90.0,
+          "qa_1": 20.0,
+          "qa_2": 20.0
+        },
+        "categories": {
+          "Retrieval (NIAH)": 0.31,
+          "Multi-Hop Tracing": 4.0,
+          "Aggregation": 60.0,
+          "Question Answering": 20.0
+        },
+        "overall": 12.81,
+        "evaluated_tasks": 13,
+        "max_peak_vram_mb": 14625.35,
+        "mean_kv_mb": 21.273,
+        "mean_prefill_tps": 2603.98,
+        "mean_prefill_tok_s": 2603.98,
+        "full_scan_prefill_tok_s": 2603.98,
+        "full_scan_task_count": 13,
+        "fast_path_task_count": 0,
+        "mean_decode_tps": 16.99,
+        "total_elapsed_sec": 1665.92,
+        "total_elapsed_s": 1665.92,
+        "rope_mode": "native",
+        "backend_used": "ssam:RingSinkWindowCache(StreamingLLM)",
+        "routing_counts": {}
+      },
+      "ext_knorm": {
+        "status": "ok",
+        "tasks": {
+          "niah_single_1": 0.0,
+          "niah_single_2": 0.0,
+          "niah_single_3": 0.0,
+          "niah_multikey_1": 0.0,
+          "niah_multikey_2": 0.0,
+          "niah_multikey_3": 0.0,
+          "niah_multivalue": 0.0,
+          "niah_multiquery": 2.5,
+          "vt": 0.0,
+          "cwe": 25.0,
+          "fwe": 76.67,
+          "qa_1": 20.0,
+          "qa_2": 20.0
+        },
+        "categories": {
+          "Retrieval (NIAH)": 0.31,
+          "Multi-Hop Tracing": 0.0,
+          "Aggregation": 50.84,
+          "Question Answering": 20.0
+        },
+        "overall": 11.09,
+        "evaluated_tasks": 13,
+        "max_peak_vram_mb": 14625.3,
+        "mean_kv_mb": 21.219,
+        "mean_prefill_tps": 2599.56,
+        "mean_prefill_tok_s": 2599.56,
+        "full_scan_prefill_tok_s": 2599.56,
+        "full_scan_task_count": 13,
+        "fast_path_task_count": 0,
+        "mean_decode_tps": 16.48,
+        "total_elapsed_sec": 1687.91,
+        "total_elapsed_s": 1687.91,
+        "rope_mode": "native",
+        "backend_used": "builtin:KnormStreamingCache",
+        "routing_counts": {}
+      },
+      "ext_snapkv": {
+        "status": "ok",
+        "tasks": {
+          "niah_single_1": 100.0,
+          "niah_single_2": 70.0,
+          "niah_single_3": 0.0,
+          "niah_multikey_1": 40.0,
+          "niah_multikey_2": 0.0,
+          "niah_multikey_3": 0.0,
+          "niah_multivalue": 0.0,
+          "niah_multiquery": 5.0,
+          "vt": 40.0,
+          "cwe": 11.0,
+          "fwe": 56.67,
+          "qa_1": 50.0,
+          "qa_2": 50.0
+        },
+        "categories": {
+          "Retrieval (NIAH)": 26.88,
+          "Multi-Hop Tracing": 40.0,
+          "Aggregation": 33.84,
+          "Question Answering": 50.0
+        },
+        "overall": 32.51,
+        "evaluated_tasks": 13,
+        "max_peak_vram_mb": 15693.86,
+        "mean_kv_mb": 26.582,
+        "mean_prefill_tps": 1857.99,
+        "mean_prefill_tok_s": 1857.99,
+        "full_scan_prefill_tok_s": 1857.99,
+        "full_scan_task_count": 13,
+        "fast_path_task_count": 0,
+        "mean_decode_tps": 16.94,
+        "total_elapsed_sec": 1995.77,
+        "total_elapsed_s": 1995.77,
+        "rope_mode": "native",
+        "backend_used": "builtin:SnapKV_SDPA",
+        "routing_counts": {}
+      },
+      "ext_pyramidkv": {
+        "status": "ok",
+        "tasks": {
+          "niah_single_1": 100.0,
+          "niah_single_2": 50.0,
+          "niah_single_3": 0.0,
+          "niah_multikey_1": 10.0,
+          "niah_multikey_2": 0.0,
+          "niah_multikey_3": 0.0,
+          "niah_multivalue": 0.0,
+          "niah_multiquery": 5.0,
+          "vt": 24.0,
+          "cwe": 16.0,
+          "fwe": 53.33,
+          "qa_1": 60.0,
+          "qa_2": 50.0
+        },
+        "categories": {
+          "Retrieval (NIAH)": 20.62,
+          "Multi-Hop Tracing": 24.0,
+          "Aggregation": 34.66,
+          "Question Answering": 55.0
+        },
+        "overall": 28.33,
+        "evaluated_tasks": 13,
+        "max_peak_vram_mb": 15693.86,
+        "mean_kv_mb": 26.582,
+        "mean_prefill_tps": 1854.98,
+        "mean_prefill_tok_s": 1854.98,
+        "full_scan_prefill_tok_s": 1854.98,
+        "full_scan_task_count": 13,
+        "fast_path_task_count": 0,
+        "mean_decode_tps": 16.9,
+        "total_elapsed_sec": 2001.83,
+        "total_elapsed_s": 2001.83,
+        "rope_mode": "native",
+        "backend_used": "builtin:PyramidKV_SDPA",
+        "routing_counts": {}
+      },
+      "ext_expected_attn": {
+        "status": "ok",
+        "tasks": {
+          "niah_single_1": 10.0,
+          "niah_single_2": 0.0,
+          "niah_single_3": 0.0,
+          "niah_multikey_1": 0.0,
+          "niah_multikey_2": 0.0,
+          "niah_multikey_3": 0.0,
+          "niah_multivalue": 0.0,
+          "niah_multiquery": 2.5,
+          "vt": 4.0,
+          "cwe": 2.0,
+          "fwe": 63.33,
+          "qa_1": 50.0,
+          "qa_2": 50.0
+        },
+        "categories": {
+          "Retrieval (NIAH)": 1.56,
+          "Multi-Hop Tracing": 4.0,
+          "Aggregation": 32.66,
+          "Question Answering": 50.0
+        },
+        "overall": 13.99,
+        "evaluated_tasks": 13,
+        "max_peak_vram_mb": 15748.88,
+        "mean_kv_mb": 26.582,
+        "mean_prefill_tps": 1788.79,
+        "mean_prefill_tok_s": 1788.79,
+        "full_scan_prefill_tok_s": 1788.79,
+        "full_scan_task_count": 13,
+        "fast_path_task_count": 0,
+        "mean_decode_tps": 16.89,
+        "total_elapsed_sec": 2044.49,
+        "total_elapsed_s": 2044.49,
+        "rope_mode": "native",
+        "backend_used": "builtin:ExpectedAttention_SDPA",
+        "routing_counts": {}
+      },
+      "ext_h2o": {
+        "status": "ok",
+        "tasks": {
+          "niah_single_1": 0.0,
+          "niah_single_2": 0.0,
+          "niah_single_3": 0.0,
+          "niah_multikey_1": 0.0,
+          "niah_multikey_2": 0.0,
+          "niah_multikey_3": 0.0,
+          "niah_multivalue": 0.0,
+          "niah_multiquery": 2.5,
+          "vt": 6.0,
+          "cwe": 33.0,
+          "fwe": 80.0,
+          "qa_1": 20.0,
+          "qa_2": 20.0
+        },
+        "categories": {
+          "Retrieval (NIAH)": 0.31,
+          "Multi-Hop Tracing": 6.0,
+          "Aggregation": 56.5,
+          "Question Answering": 20.0
+        },
+        "overall": 12.42,
+        "evaluated_tasks": 13,
+        "max_peak_vram_mb": 14625.48,
+        "mean_kv_mb": 21.385,
+        "mean_prefill_tps": 2606.19,
+        "mean_prefill_tok_s": 2606.19,
+        "full_scan_prefill_tok_s": 2606.19,
+        "full_scan_task_count": 13,
+        "fast_path_task_count": 0,
+        "mean_decode_tps": 10.72,
+        "total_elapsed_sec": 2117.81,
+        "total_elapsed_s": 2117.81,
+        "rope_mode": "native",
+        "backend_used": "builtin:H2OStreamingCache",
+        "routing_counts": {}
+      },
+      "ssam_v04_full": {
+        "status": "ok",
+        "tasks": {
+          "niah_single_1": 100.0,
+          "niah_single_2": 100.0,
+          "niah_single_3": 100.0,
+          "niah_multikey_1": 100.0,
+          "niah_multikey_2": 100.0,
+          "niah_multikey_3": 100.0,
+          "niah_multivalue": 100.0,
+          "niah_multiquery": 100.0,
+          "vt": 96.0,
+          "cwe": 90.0,
+          "fwe": 93.33,
+          "qa_1": 40.0,
+          "qa_2": 30.0
+        },
+        "categories": {
+          "Retrieval (NIAH)": 100.0,
+          "Multi-Hop Tracing": 96.0,
+          "Aggregation": 91.66,
+          "Question Answering": 35.0
+        },
+        "overall": 88.41,
+        "evaluated_tasks": 13,
+        "max_peak_vram_mb": 14667.65,
+        "mean_kv_mb": 21.225,
+        "mean_prefill_tps": 17816.51,
+        "mean_prefill_tok_s": 17816.51,
+        "full_scan_prefill_tok_s": 2575.17,
+        "full_scan_task_count": 11,
+        "fast_path_task_count": 2,
+        "mean_decode_tps": 16.65,
+        "total_elapsed_sec": 1577.76,
+        "total_elapsed_s": 1577.76,
+        "rope_mode": "native",
+        "backend_used": "ssam:v04(sparse:11,agg:2)",
+        "routing_counts": {
+          "sparse_evidence": 11,
+          "aggregation_window": 2
+        }
+      }
+    }
+  },
+  "telemetry": {
+    "_meta": {
+      "ruler_commit": "db43f92ff634bbce1c33d1fb15858aec4bba509a",
+      "num_samples": 10,
+      "external_backend": "auto",
+      "kvpress_probe": {
+        "available": false,
+        "compatible": false,
+        "version": "",
+        "reason": "kvpress is not installed"
+      }
+    },
+    "4096": {
+      "native_full_kv": {
+        "niah_single_1": {
+          "samples": 10,
+          "elapsed_sec": 102.0,
+          "max_peak_vram_mb": 14821.37,
+          "mean_kv_mb": 222.72,
+          "mean_prefill_tps": 2568.4,
+          "mean_decode_tps": 16.46,
+          "rope_mode": "native",
+          "backend_used": "hf:DynamicCache"
+        },
+        "_status": "ok",
+        "niah_single_2": {
+          "samples": 10,
+          "elapsed_sec": 101.99,
+          "max_peak_vram_mb": 14822.72,
+          "mean_kv_mb": 223.715,
+          "mean_prefill_tps": 2496.06,
+          "mean_decode_tps": 16.44,
+          "rope_mode": "native",
+          "backend_used": "hf:DynamicCache"
+        },
+        "niah_single_3": {
+          "samples": 10,
+          "elapsed_sec": 99.36,
+          "max_peak_vram_mb": 14822.77,
+          "mean_kv_mb": 193.566,
+          "mean_prefill_tps": 2477.38,
+          "mean_decode_tps": 16.53,
+          "rope_mode": "native",
+          "backend_used": "hf:DynamicCache"
+        },
+        "niah_multikey_1": {
+          "samples": 10,
+          "elapsed_sec": 100.6,
+          "max_peak_vram_mb": 14822.88,
+          "mean_kv_mb": 203.334,
+          "mean_prefill_tps": 2482.75,
+          "mean_decode_tps": 16.47,
+          "rope_mode": "native",
+          "backend_used": "hf:DynamicCache"
+        },
+        "niah_multikey_2": {
+          "samples": 10,
+          "elapsed_sec": 101.32,
+          "max_peak_vram_mb": 14821.6,
+          "mean_kv_mb": 211.356,
+          "mean_prefill_tps": 2486.59,
+          "mean_decode_tps": 16.45,
+          "rope_mode": "native",
+          "backend_used": "hf:DynamicCache"
+        },
+        "niah_multikey_3": {
+          "samples": 10,
+          "elapsed_sec": 102.12,
+          "max_peak_vram_mb": 14821.25,
+          "mean_kv_mb": 220.949,
+          "mean_prefill_tps": 2462.17,
+          "mean_decode_tps": 16.43,
+          "rope_mode": "native",
+          "backend_used": "hf:DynamicCache"
+        },
+        "niah_multivalue": {
+          "samples": 10,
+          "elapsed_sec": 101.23,
+          "max_peak_vram_mb": 14822.65,
+          "mean_kv_mb": 213.248,
+          "mean_prefill_tps": 2476.52,
+          "mean_decode_tps": 16.47,
+          "rope_mode": "native",
+          "backend_used": "hf:DynamicCache"
+        },
+        "niah_multiquery": {
+          "samples": 10,
+          "elapsed_sec": 101.25,
+          "max_peak_vram_mb": 14822.77,
+          "mean_kv_mb": 206.795,
+          "mean_prefill_tps": 2489.5,
+          "mean_decode_tps": 16.43,
+          "rope_mode": "native",
+          "backend_used": "hf:DynamicCache"
+        },
+        "vt": {
+          "samples": 10,
+          "elapsed_sec": 43.27,
+          "max_peak_vram_mb": 14832.74,
+          "mean_kv_mb": 222.824,
+          "mean_prefill_tps": 2503.87,
+          "mean_decode_tps": 16.71,
+          "rope_mode": "native",
+          "backend_used": "hf:DynamicCache"
+        },
+        "cwe": {
+          "samples": 10,
+          "elapsed_sec": 98.19,
+          "max_peak_vram_mb": 14821.95,
+          "mean_kv_mb": 215.638,
+          "mean_prefill_tps": 2463.75,
+          "mean_decode_tps": 16.32,
+          "rope_mode": "native",
+          "backend_used": "hf:DynamicCache"
+        },
+        "fwe": {
+          "samples": 10,
+          "elapsed_sec": 55.12,
+          "max_peak_vram_mb": 14829.1,
+          "mean_kv_mb": 213.336,
+          "mean_prefill_tps": 2453.07,
+          "mean_decode_tps": 16.5,
+          "rope_mode": "native",
+          "backend_used": "hf:DynamicCache"
+        },
+        "qa_1": {
+          "samples": 10,
+          "elapsed_sec": 42.88,
+          "max_peak_vram_mb": 14834.04,
+          "mean_kv_mb": 199.03,
+          "mean_prefill_tps": 2493.12,
+          "mean_decode_tps": 16.71,
+          "rope_mode": "native",
+          "backend_used": "hf:DynamicCache"
+        },
+        "qa_2": {
+          "samples": 10,
+          "elapsed_sec": 41.48,
+          "max_peak_vram_mb": 14801.79,
+          "mean_kv_mb": 183.061,
+          "mean_prefill_tps": 2491.87,
+          "mean_decode_tps": 16.77,
+          "rope_mode": "native",
+          "backend_used": "hf:DynamicCache"
+        }
+      },
+      "ext_streaming_llm": {
+        "niah_single_1": {
+          "samples": 10,
+          "elapsed_sec": 99.53,
+          "max_peak_vram_mb": 14625.26,
+          "mean_kv_mb": 21.273,
+          "mean_prefill_tps": 2642.59,
+          "mean_decode_tps": 16.84,
+          "rope_mode": "native",
+          "backend_used": "ssam:RingSinkWindowCache(StreamingLLM)"
+        },
+        "_status": "ok",
+        "niah_single_2": {
+          "samples": 10,
+          "elapsed_sec": 100.34,
+          "max_peak_vram_mb": 14625.26,
+          "mean_kv_mb": 21.273,
+          "mean_prefill_tps": 2634.72,
+          "mean_decode_tps": 16.77,
+          "rope_mode": "native",
+          "backend_used": "ssam:RingSinkWindowCache(StreamingLLM)"
+        },
+        "niah_single_3": {
+          "samples": 10,
+          "elapsed_sec": 98.59,
+          "max_peak_vram_mb": 14625.26,
+          "mean_kv_mb": 21.273,
+          "mean_prefill_tps": 2587.56,
+          "mean_decode_tps": 16.77,
+          "rope_mode": "native",
+          "backend_used": "ssam:RingSinkWindowCache(StreamingLLM)"
+        },
+        "niah_multikey_1": {
+          "samples": 10,
+          "elapsed_sec": 99.06,
+          "max_peak_vram_mb": 14625.26,
+          "mean_kv_mb": 21.273,
+          "mean_prefill_tps": 2614.56,
+          "mean_decode_tps": 16.78,
+          "rope_mode": "native",
+          "backend_used": "ssam:RingSinkWindowCache(StreamingLLM)"
+        },
+        "niah_multikey_2": {
+          "samples": 10,
+          "elapsed_sec": 98.67,
+          "max_peak_vram_mb": 14625.26,
+          "mean_kv_mb": 21.273,
+          "mean_prefill_tps": 2647.02,
+          "mean_decode_tps": 16.85,
+          "rope_mode": "native",
+          "backend_used": "ssam:RingSinkWindowCache(StreamingLLM)"
+        },
+        "niah_multikey_3": {
+          "samples": 10,
+          "elapsed_sec": 100.38,
+          "max_peak_vram_mb": 14625.26,
+          "mean_kv_mb": 21.273,
+          "mean_prefill_tps": 2620.29,
+          "mean_decode_tps": 16.76,
+          "rope_mode": "native",
+          "backend_used": "ssam:RingSinkWindowCache(StreamingLLM)"
+        },
+        "niah_multivalue": {
+          "samples": 10,
+          "elapsed_sec": 99.81,
+          "max_peak_vram_mb": 14625.26,
+          "mean_kv_mb": 21.273,
+          "mean_prefill_tps": 2617.05,
+          "mean_decode_tps": 16.77,
+          "rope_mode": "native",
+          "backend_used": "ssam:RingSinkWindowCache(StreamingLLM)"
+        },
+        "niah_multiquery": {
+          "samples": 10,
+          "elapsed_sec": 99.37,
+          "max_peak_vram_mb": 14625.26,
+          "mean_kv_mb": 21.273,
+          "mean_prefill_tps": 2614.82,
+          "mean_decode_tps": 16.77,
+          "rope_mode": "native",
+          "backend_used": "ssam:RingSinkWindowCache(StreamingLLM)"
+        },
+        "vt": {
+          "samples": 10,
+          "elapsed_sec": 41.86,
+          "max_peak_vram_mb": 14625.26,
+          "mean_kv_mb": 21.273,
+          "mean_prefill_tps": 2653.55,
+          "mean_decode_tps": 17.19,
+          "rope_mode": "native",
+          "backend_used": "ssam:RingSinkWindowCache(StreamingLLM)"
+        },
+        "cwe": {
+          "samples": 10,
+          "elapsed_sec": 94.98,
+          "max_peak_vram_mb": 14625.26,
+          "mean_kv_mb": 21.273,
+          "mean_prefill_tps": 2594.6,
+          "mean_decode_tps": 16.8,
+          "rope_mode": "native",
+          "backend_used": "ssam:RingSinkWindowCache(StreamingLLM)"
+        },
+        "fwe": {
+          "samples": 10,
+          "elapsed_sec": 52.71,
+          "max_peak_vram_mb": 14625.26,
+          "mean_kv_mb": 21.273,
+          "mean_prefill_tps": 2615.14,
+          "mean_decode_tps": 17.03,
+          "rope_mode": "native",
+          "backend_used": "ssam:RingSinkWindowCache(StreamingLLM)"
+        },
+        "qa_1": {
+          "samples": 10,
+          "elapsed_sec": 41.22,
+          "max_peak_vram_mb": 14625.26,
+          "mean_kv_mb": 21.273,
+          "mean_prefill_tps": 2594.7,
+          "mean_decode_tps": 17.22,
+          "rope_mode": "native",
+          "backend_used": "ssam:RingSinkWindowCache(StreamingLLM)"
+        },
+        "qa_2": {
+          "samples": 10,
+          "elapsed_sec": 40.45,
+          "max_peak_vram_mb": 14625.26,
+          "mean_kv_mb": 21.273,
+          "mean_prefill_tps": 2608.12,
+          "mean_decode_tps": 17.16,
+          "rope_mode": "native",
+          "backend_used": "ssam:RingSinkWindowCache(StreamingLLM)"
+        }
+      },
+      "ext_knorm": {
+        "niah_single_1": {
+          "samples": 10,
+          "elapsed_sec": 103.08,
+          "max_peak_vram_mb": 14625.2,
+          "mean_kv_mb": 21.219,
+          "mean_prefill_tps": 2605.54,
+          "mean_decode_tps": 16.23,
+          "rope_mode": "native",
+          "backend_used": "builtin:KnormStreamingCache"
+        },
+        "_status": "ok",
+        "niah_single_2": {
+          "samples": 10,
+          "elapsed_sec": 102.86,
+          "max_peak_vram_mb": 14625.2,
+          "mean_kv_mb": 21.219,
+          "mean_prefill_tps": 2661.91,
+          "mean_decode_tps": 16.21,
+          "rope_mode": "native",
+          "backend_used": "builtin:KnormStreamingCache"
+        },
+        "niah_single_3": {
+          "samples": 10,
+          "elapsed_sec": 101.05,
+          "max_peak_vram_mb": 14625.2,
+          "mean_kv_mb": 21.219,
+          "mean_prefill_tps": 2579.18,
+          "mean_decode_tps": 16.23,
+          "rope_mode": "native",
+          "backend_used": "builtin:KnormStreamingCache"
+        },
+        "niah_multikey_1": {
+          "samples": 10,
+          "elapsed_sec": 100.78,
+          "max_peak_vram_mb": 14625.2,
+          "mean_kv_mb": 21.219,
+          "mean_prefill_tps": 2604.48,
+          "mean_decode_tps": 16.31,
+          "rope_mode": "native",
+          "backend_used": "builtin:KnormStreamingCache"
+        },
+        "niah_multikey_2": {
+          "samples": 10,
+          "elapsed_sec": 101.94,
+          "max_peak_vram_mb": 14625.2,
+          "mean_kv_mb": 21.219,
+          "mean_prefill_tps": 2636.49,
+          "mean_decode_tps": 16.23,
+          "rope_mode": "native",
+          "backend_used": "builtin:KnormStreamingCache"
+        },
+        "niah_multikey_3": {
+          "samples": 10,
+          "elapsed_sec": 102.99,
+          "max_peak_vram_mb": 14625.2,
+          "mean_kv_mb": 21.219,
+          "mean_prefill_tps": 2613.55,
+          "mean_decode_tps": 16.21,
+          "rope_mode": "native",
+          "backend_used": "builtin:KnormStreamingCache"
+        },
+        "niah_multivalue": {
+          "samples": 10,
+          "elapsed_sec": 102.3,
+          "max_peak_vram_mb": 14625.2,
+          "mean_kv_mb": 21.219,
+          "mean_prefill_tps": 2619.08,
+          "mean_decode_tps": 16.22,
+          "rope_mode": "native",
+          "backend_used": "builtin:KnormStreamingCache"
+        },
+        "niah_multiquery": {
+          "samples": 10,
+          "elapsed_sec": 100.55,
+          "max_peak_vram_mb": 14625.2,
+          "mean_kv_mb": 21.219,
+          "mean_prefill_tps": 2619.35,
+          "mean_decode_tps": 16.36,
+          "rope_mode": "native",
+          "backend_used": "builtin:KnormStreamingCache"
+        },
+        "vt": {
+          "samples": 10,
+          "elapsed_sec": 41.25,
+          "max_peak_vram_mb": 14625.21,
+          "mean_kv_mb": 21.219,
+          "mean_prefill_tps": 2665.98,
+          "mean_decode_tps": 16.8,
+          "rope_mode": "native",
+          "backend_used": "builtin:KnormStreamingCache"
+        },
+        "cwe": {
+          "samples": 10,
+          "elapsed_sec": 96.36,
+          "max_peak_vram_mb": 14625.2,
+          "mean_kv_mb": 21.219,
+          "mean_prefill_tps": 2600.32,
+          "mean_decode_tps": 16.36,
+          "rope_mode": "native",
+          "backend_used": "builtin:KnormStreamingCache"
+        },
+        "fwe": {
+          "samples": 10,
+          "elapsed_sec": 52.86,
+          "max_peak_vram_mb": 14625.2,
+          "mean_kv_mb": 21.219,
+          "mean_prefill_tps": 2608.24,
+          "mean_decode_tps": 16.59,
+          "rope_mode": "native",
+          "backend_used": "builtin:KnormStreamingCache"
+        },
+        "qa_1": {
+          "samples": 10,
+          "elapsed_sec": 40.96,
+          "max_peak_vram_mb": 14625.21,
+          "mean_kv_mb": 21.219,
+          "mean_prefill_tps": 2596.07,
+          "mean_decode_tps": 16.78,
+          "rope_mode": "native",
+          "backend_used": "builtin:KnormStreamingCache"
+        },
+        "qa_2": {
+          "samples": 10,
+          "elapsed_sec": 40.03,
+          "max_peak_vram_mb": 14625.2,
+          "mean_kv_mb": 21.219,
+          "mean_prefill_tps": 2591.25,
+          "mean_decode_tps": 16.77,
+          "rope_mode": "native",
+          "backend_used": "builtin:KnormStreamingCache"
+        }
+      },
+      "ext_snapkv": {
+        "niah_single_1": {
+          "samples": 10,
+          "elapsed_sec": 101.16,
+          "max_peak_vram_mb": 14817.63,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 2294.77,
+          "mean_decode_tps": 16.92,
+          "rope_mode": "native",
+          "backend_used": "builtin:SnapKV_SDPA"
+        },
+        "_status": "ok",
+        "niah_single_2": {
+          "samples": 10,
+          "elapsed_sec": 100.69,
+          "max_peak_vram_mb": 14819.03,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 2328.24,
+          "mean_decode_tps": 16.93,
+          "rope_mode": "native",
+          "backend_used": "builtin:SnapKV_SDPA"
+        },
+        "niah_single_3": {
+          "samples": 10,
+          "elapsed_sec": 98.41,
+          "max_peak_vram_mb": 14819.03,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 2316.47,
+          "mean_decode_tps": 16.94,
+          "rope_mode": "native",
+          "backend_used": "builtin:SnapKV_SDPA"
+        },
+        "niah_multikey_1": {
+          "samples": 10,
+          "elapsed_sec": 99.28,
+          "max_peak_vram_mb": 14819.15,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 2310.94,
+          "mean_decode_tps": 16.94,
+          "rope_mode": "native",
+          "backend_used": "builtin:SnapKV_SDPA"
+        },
+        "niah_multikey_2": {
+          "samples": 10,
+          "elapsed_sec": 99.71,
+          "max_peak_vram_mb": 14817.86,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 2330.63,
+          "mean_decode_tps": 16.93,
+          "rope_mode": "native",
+          "backend_used": "builtin:SnapKV_SDPA"
+        },
+        "niah_multikey_3": {
+          "samples": 10,
+          "elapsed_sec": 100.77,
+          "max_peak_vram_mb": 14817.52,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 2318.97,
+          "mean_decode_tps": 16.92,
+          "rope_mode": "native",
+          "backend_used": "builtin:SnapKV_SDPA"
+        },
+        "niah_multivalue": {
+          "samples": 10,
+          "elapsed_sec": 100.02,
+          "max_peak_vram_mb": 14818.91,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 2335.5,
+          "mean_decode_tps": 16.93,
+          "rope_mode": "native",
+          "backend_used": "builtin:SnapKV_SDPA"
+        },
+        "niah_multiquery": {
+          "samples": 10,
+          "elapsed_sec": 99.57,
+          "max_peak_vram_mb": 14819.03,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 2329.63,
+          "mean_decode_tps": 16.92,
+          "rope_mode": "native",
+          "backend_used": "builtin:SnapKV_SDPA"
+        },
+        "vt": {
+          "samples": 10,
+          "elapsed_sec": 42.86,
+          "max_peak_vram_mb": 14828.98,
+          "mean_kv_mb": 22.805,
+          "mean_prefill_tps": 2330.41,
+          "mean_decode_tps": 17.39,
+          "rope_mode": "native",
+          "backend_used": "builtin:SnapKV_SDPA"
+        },
+        "cwe": {
+          "samples": 10,
+          "elapsed_sec": 95.62,
+          "max_peak_vram_mb": 14818.21,
+          "mean_kv_mb": 27.727,
+          "mean_prefill_tps": 2292.78,
+          "mean_decode_tps": 16.95,
+          "rope_mode": "native",
+          "backend_used": "builtin:SnapKV_SDPA"
+        },
+        "fwe": {
+          "samples": 10,
+          "elapsed_sec": 54.04,
+          "max_peak_vram_mb": 14825.34,
+          "mean_kv_mb": 23.898,
+          "mean_prefill_tps": 2298.38,
+          "mean_decode_tps": 17.15,
+          "rope_mode": "native",
+          "backend_used": "builtin:SnapKV_SDPA"
+        },
+        "qa_1": {
+          "samples": 10,
+          "elapsed_sec": 42.18,
+          "max_peak_vram_mb": 14830.27,
+          "mean_kv_mb": 22.914,
+          "mean_prefill_tps": 2301.94,
+          "mean_decode_tps": 17.36,
+          "rope_mode": "native",
+          "backend_used": "builtin:SnapKV_SDPA"
+        },
+        "qa_2": {
+          "samples": 10,
+          "elapsed_sec": 40.89,
+          "max_peak_vram_mb": 14799.62,
+          "mean_kv_mb": 22.914,
+          "mean_prefill_tps": 2313.54,
+          "mean_decode_tps": 17.35,
+          "rope_mode": "native",
+          "backend_used": "builtin:SnapKV_SDPA"
+        }
+      },
+      "ext_pyramidkv": {
+        "niah_single_1": {
+          "samples": 10,
+          "elapsed_sec": 100.79,
+          "max_peak_vram_mb": 14817.63,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 2315.05,
+          "mean_decode_tps": 16.93,
+          "rope_mode": "native",
+          "backend_used": "builtin:PyramidKV_SDPA"
+        },
+        "_status": "ok",
+        "niah_single_2": {
+          "samples": 10,
+          "elapsed_sec": 100.77,
+          "max_peak_vram_mb": 14819.03,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 2327.84,
+          "mean_decode_tps": 16.93,
+          "rope_mode": "native",
+          "backend_used": "builtin:PyramidKV_SDPA"
+        },
+        "niah_single_3": {
+          "samples": 10,
+          "elapsed_sec": 98.47,
+          "max_peak_vram_mb": 14819.03,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 2311.63,
+          "mean_decode_tps": 16.93,
+          "rope_mode": "native",
+          "backend_used": "builtin:PyramidKV_SDPA"
+        },
+        "niah_multikey_1": {
+          "samples": 10,
+          "elapsed_sec": 99.44,
+          "max_peak_vram_mb": 14819.15,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 2331.24,
+          "mean_decode_tps": 16.9,
+          "rope_mode": "native",
+          "backend_used": "builtin:PyramidKV_SDPA"
+        },
+        "niah_multikey_2": {
+          "samples": 10,
+          "elapsed_sec": 100.35,
+          "max_peak_vram_mb": 14817.86,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 2333.62,
+          "mean_decode_tps": 16.87,
+          "rope_mode": "native",
+          "backend_used": "builtin:PyramidKV_SDPA"
+        },
+        "niah_multikey_3": {
+          "samples": 10,
+          "elapsed_sec": 100.81,
+          "max_peak_vram_mb": 14817.52,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 2315.54,
+          "mean_decode_tps": 16.92,
+          "rope_mode": "native",
+          "backend_used": "builtin:PyramidKV_SDPA"
+        },
+        "niah_multivalue": {
+          "samples": 10,
+          "elapsed_sec": 99.82,
+          "max_peak_vram_mb": 14818.91,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 2339.57,
+          "mean_decode_tps": 16.93,
+          "rope_mode": "native",
+          "backend_used": "builtin:PyramidKV_SDPA"
+        },
+        "niah_multiquery": {
+          "samples": 10,
+          "elapsed_sec": 99.48,
+          "max_peak_vram_mb": 14819.03,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 2343.95,
+          "mean_decode_tps": 16.92,
+          "rope_mode": "native",
+          "backend_used": "builtin:PyramidKV_SDPA"
+        },
+        "vt": {
+          "samples": 10,
+          "elapsed_sec": 42.78,
+          "max_peak_vram_mb": 14828.98,
+          "mean_kv_mb": 22.805,
+          "mean_prefill_tps": 2336.67,
+          "mean_decode_tps": 17.38,
+          "rope_mode": "native",
+          "backend_used": "builtin:PyramidKV_SDPA"
+        },
+        "cwe": {
+          "samples": 10,
+          "elapsed_sec": 95.76,
+          "max_peak_vram_mb": 14818.21,
+          "mean_kv_mb": 27.727,
+          "mean_prefill_tps": 2304.27,
+          "mean_decode_tps": 16.93,
+          "rope_mode": "native",
+          "backend_used": "builtin:PyramidKV_SDPA"
+        },
+        "fwe": {
+          "samples": 10,
+          "elapsed_sec": 54.18,
+          "max_peak_vram_mb": 14825.34,
+          "mean_kv_mb": 23.898,
+          "mean_prefill_tps": 2303.05,
+          "mean_decode_tps": 17.12,
+          "rope_mode": "native",
+          "backend_used": "builtin:PyramidKV_SDPA"
+        },
+        "qa_1": {
+          "samples": 10,
+          "elapsed_sec": 42.24,
+          "max_peak_vram_mb": 14830.27,
+          "mean_kv_mb": 22.914,
+          "mean_prefill_tps": 2306.54,
+          "mean_decode_tps": 17.35,
+          "rope_mode": "native",
+          "backend_used": "builtin:PyramidKV_SDPA"
+        },
+        "qa_2": {
+          "samples": 10,
+          "elapsed_sec": 40.92,
+          "max_peak_vram_mb": 14799.62,
+          "mean_kv_mb": 22.914,
+          "mean_prefill_tps": 2310.49,
+          "mean_decode_tps": 17.35,
+          "rope_mode": "native",
+          "backend_used": "builtin:PyramidKV_SDPA"
+        }
+      },
+      "ext_expected_attn": {
+        "niah_single_1": {
+          "samples": 10,
+          "elapsed_sec": 101.34,
+          "max_peak_vram_mb": 14870.75,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 2247.2,
+          "mean_decode_tps": 16.93,
+          "rope_mode": "native",
+          "backend_used": "builtin:ExpectedAttention_SDPA"
+        },
+        "_status": "ok",
+        "niah_single_2": {
+          "samples": 10,
+          "elapsed_sec": 101.26,
+          "max_peak_vram_mb": 14872.1,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 2269.66,
+          "mean_decode_tps": 16.92,
+          "rope_mode": "native",
+          "backend_used": "builtin:ExpectedAttention_SDPA"
+        },
+        "niah_single_3": {
+          "samples": 10,
+          "elapsed_sec": 99.08,
+          "max_peak_vram_mb": 14872.15,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 2237.06,
+          "mean_decode_tps": 16.92,
+          "rope_mode": "native",
+          "backend_used": "builtin:ExpectedAttention_SDPA"
+        },
+        "niah_multikey_1": {
+          "samples": 10,
+          "elapsed_sec": 99.78,
+          "max_peak_vram_mb": 14872.27,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 2244.56,
+          "mean_decode_tps": 16.93,
+          "rope_mode": "native",
+          "backend_used": "builtin:ExpectedAttention_SDPA"
+        },
+        "niah_multikey_2": {
+          "samples": 10,
+          "elapsed_sec": 100.21,
+          "max_peak_vram_mb": 14870.98,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 2251.77,
+          "mean_decode_tps": 16.94,
+          "rope_mode": "native",
+          "backend_used": "builtin:ExpectedAttention_SDPA"
+        },
+        "niah_multikey_3": {
+          "samples": 10,
+          "elapsed_sec": 101.26,
+          "max_peak_vram_mb": 14870.63,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 2253.47,
+          "mean_decode_tps": 16.91,
+          "rope_mode": "native",
+          "backend_used": "builtin:ExpectedAttention_SDPA"
+        },
+        "niah_multivalue": {
+          "samples": 10,
+          "elapsed_sec": 100.62,
+          "max_peak_vram_mb": 14872.03,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 2268.64,
+          "mean_decode_tps": 16.91,
+          "rope_mode": "native",
+          "backend_used": "builtin:ExpectedAttention_SDPA"
+        },
+        "niah_multiquery": {
+          "samples": 10,
+          "elapsed_sec": 99.71,
+          "max_peak_vram_mb": 14872.15,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 2264.87,
+          "mean_decode_tps": 16.94,
+          "rope_mode": "native",
+          "backend_used": "builtin:ExpectedAttention_SDPA"
+        },
+        "vt": {
+          "samples": 10,
+          "elapsed_sec": 43.29,
+          "max_peak_vram_mb": 14882.13,
+          "mean_kv_mb": 22.805,
+          "mean_prefill_tps": 2276.62,
+          "mean_decode_tps": 17.38,
+          "rope_mode": "native",
+          "backend_used": "builtin:ExpectedAttention_SDPA"
+        },
+        "cwe": {
+          "samples": 10,
+          "elapsed_sec": 96.09,
+          "max_peak_vram_mb": 14871.33,
+          "mean_kv_mb": 27.727,
+          "mean_prefill_tps": 2230.47,
+          "mean_decode_tps": 16.94,
+          "rope_mode": "native",
+          "backend_used": "builtin:ExpectedAttention_SDPA"
+        },
+        "fwe": {
+          "samples": 10,
+          "elapsed_sec": 54.52,
+          "max_peak_vram_mb": 14878.48,
+          "mean_kv_mb": 23.898,
+          "mean_prefill_tps": 2230.1,
+          "mean_decode_tps": 17.15,
+          "rope_mode": "native",
+          "backend_used": "builtin:ExpectedAttention_SDPA"
+        },
+        "qa_1": {
+          "samples": 10,
+          "elapsed_sec": 42.5,
+          "max_peak_vram_mb": 14883.42,
+          "mean_kv_mb": 22.914,
+          "mean_prefill_tps": 2247.27,
+          "mean_decode_tps": 17.36,
+          "rope_mode": "native",
+          "backend_used": "builtin:ExpectedAttention_SDPA"
+        },
+        "qa_2": {
+          "samples": 10,
+          "elapsed_sec": 41.24,
+          "max_peak_vram_mb": 14851.18,
+          "mean_kv_mb": 22.914,
+          "mean_prefill_tps": 2244.16,
+          "mean_decode_tps": 17.35,
+          "rope_mode": "native",
+          "backend_used": "builtin:ExpectedAttention_SDPA"
+        }
+      },
+      "ext_h2o": {
+        "niah_single_1": {
+          "samples": 10,
+          "elapsed_sec": 138.52,
+          "max_peak_vram_mb": 14625.38,
+          "mean_kv_mb": 21.385,
+          "mean_prefill_tps": 2620.03,
+          "mean_decode_tps": 11.09,
+          "rope_mode": "native",
+          "backend_used": "builtin:H2OStreamingCache"
+        },
+        "_status": "ok",
+        "niah_single_2": {
+          "samples": 10,
+          "elapsed_sec": 139.77,
+          "max_peak_vram_mb": 14625.38,
+          "mean_kv_mb": 21.385,
+          "mean_prefill_tps": 2621.91,
+          "mean_decode_tps": 11.01,
+          "rope_mode": "native",
+          "backend_used": "builtin:H2OStreamingCache"
+        },
+        "niah_single_3": {
+          "samples": 10,
+          "elapsed_sec": 136.43,
+          "max_peak_vram_mb": 14625.38,
+          "mean_kv_mb": 21.385,
+          "mean_prefill_tps": 2564.78,
+          "mean_decode_tps": 11.11,
+          "rope_mode": "native",
+          "backend_used": "builtin:H2OStreamingCache"
+        },
+        "niah_multikey_1": {
+          "samples": 10,
+          "elapsed_sec": 137.44,
+          "max_peak_vram_mb": 14625.38,
+          "mean_kv_mb": 21.385,
+          "mean_prefill_tps": 2584.48,
+          "mean_decode_tps": 11.08,
+          "rope_mode": "native",
+          "backend_used": "builtin:H2OStreamingCache"
+        },
+        "niah_multikey_2": {
+          "samples": 10,
+          "elapsed_sec": 137.83,
+          "max_peak_vram_mb": 14625.38,
+          "mean_kv_mb": 21.385,
+          "mean_prefill_tps": 2611.43,
+          "mean_decode_tps": 11.09,
+          "rope_mode": "native",
+          "backend_used": "builtin:H2OStreamingCache"
+        },
+        "niah_multikey_3": {
+          "samples": 10,
+          "elapsed_sec": 139.31,
+          "max_peak_vram_mb": 14625.38,
+          "mean_kv_mb": 21.385,
+          "mean_prefill_tps": 2617.23,
+          "mean_decode_tps": 11.03,
+          "rope_mode": "native",
+          "backend_used": "builtin:H2OStreamingCache"
+        },
+        "niah_multivalue": {
+          "samples": 10,
+          "elapsed_sec": 138.61,
+          "max_peak_vram_mb": 14625.38,
+          "mean_kv_mb": 21.385,
+          "mean_prefill_tps": 2607.79,
+          "mean_decode_tps": 11.05,
+          "rope_mode": "native",
+          "backend_used": "builtin:H2OStreamingCache"
+        },
+        "niah_multiquery": {
+          "samples": 10,
+          "elapsed_sec": 137.29,
+          "max_peak_vram_mb": 14625.38,
+          "mean_kv_mb": 21.385,
+          "mean_prefill_tps": 2600.43,
+          "mean_decode_tps": 11.1,
+          "rope_mode": "native",
+          "backend_used": "builtin:H2OStreamingCache"
+        },
+        "vt": {
+          "samples": 10,
+          "elapsed_sec": 49.62,
+          "max_peak_vram_mb": 14625.38,
+          "mean_kv_mb": 21.385,
+          "mean_prefill_tps": 2634.46,
+          "mean_decode_tps": 11.4,
+          "rope_mode": "native",
+          "backend_used": "builtin:H2OStreamingCache"
+        },
+        "cwe": {
+          "samples": 10,
+          "elapsed_sec": 131.68,
+          "max_peak_vram_mb": 14625.38,
+          "mean_kv_mb": 21.385,
+          "mean_prefill_tps": 2573.22,
+          "mean_decode_tps": 11.05,
+          "rope_mode": "native",
+          "backend_used": "builtin:H2OStreamingCache"
+        },
+        "fwe": {
+          "samples": 10,
+          "elapsed_sec": 67.62,
+          "max_peak_vram_mb": 14625.38,
+          "mean_kv_mb": 21.385,
+          "mean_prefill_tps": 2583.23,
+          "mean_decode_tps": 11.2,
+          "rope_mode": "native",
+          "backend_used": "builtin:H2OStreamingCache"
+        },
+        "qa_1": {
+          "samples": 10,
+          "elapsed_sec": 50.12,
+          "max_peak_vram_mb": 14625.38,
+          "mean_kv_mb": 21.385,
+          "mean_prefill_tps": 2594.59,
+          "mean_decode_tps": 11.35,
+          "rope_mode": "native",
+          "backend_used": "builtin:H2OStreamingCache"
+        },
+        "qa_2": {
+          "samples": 10,
+          "elapsed_sec": 49.12,
+          "max_peak_vram_mb": 14625.38,
+          "mean_kv_mb": 21.385,
+          "mean_prefill_tps": 2570.01,
+          "mean_decode_tps": 11.35,
+          "rope_mode": "native",
+          "backend_used": "builtin:H2OStreamingCache"
+        }
+      },
+      "ssam_v04_full": {
+        "niah_single_1": {
+          "samples": 10,
+          "elapsed_sec": 103.37,
+          "max_peak_vram_mb": 14670.87,
+          "mean_kv_mb": 21.226,
+          "mean_prefill_tps": 2317.93,
+          "mean_decode_tps": 16.67,
+          "rope_mode": "native",
+          "backend_used": "ssam:v04(sparse_evidence)"
+        },
+        "_status": "ok",
+        "niah_single_2": {
+          "samples": 10,
+          "elapsed_sec": 102.42,
+          "max_peak_vram_mb": 14665.46,
+          "mean_kv_mb": 21.226,
+          "mean_prefill_tps": 2386.68,
+          "mean_decode_tps": 16.65,
+          "rope_mode": "native",
+          "backend_used": "ssam:v04(sparse_evidence)"
+        },
+        "niah_single_3": {
+          "samples": 10,
+          "elapsed_sec": 101.45,
+          "max_peak_vram_mb": 14665.46,
+          "mean_kv_mb": 21.226,
+          "mean_prefill_tps": 2251.18,
+          "mean_decode_tps": 16.53,
+          "rope_mode": "native",
+          "backend_used": "ssam:v04(sparse_evidence)"
+        },
+        "niah_multikey_1": {
+          "samples": 10,
+          "elapsed_sec": 101.52,
+          "max_peak_vram_mb": 14665.46,
+          "mean_kv_mb": 21.226,
+          "mean_prefill_tps": 2270.54,
+          "mean_decode_tps": 16.64,
+          "rope_mode": "native",
+          "backend_used": "ssam:v04(sparse_evidence)"
+        },
+        "niah_multikey_2": {
+          "samples": 10,
+          "elapsed_sec": 102.12,
+          "max_peak_vram_mb": 14670.31,
+          "mean_kv_mb": 21.226,
+          "mean_prefill_tps": 2289.8,
+          "mean_decode_tps": 16.61,
+          "rope_mode": "native",
+          "backend_used": "ssam:v04(sparse_evidence)"
+        },
+        "niah_multikey_3": {
+          "samples": 10,
+          "elapsed_sec": 103.08,
+          "max_peak_vram_mb": 14684.19,
+          "mean_kv_mb": 21.236,
+          "mean_prefill_tps": 2311.05,
+          "mean_decode_tps": 16.54,
+          "rope_mode": "native",
+          "backend_used": "ssam:v04(sparse_evidence)"
+        },
+        "niah_multivalue": {
+          "samples": 10,
+          "elapsed_sec": 102.19,
+          "max_peak_vram_mb": 14665.46,
+          "mean_kv_mb": 21.226,
+          "mean_prefill_tps": 2293.49,
+          "mean_decode_tps": 16.64,
+          "rope_mode": "native",
+          "backend_used": "ssam:v04(sparse_evidence)"
+        },
+        "niah_multiquery": {
+          "samples": 10,
+          "elapsed_sec": 101.92,
+          "max_peak_vram_mb": 14665.46,
+          "mean_kv_mb": 21.226,
+          "mean_prefill_tps": 2260.1,
+          "mean_decode_tps": 16.64,
+          "rope_mode": "native",
+          "backend_used": "ssam:v04(sparse_evidence)"
+        },
+        "vt": {
+          "samples": 10,
+          "elapsed_sec": 43.91,
+          "max_peak_vram_mb": 14672.63,
+          "mean_kv_mb": 21.226,
+          "mean_prefill_tps": 2328.05,
+          "mean_decode_tps": 16.99,
+          "rope_mode": "native",
+          "backend_used": "ssam:v04(sparse_evidence)"
+        },
+        "cwe": {
+          "samples": 10,
+          "elapsed_sec": 81.53,
+          "max_peak_vram_mb": 14631.06,
+          "mean_kv_mb": 21.219,
+          "mean_prefill_tps": 25396.88,
+          "mean_decode_tps": 16.86,
+          "rope_mode": "native",
+          "backend_used": "ssam:v04(aggregation_window)"
+        },
+        "fwe": {
+          "samples": 10,
+          "elapsed_sec": 39.34,
+          "max_peak_vram_mb": 14628.61,
+          "mean_kv_mb": 21.219,
+          "mean_prefill_tps": 31575.16,
+          "mean_decode_tps": 17.07,
+          "rope_mode": "native",
+          "backend_used": "ssam:v04(aggregation_window)"
+        },
+        "qa_1": {
+          "samples": 10,
+          "elapsed_sec": 43.77,
+          "max_peak_vram_mb": 14665.79,
+          "mean_kv_mb": 21.226,
+          "mean_prefill_tps": 2223.26,
+          "mean_decode_tps": 16.99,
+          "rope_mode": "native",
+          "backend_used": "ssam:v04(sparse_evidence)"
+        },
+        "qa_2": {
+          "samples": 10,
+          "elapsed_sec": 42.63,
+          "max_peak_vram_mb": 14667.88,
+          "mean_kv_mb": 21.226,
+          "mean_prefill_tps": 2207.05,
+          "mean_decode_tps": 16.99,
+          "rope_mode": "native",
+          "backend_used": "ssam:v04(sparse_evidence)"
+        }
+      }
+    },
+    "16384": {
+      "native_full_kv": {
+        "niah_single_1": {
+          "samples": 10,
+          "elapsed_sec": 180.28,
+          "max_peak_vram_mb": 15683.14,
+          "mean_kv_mb": 894.704,
+          "mean_prefill_tps": 1885.08,
+          "mean_decode_tps": 14.93,
+          "rope_mode": "native",
+          "backend_used": "hf:DynamicCache"
+        },
+        "_status": "ok",
+        "niah_single_2": {
+          "samples": 10,
+          "elapsed_sec": 181.51,
+          "max_peak_vram_mb": 15685.42,
+          "mean_kv_mb": 895.661,
+          "mean_prefill_tps": 1891.42,
+          "mean_decode_tps": 14.82,
+          "rope_mode": "native",
+          "backend_used": "hf:DynamicCache"
+        },
+        "niah_single_3": {
+          "samples": 10,
+          "elapsed_sec": 179.86,
+          "max_peak_vram_mb": 15685.42,
+          "mean_kv_mb": 879.977,
+          "mean_prefill_tps": 1893.3,
+          "mean_decode_tps": 14.85,
+          "rope_mode": "native",
+          "backend_used": "hf:DynamicCache"
+        },
+        "niah_multikey_1": {
+          "samples": 10,
+          "elapsed_sec": 181.43,
+          "max_peak_vram_mb": 15685.42,
+          "mean_kv_mb": 892.626,
+          "mean_prefill_tps": 1887.29,
+          "mean_decode_tps": 14.83,
+          "rope_mode": "native",
+          "backend_used": "hf:DynamicCache"
+        },
+        "niah_multikey_2": {
+          "samples": 10,
+          "elapsed_sec": 179.76,
+          "max_peak_vram_mb": 15683.84,
+          "mean_kv_mb": 880.113,
+          "mean_prefill_tps": 1896.4,
+          "mean_decode_tps": 14.85,
+          "rope_mode": "native",
+          "backend_used": "hf:DynamicCache"
+        },
+        "niah_multikey_3": {
+          "samples": 10,
+          "elapsed_sec": 181.27,
+          "max_peak_vram_mb": 15685.07,
+          "mean_kv_mb": 892.845,
+          "mean_prefill_tps": 1890.58,
+          "mean_decode_tps": 14.82,
+          "rope_mode": "native",
+          "backend_used": "hf:DynamicCache"
+        },
+        "niah_multivalue": {
+          "samples": 10,
+          "elapsed_sec": 179.64,
+          "max_peak_vram_mb": 15685.07,
+          "mean_kv_mb": 885.921,
+          "mean_prefill_tps": 1887.61,
+          "mean_decode_tps": 14.93,
+          "rope_mode": "native",
+          "backend_used": "hf:DynamicCache"
+        },
+        "niah_multiquery": {
+          "samples": 10,
+          "elapsed_sec": 178.92,
+          "max_peak_vram_mb": 15685.24,
+          "mean_kv_mb": 882.99,
+          "mean_prefill_tps": 1890.93,
+          "mean_decode_tps": 14.95,
+          "rope_mode": "native",
+          "backend_used": "hf:DynamicCache"
+        },
+        "vt": {
+          "samples": 10,
+          "elapsed_sec": 114.76,
+          "max_peak_vram_mb": 15699.49,
+          "mean_kv_mb": 894.901,
+          "mean_prefill_tps": 1889.96,
+          "mean_decode_tps": 15.28,
+          "rope_mode": "native",
+          "backend_used": "hf:DynamicCache"
+        },
+        "cwe": {
+          "samples": 10,
+          "elapsed_sec": 174.89,
+          "max_peak_vram_mb": 15677.88,
+          "mean_kv_mb": 887.409,
+          "mean_prefill_tps": 1876.64,
+          "mean_decode_tps": 14.93,
+          "rope_mode": "native",
+          "backend_used": "hf:DynamicCache"
+        },
+        "fwe": {
+          "samples": 10,
+          "elapsed_sec": 118.1,
+          "max_peak_vram_mb": 15684.37,
+          "mean_kv_mb": 816.233,
+          "mean_prefill_tps": 1941.1,
+          "mean_decode_tps": 15.29,
+          "rope_mode": "native",
+          "backend_used": "hf:DynamicCache"
+        },
+        "qa_1": {
+          "samples": 10,
+          "elapsed_sec": 110.7,
+          "max_peak_vram_mb": 15698.44,
+          "mean_kv_mb": 846.584,
+          "mean_prefill_tps": 1901.89,
+          "mean_decode_tps": 15.39,
+          "rope_mode": "native",
+          "backend_used": "hf:DynamicCache"
+        },
+        "qa_2": {
+          "samples": 10,
+          "elapsed_sec": 110.05,
+          "max_peak_vram_mb": 15678.4,
+          "mean_kv_mb": 841.602,
+          "mean_prefill_tps": 1905.19,
+          "mean_decode_tps": 15.39,
+          "rope_mode": "native",
+          "backend_used": "hf:DynamicCache"
+        }
+      },
+      "ext_streaming_llm": {
+        "niah_single_1": {
+          "samples": 10,
+          "elapsed_sec": 146.04,
+          "max_peak_vram_mb": 14625.35,
+          "mean_kv_mb": 21.273,
+          "mean_prefill_tps": 2613.44,
+          "mean_decode_tps": 16.9,
+          "rope_mode": "native",
+          "backend_used": "ssam:RingSinkWindowCache(StreamingLLM)"
+        },
+        "_status": "ok",
+        "niah_single_2": {
+          "samples": 10,
+          "elapsed_sec": 146.73,
+          "max_peak_vram_mb": 14625.35,
+          "mean_kv_mb": 21.273,
+          "mean_prefill_tps": 2605.01,
+          "mean_decode_tps": 16.89,
+          "rope_mode": "native",
+          "backend_used": "ssam:RingSinkWindowCache(StreamingLLM)"
+        },
+        "niah_single_3": {
+          "samples": 10,
+          "elapsed_sec": 145.5,
+          "max_peak_vram_mb": 14625.35,
+          "mean_kv_mb": 21.273,
+          "mean_prefill_tps": 2598.4,
+          "mean_decode_tps": 16.89,
+          "rope_mode": "native",
+          "backend_used": "ssam:RingSinkWindowCache(StreamingLLM)"
+        },
+        "niah_multikey_1": {
+          "samples": 10,
+          "elapsed_sec": 146.39,
+          "max_peak_vram_mb": 14625.35,
+          "mean_kv_mb": 21.273,
+          "mean_prefill_tps": 2603.54,
+          "mean_decode_tps": 16.87,
+          "rope_mode": "native",
+          "backend_used": "ssam:RingSinkWindowCache(StreamingLLM)"
+        },
+        "niah_multikey_2": {
+          "samples": 10,
+          "elapsed_sec": 145.37,
+          "max_peak_vram_mb": 14625.35,
+          "mean_kv_mb": 21.273,
+          "mean_prefill_tps": 2602.39,
+          "mean_decode_tps": 16.89,
+          "rope_mode": "native",
+          "backend_used": "ssam:RingSinkWindowCache(StreamingLLM)"
+        },
+        "niah_multikey_3": {
+          "samples": 10,
+          "elapsed_sec": 146.38,
+          "max_peak_vram_mb": 14625.35,
+          "mean_kv_mb": 21.273,
+          "mean_prefill_tps": 2598.21,
+          "mean_decode_tps": 16.88,
+          "rope_mode": "native",
+          "backend_used": "ssam:RingSinkWindowCache(StreamingLLM)"
+        },
+        "niah_multivalue": {
+          "samples": 10,
+          "elapsed_sec": 146.5,
+          "max_peak_vram_mb": 14625.35,
+          "mean_kv_mb": 21.273,
+          "mean_prefill_tps": 2598.47,
+          "mean_decode_tps": 16.84,
+          "rope_mode": "native",
+          "backend_used": "ssam:RingSinkWindowCache(StreamingLLM)"
+        },
+        "niah_multiquery": {
+          "samples": 10,
+          "elapsed_sec": 145.97,
+          "max_peak_vram_mb": 14625.35,
+          "mean_kv_mb": 21.273,
+          "mean_prefill_tps": 2605.73,
+          "mean_decode_tps": 16.87,
+          "rope_mode": "native",
+          "backend_used": "ssam:RingSinkWindowCache(StreamingLLM)"
+        },
+        "vt": {
+          "samples": 10,
+          "elapsed_sec": 87.88,
+          "max_peak_vram_mb": 14625.35,
+          "mean_kv_mb": 21.273,
+          "mean_prefill_tps": 2631.04,
+          "mean_decode_tps": 17.31,
+          "rope_mode": "native",
+          "backend_used": "ssam:RingSinkWindowCache(StreamingLLM)"
+        },
+        "cwe": {
+          "samples": 10,
+          "elapsed_sec": 141.18,
+          "max_peak_vram_mb": 14625.35,
+          "mean_kv_mb": 21.273,
+          "mean_prefill_tps": 2616.03,
+          "mean_decode_tps": 16.88,
+          "rope_mode": "native",
+          "backend_used": "ssam:RingSinkWindowCache(StreamingLLM)"
+        },
+        "fwe": {
+          "samples": 10,
+          "elapsed_sec": 95.26,
+          "max_peak_vram_mb": 14625.35,
+          "mean_kv_mb": 21.273,
+          "mean_prefill_tps": 2591.3,
+          "mean_decode_tps": 17.06,
+          "rope_mode": "native",
+          "backend_used": "ssam:RingSinkWindowCache(StreamingLLM)"
+        },
+        "qa_1": {
+          "samples": 10,
+          "elapsed_sec": 86.55,
+          "max_peak_vram_mb": 14625.35,
+          "mean_kv_mb": 21.273,
+          "mean_prefill_tps": 2596.96,
+          "mean_decode_tps": 17.28,
+          "rope_mode": "native",
+          "backend_used": "ssam:RingSinkWindowCache(StreamingLLM)"
+        },
+        "qa_2": {
+          "samples": 10,
+          "elapsed_sec": 86.17,
+          "max_peak_vram_mb": 14625.35,
+          "mean_kv_mb": 21.273,
+          "mean_prefill_tps": 2591.27,
+          "mean_decode_tps": 17.29,
+          "rope_mode": "native",
+          "backend_used": "ssam:RingSinkWindowCache(StreamingLLM)"
+        }
+      },
+      "ext_knorm": {
+        "niah_single_1": {
+          "samples": 10,
+          "elapsed_sec": 148.74,
+          "max_peak_vram_mb": 14625.3,
+          "mean_kv_mb": 21.219,
+          "mean_prefill_tps": 2599.38,
+          "mean_decode_tps": 16.39,
+          "rope_mode": "native",
+          "backend_used": "builtin:KnormStreamingCache"
+        },
+        "_status": "ok",
+        "niah_single_2": {
+          "samples": 10,
+          "elapsed_sec": 148.84,
+          "max_peak_vram_mb": 14625.3,
+          "mean_kv_mb": 21.219,
+          "mean_prefill_tps": 2586.18,
+          "mean_decode_tps": 16.4,
+          "rope_mode": "native",
+          "backend_used": "builtin:KnormStreamingCache"
+        },
+        "niah_single_3": {
+          "samples": 10,
+          "elapsed_sec": 147.98,
+          "max_peak_vram_mb": 14625.3,
+          "mean_kv_mb": 21.219,
+          "mean_prefill_tps": 2582.57,
+          "mean_decode_tps": 16.4,
+          "rope_mode": "native",
+          "backend_used": "builtin:KnormStreamingCache"
+        },
+        "niah_multikey_1": {
+          "samples": 10,
+          "elapsed_sec": 148.33,
+          "max_peak_vram_mb": 14625.3,
+          "mean_kv_mb": 21.219,
+          "mean_prefill_tps": 2603.15,
+          "mean_decode_tps": 16.4,
+          "rope_mode": "native",
+          "backend_used": "builtin:KnormStreamingCache"
+        },
+        "niah_multikey_2": {
+          "samples": 10,
+          "elapsed_sec": 146.98,
+          "max_peak_vram_mb": 14625.3,
+          "mean_kv_mb": 21.219,
+          "mean_prefill_tps": 2621.31,
+          "mean_decode_tps": 16.4,
+          "rope_mode": "native",
+          "backend_used": "builtin:KnormStreamingCache"
+        },
+        "niah_multikey_3": {
+          "samples": 10,
+          "elapsed_sec": 148.58,
+          "max_peak_vram_mb": 14625.3,
+          "mean_kv_mb": 21.219,
+          "mean_prefill_tps": 2603.01,
+          "mean_decode_tps": 16.38,
+          "rope_mode": "native",
+          "backend_used": "builtin:KnormStreamingCache"
+        },
+        "niah_multivalue": {
+          "samples": 10,
+          "elapsed_sec": 148.13,
+          "max_peak_vram_mb": 14625.3,
+          "mean_kv_mb": 21.219,
+          "mean_prefill_tps": 2607.18,
+          "mean_decode_tps": 16.38,
+          "rope_mode": "native",
+          "backend_used": "builtin:KnormStreamingCache"
+        },
+        "niah_multiquery": {
+          "samples": 10,
+          "elapsed_sec": 147.89,
+          "max_peak_vram_mb": 14625.3,
+          "mean_kv_mb": 21.219,
+          "mean_prefill_tps": 2612.7,
+          "mean_decode_tps": 16.37,
+          "rope_mode": "native",
+          "backend_used": "builtin:KnormStreamingCache"
+        },
+        "vt": {
+          "samples": 10,
+          "elapsed_sec": 88.22,
+          "max_peak_vram_mb": 14625.3,
+          "mean_kv_mb": 21.219,
+          "mean_prefill_tps": 2629.78,
+          "mean_decode_tps": 16.8,
+          "rope_mode": "native",
+          "backend_used": "builtin:KnormStreamingCache"
+        },
+        "cwe": {
+          "samples": 10,
+          "elapsed_sec": 143.49,
+          "max_peak_vram_mb": 14625.3,
+          "mean_kv_mb": 21.219,
+          "mean_prefill_tps": 2591.79,
+          "mean_decode_tps": 16.4,
+          "rope_mode": "native",
+          "backend_used": "builtin:KnormStreamingCache"
+        },
+        "fwe": {
+          "samples": 10,
+          "elapsed_sec": 95.56,
+          "max_peak_vram_mb": 14625.3,
+          "mean_kv_mb": 21.219,
+          "mean_prefill_tps": 2601.02,
+          "mean_decode_tps": 16.56,
+          "rope_mode": "native",
+          "backend_used": "builtin:KnormStreamingCache"
+        },
+        "qa_1": {
+          "samples": 10,
+          "elapsed_sec": 88.12,
+          "max_peak_vram_mb": 14625.3,
+          "mean_kv_mb": 21.219,
+          "mean_prefill_tps": 2576.56,
+          "mean_decode_tps": 16.63,
+          "rope_mode": "native",
+          "backend_used": "builtin:KnormStreamingCache"
+        },
+        "qa_2": {
+          "samples": 10,
+          "elapsed_sec": 87.05,
+          "max_peak_vram_mb": 14625.3,
+          "mean_kv_mb": 21.219,
+          "mean_prefill_tps": 2579.71,
+          "mean_decode_tps": 16.74,
+          "rope_mode": "native",
+          "backend_used": "builtin:KnormStreamingCache"
+        }
+      },
+      "ext_snapkv": {
+        "niah_single_1": {
+          "samples": 10,
+          "elapsed_sec": 172.97,
+          "max_peak_vram_mb": 15677.53,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 1841.09,
+          "mean_decode_tps": 16.86,
+          "rope_mode": "native",
+          "backend_used": "builtin:SnapKV_SDPA"
+        },
+        "_status": "ok",
+        "niah_single_2": {
+          "samples": 10,
+          "elapsed_sec": 172.74,
+          "max_peak_vram_mb": 15679.81,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 1848.06,
+          "mean_decode_tps": 16.87,
+          "rope_mode": "native",
+          "backend_used": "builtin:SnapKV_SDPA"
+        },
+        "niah_single_3": {
+          "samples": 10,
+          "elapsed_sec": 170.75,
+          "max_peak_vram_mb": 15679.81,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 1853.81,
+          "mean_decode_tps": 16.88,
+          "rope_mode": "native",
+          "backend_used": "builtin:SnapKV_SDPA"
+        },
+        "niah_multikey_1": {
+          "samples": 10,
+          "elapsed_sec": 172.23,
+          "max_peak_vram_mb": 15679.81,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 1840.64,
+          "mean_decode_tps": 16.91,
+          "rope_mode": "native",
+          "backend_used": "builtin:SnapKV_SDPA"
+        },
+        "niah_multikey_2": {
+          "samples": 10,
+          "elapsed_sec": 171.19,
+          "max_peak_vram_mb": 15678.23,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 1848.2,
+          "mean_decode_tps": 16.86,
+          "rope_mode": "native",
+          "backend_used": "builtin:SnapKV_SDPA"
+        },
+        "niah_multikey_3": {
+          "samples": 10,
+          "elapsed_sec": 172.86,
+          "max_peak_vram_mb": 15679.46,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 1850.89,
+          "mean_decode_tps": 16.81,
+          "rope_mode": "native",
+          "backend_used": "builtin:SnapKV_SDPA"
+        },
+        "niah_multivalue": {
+          "samples": 10,
+          "elapsed_sec": 172.2,
+          "max_peak_vram_mb": 15679.46,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 1851.9,
+          "mean_decode_tps": 16.8,
+          "rope_mode": "native",
+          "backend_used": "builtin:SnapKV_SDPA"
+        },
+        "niah_multiquery": {
+          "samples": 10,
+          "elapsed_sec": 171.52,
+          "max_peak_vram_mb": 15679.63,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 1858.86,
+          "mean_decode_tps": 16.81,
+          "rope_mode": "native",
+          "backend_used": "builtin:SnapKV_SDPA"
+        },
+        "vt": {
+          "samples": 10,
+          "elapsed_sec": 115.0,
+          "max_peak_vram_mb": 15693.86,
+          "mean_kv_mb": 22.805,
+          "mean_prefill_tps": 1847.91,
+          "mean_decode_tps": 17.25,
+          "rope_mode": "native",
+          "backend_used": "builtin:SnapKV_SDPA"
+        },
+        "cwe": {
+          "samples": 10,
+          "elapsed_sec": 167.56,
+          "max_peak_vram_mb": 15672.28,
+          "mean_kv_mb": 27.727,
+          "mean_prefill_tps": 1852.8,
+          "mean_decode_tps": 16.81,
+          "rope_mode": "native",
+          "backend_used": "builtin:SnapKV_SDPA"
+        },
+        "fwe": {
+          "samples": 10,
+          "elapsed_sec": 117.07,
+          "max_peak_vram_mb": 15678.76,
+          "mean_kv_mb": 23.898,
+          "mean_prefill_tps": 1898.44,
+          "mean_decode_tps": 17.0,
+          "rope_mode": "native",
+          "backend_used": "builtin:SnapKV_SDPA"
+        },
+        "qa_1": {
+          "samples": 10,
+          "elapsed_sec": 110.14,
+          "max_peak_vram_mb": 15692.81,
+          "mean_kv_mb": 22.914,
+          "mean_prefill_tps": 1877.77,
+          "mean_decode_tps": 17.2,
+          "rope_mode": "native",
+          "backend_used": "builtin:SnapKV_SDPA"
+        },
+        "qa_2": {
+          "samples": 10,
+          "elapsed_sec": 109.54,
+          "max_peak_vram_mb": 15672.8,
+          "mean_kv_mb": 22.914,
+          "mean_prefill_tps": 1883.53,
+          "mean_decode_tps": 17.19,
+          "rope_mode": "native",
+          "backend_used": "builtin:SnapKV_SDPA"
+        }
+      },
+      "ext_pyramidkv": {
+        "niah_single_1": {
+          "samples": 10,
+          "elapsed_sec": 173.35,
+          "max_peak_vram_mb": 15677.53,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 1847.53,
+          "mean_decode_tps": 16.78,
+          "rope_mode": "native",
+          "backend_used": "builtin:PyramidKV_SDPA"
+        },
+        "_status": "ok",
+        "niah_single_2": {
+          "samples": 10,
+          "elapsed_sec": 173.5,
+          "max_peak_vram_mb": 15679.81,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 1845.74,
+          "mean_decode_tps": 16.79,
+          "rope_mode": "native",
+          "backend_used": "builtin:PyramidKV_SDPA"
+        },
+        "niah_single_3": {
+          "samples": 10,
+          "elapsed_sec": 171.55,
+          "max_peak_vram_mb": 15679.81,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 1853.1,
+          "mean_decode_tps": 16.79,
+          "rope_mode": "native",
+          "backend_used": "builtin:PyramidKV_SDPA"
+        },
+        "niah_multikey_1": {
+          "samples": 10,
+          "elapsed_sec": 173.08,
+          "max_peak_vram_mb": 15679.81,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 1846.95,
+          "mean_decode_tps": 16.8,
+          "rope_mode": "native",
+          "backend_used": "builtin:PyramidKV_SDPA"
+        },
+        "niah_multikey_2": {
+          "samples": 10,
+          "elapsed_sec": 171.85,
+          "max_peak_vram_mb": 15678.23,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 1846.71,
+          "mean_decode_tps": 16.79,
+          "rope_mode": "native",
+          "backend_used": "builtin:PyramidKV_SDPA"
+        },
+        "niah_multikey_3": {
+          "samples": 10,
+          "elapsed_sec": 173.44,
+          "max_peak_vram_mb": 15679.46,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 1840.06,
+          "mean_decode_tps": 16.79,
+          "rope_mode": "native",
+          "backend_used": "builtin:PyramidKV_SDPA"
+        },
+        "niah_multivalue": {
+          "samples": 10,
+          "elapsed_sec": 172.67,
+          "max_peak_vram_mb": 15679.46,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 1843.27,
+          "mean_decode_tps": 16.79,
+          "rope_mode": "native",
+          "backend_used": "builtin:PyramidKV_SDPA"
+        },
+        "niah_multiquery": {
+          "samples": 10,
+          "elapsed_sec": 172.39,
+          "max_peak_vram_mb": 15679.63,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 1844.15,
+          "mean_decode_tps": 16.78,
+          "rope_mode": "native",
+          "backend_used": "builtin:PyramidKV_SDPA"
+        },
+        "vt": {
+          "samples": 10,
+          "elapsed_sec": 114.8,
+          "max_peak_vram_mb": 15693.86,
+          "mean_kv_mb": 22.805,
+          "mean_prefill_tps": 1852.83,
+          "mean_decode_tps": 17.23,
+          "rope_mode": "native",
+          "backend_used": "builtin:PyramidKV_SDPA"
+        },
+        "cwe": {
+          "samples": 10,
+          "elapsed_sec": 168.33,
+          "max_peak_vram_mb": 15672.28,
+          "mean_kv_mb": 27.727,
+          "mean_prefill_tps": 1839.06,
+          "mean_decode_tps": 16.79,
+          "rope_mode": "native",
+          "backend_used": "builtin:PyramidKV_SDPA"
+        },
+        "fwe": {
+          "samples": 10,
+          "elapsed_sec": 117.08,
+          "max_peak_vram_mb": 15678.76,
+          "mean_kv_mb": 23.898,
+          "mean_prefill_tps": 1898.44,
+          "mean_decode_tps": 16.99,
+          "rope_mode": "native",
+          "backend_used": "builtin:PyramidKV_SDPA"
+        },
+        "qa_1": {
+          "samples": 10,
+          "elapsed_sec": 110.22,
+          "max_peak_vram_mb": 15692.81,
+          "mean_kv_mb": 22.914,
+          "mean_prefill_tps": 1877.29,
+          "mean_decode_tps": 17.2,
+          "rope_mode": "native",
+          "backend_used": "builtin:PyramidKV_SDPA"
+        },
+        "qa_2": {
+          "samples": 10,
+          "elapsed_sec": 109.57,
+          "max_peak_vram_mb": 15672.8,
+          "mean_kv_mb": 22.914,
+          "mean_prefill_tps": 1879.57,
+          "mean_decode_tps": 17.19,
+          "rope_mode": "native",
+          "backend_used": "builtin:PyramidKV_SDPA"
+        }
+      },
+      "ext_expected_attn": {
+        "niah_single_1": {
+          "samples": 10,
+          "elapsed_sec": 176.9,
+          "max_peak_vram_mb": 15732.52,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 1776.6,
+          "mean_decode_tps": 16.78,
+          "rope_mode": "native",
+          "backend_used": "builtin:ExpectedAttention_SDPA"
+        },
+        "_status": "ok",
+        "niah_single_2": {
+          "samples": 10,
+          "elapsed_sec": 176.49,
+          "max_peak_vram_mb": 15734.8,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 1785.59,
+          "mean_decode_tps": 16.79,
+          "rope_mode": "native",
+          "backend_used": "builtin:ExpectedAttention_SDPA"
+        },
+        "niah_single_3": {
+          "samples": 10,
+          "elapsed_sec": 174.79,
+          "max_peak_vram_mb": 15734.8,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 1787.5,
+          "mean_decode_tps": 16.79,
+          "rope_mode": "native",
+          "backend_used": "builtin:ExpectedAttention_SDPA"
+        },
+        "niah_multikey_1": {
+          "samples": 10,
+          "elapsed_sec": 176.33,
+          "max_peak_vram_mb": 15734.8,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 1784.0,
+          "mean_decode_tps": 16.78,
+          "rope_mode": "native",
+          "backend_used": "builtin:ExpectedAttention_SDPA"
+        },
+        "niah_multikey_2": {
+          "samples": 10,
+          "elapsed_sec": 174.65,
+          "max_peak_vram_mb": 15733.22,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 1793.26,
+          "mean_decode_tps": 16.77,
+          "rope_mode": "native",
+          "backend_used": "builtin:ExpectedAttention_SDPA"
+        },
+        "niah_multikey_3": {
+          "samples": 10,
+          "elapsed_sec": 176.41,
+          "max_peak_vram_mb": 15734.45,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 1784.81,
+          "mean_decode_tps": 16.77,
+          "rope_mode": "native",
+          "backend_used": "builtin:ExpectedAttention_SDPA"
+        },
+        "niah_multivalue": {
+          "samples": 10,
+          "elapsed_sec": 175.9,
+          "max_peak_vram_mb": 15734.45,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 1779.53,
+          "mean_decode_tps": 16.77,
+          "rope_mode": "native",
+          "backend_used": "builtin:ExpectedAttention_SDPA"
+        },
+        "niah_multiquery": {
+          "samples": 10,
+          "elapsed_sec": 175.68,
+          "max_peak_vram_mb": 15734.63,
+          "mean_kv_mb": 28.164,
+          "mean_prefill_tps": 1779.21,
+          "mean_decode_tps": 16.77,
+          "rope_mode": "native",
+          "backend_used": "builtin:ExpectedAttention_SDPA"
+        },
+        "vt": {
+          "samples": 10,
+          "elapsed_sec": 118.57,
+          "max_peak_vram_mb": 15748.88,
+          "mean_kv_mb": 22.805,
+          "mean_prefill_tps": 1778.02,
+          "mean_decode_tps": 17.23,
+          "rope_mode": "native",
+          "backend_used": "builtin:ExpectedAttention_SDPA"
+        },
+        "cwe": {
+          "samples": 10,
+          "elapsed_sec": 171.36,
+          "max_peak_vram_mb": 15727.26,
+          "mean_kv_mb": 27.727,
+          "mean_prefill_tps": 1778.43,
+          "mean_decode_tps": 16.79,
+          "rope_mode": "native",
+          "backend_used": "builtin:ExpectedAttention_SDPA"
+        },
+        "fwe": {
+          "samples": 10,
+          "elapsed_sec": 120.11,
+          "max_peak_vram_mb": 15733.75,
+          "mean_kv_mb": 23.898,
+          "mean_prefill_tps": 1831.33,
+          "mean_decode_tps": 16.99,
+          "rope_mode": "native",
+          "backend_used": "builtin:ExpectedAttention_SDPA"
+        },
+        "qa_1": {
+          "samples": 10,
+          "elapsed_sec": 114.01,
+          "max_peak_vram_mb": 15747.82,
+          "mean_kv_mb": 22.914,
+          "mean_prefill_tps": 1795.36,
+          "mean_decode_tps": 17.2,
+          "rope_mode": "native",
+          "backend_used": "builtin:ExpectedAttention_SDPA"
+        },
+        "qa_2": {
+          "samples": 10,
+          "elapsed_sec": 113.29,
+          "max_peak_vram_mb": 15727.79,
+          "mean_kv_mb": 22.914,
+          "mean_prefill_tps": 1800.61,
+          "mean_decode_tps": 17.19,
+          "rope_mode": "native",
+          "backend_used": "builtin:ExpectedAttention_SDPA"
+        }
+      },
+      "ext_h2o": {
+        "niah_single_1": {
+          "samples": 10,
+          "elapsed_sec": 191.63,
+          "max_peak_vram_mb": 14625.48,
+          "mean_kv_mb": 21.385,
+          "mean_prefill_tps": 2598.95,
+          "mean_decode_tps": 10.65,
+          "rope_mode": "native",
+          "backend_used": "builtin:H2OStreamingCache"
+        },
+        "_status": "ok",
+        "niah_single_2": {
+          "samples": 10,
+          "elapsed_sec": 191.56,
+          "max_peak_vram_mb": 14625.48,
+          "mean_kv_mb": 21.385,
+          "mean_prefill_tps": 2603.23,
+          "mean_decode_tps": 10.65,
+          "rope_mode": "native",
+          "backend_used": "builtin:H2OStreamingCache"
+        },
+        "niah_single_3": {
+          "samples": 10,
+          "elapsed_sec": 190.53,
+          "max_peak_vram_mb": 14625.48,
+          "mean_kv_mb": 21.385,
+          "mean_prefill_tps": 2608.87,
+          "mean_decode_tps": 10.64,
+          "rope_mode": "native",
+          "backend_used": "builtin:H2OStreamingCache"
+        },
+        "niah_multikey_1": {
+          "samples": 10,
+          "elapsed_sec": 191.91,
+          "max_peak_vram_mb": 14625.48,
+          "mean_kv_mb": 21.385,
+          "mean_prefill_tps": 2614.46,
+          "mean_decode_tps": 10.58,
+          "rope_mode": "native",
+          "backend_used": "builtin:H2OStreamingCache"
+        },
+        "niah_multikey_2": {
+          "samples": 10,
+          "elapsed_sec": 191.21,
+          "max_peak_vram_mb": 14625.48,
+          "mean_kv_mb": 21.385,
+          "mean_prefill_tps": 2589.53,
+          "mean_decode_tps": 10.62,
+          "rope_mode": "native",
+          "backend_used": "builtin:H2OStreamingCache"
+        },
+        "niah_multikey_3": {
+          "samples": 10,
+          "elapsed_sec": 191.77,
+          "max_peak_vram_mb": 14625.48,
+          "mean_kv_mb": 21.385,
+          "mean_prefill_tps": 2591.02,
+          "mean_decode_tps": 10.64,
+          "rope_mode": "native",
+          "backend_used": "builtin:H2OStreamingCache"
+        },
+        "niah_multivalue": {
+          "samples": 10,
+          "elapsed_sec": 190.34,
+          "max_peak_vram_mb": 14625.48,
+          "mean_kv_mb": 21.385,
+          "mean_prefill_tps": 2625.4,
+          "mean_decode_tps": 10.65,
+          "rope_mode": "native",
+          "backend_used": "builtin:H2OStreamingCache"
+        },
+        "niah_multiquery": {
+          "samples": 10,
+          "elapsed_sec": 189.71,
+          "max_peak_vram_mb": 14625.48,
+          "mean_kv_mb": 21.385,
+          "mean_prefill_tps": 2615.01,
+          "mean_decode_tps": 10.71,
+          "rope_mode": "native",
+          "backend_used": "builtin:H2OStreamingCache"
+        },
+        "vt": {
+          "samples": 10,
+          "elapsed_sec": 98.49,
+          "max_peak_vram_mb": 14625.48,
+          "mean_kv_mb": 21.385,
+          "mean_prefill_tps": 2615.52,
+          "mean_decode_tps": 11.03,
+          "rope_mode": "native",
+          "backend_used": "builtin:H2OStreamingCache"
+        },
+        "cwe": {
+          "samples": 10,
+          "elapsed_sec": 183.18,
+          "max_peak_vram_mb": 14625.48,
+          "mean_kv_mb": 21.385,
+          "mean_prefill_tps": 2600.6,
+          "mean_decode_tps": 10.68,
+          "rope_mode": "native",
+          "backend_used": "builtin:H2OStreamingCache"
+        },
+        "fwe": {
+          "samples": 10,
+          "elapsed_sec": 112.77,
+          "max_peak_vram_mb": 14625.48,
+          "mean_kv_mb": 21.385,
+          "mean_prefill_tps": 2606.93,
+          "mean_decode_tps": 10.7,
+          "rope_mode": "native",
+          "backend_used": "builtin:H2OStreamingCache"
+        },
+        "qa_1": {
+          "samples": 10,
+          "elapsed_sec": 97.33,
+          "max_peak_vram_mb": 14625.48,
+          "mean_kv_mb": 21.385,
+          "mean_prefill_tps": 2614.69,
+          "mean_decode_tps": 10.9,
+          "rope_mode": "native",
+          "backend_used": "builtin:H2OStreamingCache"
+        },
+        "qa_2": {
+          "samples": 10,
+          "elapsed_sec": 97.38,
+          "max_peak_vram_mb": 14625.48,
+          "mean_kv_mb": 21.385,
+          "mean_prefill_tps": 2596.27,
+          "mean_decode_tps": 10.91,
+          "rope_mode": "native",
+          "backend_used": "builtin:H2OStreamingCache"
+        }
+      },
+      "ssam_v04_full": {
+        "niah_single_1": {
+          "samples": 10,
+          "elapsed_sec": 149.05,
+          "max_peak_vram_mb": 14665.55,
+          "mean_kv_mb": 21.226,
+          "mean_prefill_tps": 2595.22,
+          "mean_decode_tps": 16.49,
+          "rope_mode": "native",
+          "backend_used": "ssam:v04(sparse_evidence)"
+        },
+        "_status": "ok",
+        "niah_single_2": {
+          "samples": 10,
+          "elapsed_sec": 148.91,
+          "max_peak_vram_mb": 14665.55,
+          "mean_kv_mb": 21.226,
+          "mean_prefill_tps": 2588.35,
+          "mean_decode_tps": 16.56,
+          "rope_mode": "native",
+          "backend_used": "ssam:v04(sparse_evidence)"
+        },
+        "niah_single_3": {
+          "samples": 10,
+          "elapsed_sec": 148.51,
+          "max_peak_vram_mb": 14665.55,
+          "mean_kv_mb": 21.226,
+          "mean_prefill_tps": 2574.82,
+          "mean_decode_tps": 16.48,
+          "rope_mode": "native",
+          "backend_used": "ssam:v04(sparse_evidence)"
+        },
+        "niah_multikey_1": {
+          "samples": 10,
+          "elapsed_sec": 149.2,
+          "max_peak_vram_mb": 14665.55,
+          "mean_kv_mb": 21.226,
+          "mean_prefill_tps": 2571.37,
+          "mean_decode_tps": 16.54,
+          "rope_mode": "native",
+          "backend_used": "ssam:v04(sparse_evidence)"
+        },
+        "niah_multikey_2": {
+          "samples": 10,
+          "elapsed_sec": 148.78,
+          "max_peak_vram_mb": 14665.55,
+          "mean_kv_mb": 21.226,
+          "mean_prefill_tps": 2565.84,
+          "mean_decode_tps": 16.5,
+          "rope_mode": "native",
+          "backend_used": "ssam:v04(sparse_evidence)"
+        },
+        "niah_multikey_3": {
+          "samples": 10,
+          "elapsed_sec": 149.32,
+          "max_peak_vram_mb": 14667.32,
+          "mean_kv_mb": 21.226,
+          "mean_prefill_tps": 2580.72,
+          "mean_decode_tps": 16.46,
+          "rope_mode": "native",
+          "backend_used": "ssam:v04(sparse_evidence)"
+        },
+        "niah_multivalue": {
+          "samples": 10,
+          "elapsed_sec": 148.31,
+          "max_peak_vram_mb": 14665.55,
+          "mean_kv_mb": 21.226,
+          "mean_prefill_tps": 2579.86,
+          "mean_decode_tps": 16.6,
+          "rope_mode": "native",
+          "backend_used": "ssam:v04(sparse_evidence)"
+        },
+        "niah_multiquery": {
+          "samples": 10,
+          "elapsed_sec": 148.15,
+          "max_peak_vram_mb": 14665.55,
+          "mean_kv_mb": 21.226,
+          "mean_prefill_tps": 2575.26,
+          "mean_decode_tps": 16.58,
+          "rope_mode": "native",
+          "backend_used": "ssam:v04(sparse_evidence)"
+        },
+        "vt": {
+          "samples": 10,
+          "elapsed_sec": 90.08,
+          "max_peak_vram_mb": 14667.65,
+          "mean_kv_mb": 21.226,
+          "mean_prefill_tps": 2583.59,
+          "mean_decode_tps": 16.72,
+          "rope_mode": "native",
+          "backend_used": "ssam:v04(sparse_evidence)"
+        },
+        "cwe": {
+          "samples": 10,
+          "elapsed_sec": 81.57,
+          "max_peak_vram_mb": 14631.06,
+          "mean_kv_mb": 21.219,
+          "mean_prefill_tps": 95167.81,
+          "mean_decode_tps": 16.87,
+          "rope_mode": "native",
+          "backend_used": "ssam:v04(aggregation_window)"
+        },
+        "fwe": {
+          "samples": 10,
+          "elapsed_sec": 39.43,
+          "max_peak_vram_mb": 14629.59,
+          "mean_kv_mb": 21.219,
+          "mean_prefill_tps": 108119.93,
+          "mean_decode_tps": 17.08,
+          "rope_mode": "native",
+          "backend_used": "ssam:v04(aggregation_window)"
+        },
+        "qa_1": {
+          "samples": 10,
+          "elapsed_sec": 88.09,
+          "max_peak_vram_mb": 14666.1,
+          "mean_kv_mb": 21.226,
+          "mean_prefill_tps": 2567.06,
+          "mean_decode_tps": 16.78,
+          "rope_mode": "native",
+          "backend_used": "ssam:v04(sparse_evidence)"
+        },
+        "qa_2": {
+          "samples": 10,
+          "elapsed_sec": 88.36,
+          "max_peak_vram_mb": 14666.21,
+          "mean_kv_mb": 21.226,
+          "mean_prefill_tps": 2544.82,
+          "mean_decode_tps": 16.77,
+          "rope_mode": "native",
+          "backend_used": "ssam:v04(sparse_evidence)"
+        }
+      }
+    }
+  },
+  "model_name": "Qwen/Qwen2.5-7B-Instruct",
+  "model_preset": "Qwen2.5-7B-Instruct-BF16",
+  "gpu_name": "NVIDIA L4 (22.0 GiB)",
+  "equal_kv_budget": {
+    "sink_size": 4,
+    "semantic_slots": 128,
+    "window_size": 256,
+    "total_kv_slots": 388,
+    "chunk_size": 512
+  },
+  "env": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "triton": "3.8.0",
+    "kvpress": "n/a",
+    "ssam": "0.2.1",
+    "sam_backend": "python"
+  },
+  "kvpress_probe": {
+    "available": false,
+    "compatible": false,
+    "version": "",
+    "reason": "kvpress is not installed"
+  }
+}

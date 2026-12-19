@@ -95,8 +95,23 @@ def main() -> int:
     assert abs(b64["ssam_continuous_batch"]["agg_tok_s"] - 107.1) < 0.1
     assert b64["ssam_continuous_batch"]["uuid_hits"] == "64/64"
 
+    # 7) Single L4 24GB — Qwen2.5-7B-Instruct (BF16) Official NVIDIA/RULER 13-Task (sSAM v0.4.2)
+    dr = _load("l4_7b_ruler_v042_summary.json")
+    r4_full = dr["scores"]["4096"]["native_full_kv"]
+    r4_ssam = dr["scores"]["4096"]["ssam_v04_full"]
+    r16_full = dr["scores"]["16384"]["native_full_kv"]
+    r16_ssam = dr["scores"]["16384"]["ssam_v04_full"]
+    assert abs(r4_full["overall"] - 91.46) < 0.02 and abs(r4_ssam["overall"] - 91.18) < 0.02
+    assert abs(r16_full["overall"] - 88.92) < 0.02 and abs(r16_ssam["overall"] - 88.41) < 0.02
+    assert r4_ssam["categories"]["Retrieval (NIAH)"] == 100.0 and r16_ssam["categories"]["Retrieval (NIAH)"] == 100.0
+    assert abs(r16_ssam["categories"]["Question Answering"] - 35.0) < 0.02
+    assert abs(r16_full["mean_kv_mb"] / r16_ssam["mean_kv_mb"] - 41.28) < 0.05
+    assert abs(r16_ssam["full_scan_prefill_tok_s"] - 2575.17) < 0.1
+    assert abs(r16_ssam["mean_decode_tps"] - 16.65) < 0.05
+    assert abs(r16_ssam["total_elapsed_s"] - 1577.76) < 0.1
+
     print("=" * 84)
-    print("sSAM v0.2.1 Raw JSON -> Published Benchmark Table Cross-Check: ALL PASS")
+    print("sSAM Raw JSON -> Published Benchmark Table Cross-Check: ALL PASS")
     print("=" * 84)
     print(f"1. A100 80GB 72B Dense : Dynamic OOM @ 32K ({dyn72_oom[0]['peak_vram_mb']} MiB) -> sSAM 2M ({ring72[-1]['kv_mb']} MiB KV, {ring72[-1]['kv_compression_ratio']}x, +{drift72} MiB drift), Spec {cit72_k16[0]['speedup_vs_ar']}x ({cit72_k16[0]['tokens_per_sec']} tok/s), B=8 {b8_72['ssam_throughput_tok_per_sec']} tok/s (8/8 UUID)")
     print(f"2. A100 80GB 30B MoE   : Dynamic OOM @ 256K -> sSAM 4M ({ring30[-1]['kv_mb']} MiB KV, {ring30[-1]['kv_compression_ratio']}x, {ring30[-1]['prefill_tok_per_sec']} tok/s), B=32 {b32_30['ssam_throughput_tok_per_sec']} tok/s")
@@ -104,6 +119,7 @@ def main() -> int:
     print(f"4. L4 24GB 32B 4-bit   : Dynamic OOM @ 16K -> sSAM 128K ({r32_last['ring_sink']['kv_mb']} MiB KV, {r32_last['ring_sink']['decode_tok_s']} tok/s)")
     print(f"5. L4 24GB 7B BF16     : 16K KV compression {r7b_16k['ratio']:.2f}x ({r7b_16k['ring_kv_mb']:.2f} vs {r7b_16k['dyn_kv_mb']:.1f} MiB)")
     print(f"6. RTX 3060 6GB 0.5B   : Dynamic OOM @ B=64 -> sSAM B=64 {b64['ssam_continuous_batch']['agg_tok_s']} tok/s (64/64 UUID)")
+    print(f"7. L4 24GB 7B RULER v042: 4K {r4_ssam['overall']}% (Full {r4_full['overall']}%), 16K {r16_ssam['overall']}% (Full {r16_full['overall']}%, {r16_full['mean_kv_mb']/r16_ssam['mean_kv_mb']:.2f}x KV), Full-Scan {r16_ssam['full_scan_prefill_tok_s']} tok/s, Time {r16_ssam['total_elapsed_s']}s")
     print("=" * 84)
     return 0
 

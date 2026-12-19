@@ -6,6 +6,7 @@
 **A Neuro-Symbolic Heterogeneous Inference Framework — Running 72B Dense Models to 2M Context & 12.72x Zero-Draft-Model Speculative Speedup on a Single NVIDIA A100 80GB**  
 **面向上下文显存受限场景的神经-符号异构推理加速与显存压缩架构 — 单卡 A100 80GB 驱动 72B 稠密模型稳跑 2M 上下文并实现 12.72 倍零草稿模型显存投机加速**
 
+[![Official RULER v0.4.2](https://img.shields.io/badge/Official%20RULER%2013--Task%20v0.4.2-88.41%25%20%40%2041.28x%20KV-DC2626?style=flat-square)](reports/sSAM_v0.4.2_Official_RULER_External_Report_EN.pdf)
 [![A100 72B Dense](https://img.shields.io/badge/1x%20A100%2080GB%2072B%20Dense-2M%20Context%20(3%2C934.6x%20KV)-0B5FFF?style=flat-square)](#spotlight-single-nvidia-a100-80gb--72b-dense-model)
 [![Speculative Speedup](https://img.shields.io/badge/Zero--Draft--Model%20Speculative-12.72x%20Bit--Exact-16A34A?style=flat-square)](#3-zero-draft-model-vram-speculative-decoding-k-sweep)
 [![A100 30B MoE](https://img.shields.io/badge/1x%20A100%2080GB%2030B--A3B%20MoE-4M%20Context%20(4%2C013.6x%20KV)-6D28D9?style=flat-square)](#cross-tier-hardware-scaling)
@@ -14,7 +15,9 @@
 [![Technical Report PDF](https://img.shields.io/badge/Technical%20Report%20v0.2.1-English%20PDF-374151?style=flat-square)](reports/sSAM_Technical_Report_External_v0.2.1_EN.pdf)
 [![Contact](https://img.shields.io/badge/Research%20Contact-mtj5576%40gmail.com-EA580C?style=flat-square)](mailto:mtj5576@gmail.com)
 
-[Technical Report (PDF)](reports/sSAM_Technical_Report_External_v0.2.1_EN.pdf) •
+[Official RULER v0.4.2 Spotlight](#official-nvidiaruler-13-task-benchmark-spotlight-ssam-v042) •
+[RULER Report EN (PDF)](reports/sSAM_v0.4.2_Official_RULER_External_Report_EN.pdf) •
+[Technical Report EN (PDF)](reports/sSAM_Technical_Report_External_v0.2.1_EN.pdf) •
 [Hosted API Access](docs/BLACKBOX_VERIFICATION.md) •
 [Harness Scripts](harness/) •
 [Raw JSON Logs](results/raw/) •
@@ -55,6 +58,42 @@ Modern long-context LLM serving faces a fundamental memory-bandwidth wall: stand
 | **1x L4 24GB** | **Qwen2.5-14B-Instruct-1M (4-bit, Black-Box)** | **64K OOM** | **256K (262,144)** | **1,004.4x** (48.9 MiB vs 48 GiB) | **8.53x fast / 8.33x strict** (100% exact, +0 MB) | **B=8 saves 7.59 GiB** (`8.04 vs 7.70 tok/s`, 15/15 100%) |
 | **1x L4 24GB** | **Qwen2.5-7B (BF16)** | — | **16K** | **62.8x** (14.3 MiB vs 896 MiB) | **3.10x** lossless stochastic (beats HF PLD +12.9%) | WikiText-2 16K PPL delta **+1.38%** (`5.40 -> 5.47`) |
 | **1x RTX 3060 6GB** | **Qwen2.5-7B (4-bit) / 0.5B (BF16)** | **12K thrash** (`0.21 tok/s`) | **32K** (`13.9 tok/s`) | **62.33x** decode survival at 12K | — | 0.5B **B=64** breaks OOM (`107.1 tok/s`, 64/64 100%) |
+
+---
+
+## Official NVIDIA/RULER 13-Task Benchmark Spotlight (sSAM v0.4.2)
+
+We evaluated **sSAM v0.4.2** on the official **NVIDIA/RULER 13-task suite** (COLM 2024, pinned commit `db43f92`, covering 8 NIAH retrieval tasks, multi-hop variable tracing `vt`, global aggregation `cwe`/`fwe`, and multi-document QA `qa_1`/`qa_2`; `N=10` samples/task = 130 evaluations per length/method, 2,080 runs total) using **`Qwen/Qwen2.5-7B-Instruct` (BF16)** on a single **NVIDIA L4 (22.0 GiB)** under native RoPE and a **strict equal physical KV budget (`B=388` slots)** across all 7 compressed architectures:
+
+- **Near-Lossless Accuracy at Extreme Compression**: At **4K**, sSAM v0.4.2 scores **91.18%** (**-0.28 pp** vs Native Full-KV `91.46%`) at **9.89x** KV compression. At **16K**, sSAM v0.4.2 scores **88.41%** (**-0.51 pp** vs Native Full-KV `88.92%`) at **41.28x KV compression** (`21.23 MiB` vs `876.27 MiB`), outperforming all 6 SOTA KV compression baselines by **+55.90 to +77.32 pp**, with **16/16 (100.00%) NIAH** across 4K & 16K and **91.66% vs 86.50%** on 16K global aggregation.
+- **True $O(1)$ Peak VRAM & Fastest End-to-End Throughput**: Post-prefill compressors (`SnapKV`, `PyramidKV`, `ExpectedAttention`) still materialize full-sequence KV during prefill, spiking peak VRAM by **+863.6 to +865.5 MiB** (`~15.7 GB`, matching or exceeding Native Full-KV). sSAM v0.4.2 locks peak VRAM flat at **14,667.6 MiB** (**-1,031.8 MiB / -1.01 GiB** vs Native), beats Native Full-KV on fair full-scan prefill (**2,575.2 vs 1,895.2 tok/s, +35.9%**) and decode (**16.65 vs 15.02 tok/s, +10.9%**), and achieves the fastest 13-task wall-clock total time among all 8 architectures (**1,577.8 s, -23.8%** vs Native).
+
+| Architecture (`B=388` slots) | 4K Overall (%) | 16K Overall (%) | 16K NIAH (8) | 16K VT (1) | 16K Agg (2) | 16K QA (2) | 16K Peak VRAM (MiB) | 16K Mean KV (MiB) / Ratio | 16K Full-Scan Prefill (`tok/s`) | 16K Decode (`tok/s`) | 16K Total Time (s) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Native Full-KV (`DynamicCache`)** | 91.46 | 88.92 | 98.12 | 98.00 | 86.50 | 50.00 | 15,699.5 | 876.27 (`1.00x`) | 1,895.2 | 15.02 | 2,071.2 |
+| **sSAM v0.4.2 Full** | **91.18** (`-0.28`) | **88.41** (`-0.51`) | **100.00** | **96.00** | **91.66** | 35.00\* | **14,667.6** (`O(1)`) | **21.23 (`41.28x`)** | **2,575.2 (`+35.9%`)**\*\* | **16.65 (`+10.9%`)** | **1,577.8 (`-23.8%`)** |
+| **SnapKV** (NeurIPS 2024) | 40.10 | 32.51 | 26.88 | 40.00 | 33.84 | 50.00 | 15,693.9 (`+863.6`) | 26.58 (`32.96x`) | 1,858.0 | 16.94 | 1,995.8 |
+| **PyramidKV** (2024) | 33.81 | 28.33 | 20.62 | 24.00 | 34.66 | 55.00 | 15,693.9 (`+863.6`) | 26.58 (`32.96x`) | 1,855.0 | 16.90 | 2,001.8 |
+| **ExpectedAttention** (KVPress) | 26.37 | 13.99 | 1.56 | 4.00 | 32.66 | 50.00 | 15,748.9 (`+865.5`) | 26.58 (`32.96x`) | 1,788.8 | 16.89 | 2,044.5 |
+| **StreamingLLM** (ICLR 2024) | 27.38 | 12.81 | 0.31 | 4.00 | 60.00 | 20.00 | 14,625.4 (`O(1)`) | 21.27 (`41.19x`) | 2,604.0 | 16.99 | 1,665.9 |
+| **H2O / TOVA** (NeurIPS 2023) | 25.65 | 12.42 | 0.31 | 6.00 | 56.50 | 20.00 | 14,625.5 (`O(1)`) | 21.39 (`40.98x`) | 2,606.2 | 10.72 | 2,117.8 |
+| **KnormPress** (EMNLP 2024) | 23.99 | 11.09 | 0.31 | 0.00 | 50.84 | 20.00 | 14,625.3 (`O(1)`) | 21.22 (`41.30x`) | 2,599.6 | 16.48 | 1,687.9 |
+
+<p align="center">
+  <img src="assets/figures/fig_l4_7b_ruler_v042_3panel.png" alt="Official NVIDIA/RULER 13-Task Benchmark 3-Panel Comparison for sSAM v0.4.2" width="96%" />
+  <br />
+  <em>Official NVIDIA/RULER 13-task benchmark on single NVIDIA L4 (Qwen2.5-7B-Instruct BF16, strict equal B=388 physical KV slots): (Left) 16K category scores; (Center) 4K-to-16K scaling trajectory; (Right) 16K KV footprint vs. overall RULER score Pareto frontier.</em>
+</p>
+
+> **Honest Limitation & Strict Throughput Accounting**  
+> \* **16K Multi-Hop QA Gap**: Under `41.28x` compression (`B=388`), 16K multi-document QA (`35.00%`: `qa_1 40.0%`, `qa_2 30.0%`) trails Native Full-KV (`50.00%`) and post-prefill compressors (`50.0%–55.0%`), while still leading true-$O(1)$ streaming baselines (`20.0%`) by `+15.0 pp`. Bridging low-lexical-overlap cross-paragraph reasoning without sacrificing $O(1)$ peak VRAM is our top next priority alongside `N=50/100` and `32K/64K` sweeps.  
+> \*\* **Full-Scan Prefill Methodology**: Reported sSAM prefill throughput (`2,285.4 tok/s` at 4K; `2,575.2 tok/s` at 16K) strictly averages only the **11 full-scan tasks**, deliberately excluding the 2 aggregation fast-path tasks (`cwe`/`fwe`, which would otherwise inflate the 13-task raw arithmetic mean to `6,316.2` / `17,816.5 tok/s`). End-to-end 13-task wall-clock total time (`1,577.8 s` at 16K) captures all overheads transparently.
+
+**v0.4.2 Official RULER Release Artifacts**:
+- **English External Technical Report**: [PDF](reports/sSAM_v0.4.2_Official_RULER_External_Report_EN.pdf) • [Markdown](reports/sSAM_v0.4.2_Official_RULER_External_Report_EN.md) • [DOCX](reports/sSAM_v0.4.2_Official_RULER_External_Report_EN.docx)
+- **Additional Publication Figures**: [16K 13-Task Heatmap](assets/figures/fig_l4_7b_ruler_v042_13task_heatmap.png) • [VRAM & Efficiency Breakdown](assets/figures/fig_l4_7b_ruler_v042_efficiency.png)
+- **High-Resolution Report Page Screenshots & English Copy**: [`assets/report_screenshots_v042_en/`](assets/report_screenshots_v042_en/) ([`TWEET_COPY_EN.md`](assets/report_screenshots_v042_en/TWEET_COPY_EN.md))
+- **Sanitized Raw Telemetry JSON**: [`results/raw/l4_7b_ruler_v042_summary.json`](results/raw/l4_7b_ruler_v042_summary.json)
 
 ---
 
