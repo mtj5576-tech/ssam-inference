@@ -4,15 +4,15 @@ External research labs and engineering teams can independently verify sSAM v0.2.
 
 ---
 
-## 1. Evaluation Access Update (Transition to Hosted API)
+## 1. Evaluation Access Update — External API Opening Soon for Testing
 
-> **Notice**: Public GitHub Release `v0.2.1` black-box binary downloads (`cp311`/`cp312`/`cp313` wheels, the offline CPU Docker archive, and the release-linked Colab notebook) have been taken offline. We are transitioning external evaluation to an **upcoming invite-only hosted API endpoint** (OpenAI-compatible) backed by the next-generation sSAM architecture, providing zero-setup testing while keeping proprietary inference binaries strictly server-side.
+> **Notice / 开放公告**: An **external OpenAI-compatible API endpoint** backed by **sSAM v0.4.2+** will be **opened soon for external testing** (近期将开放外部 API 测试接口，支持 OpenAI 兼容协议，供外部研究者与工程团队直接在线实测长上下文与高压缩推理表现). Public GitHub Release `v0.2.1` black-box binary downloads (`cp311`/`cp312`/`cp313` wheels, the offline CPU Docker archive, and the release-linked Colab notebook) have been retired to provide zero-setup API testing while keeping proprietary inference binaries server-side. Reach out at **[mtj5576@gmail.com](mailto:mtj5576@gmail.com)** or open an evaluation request issue to reserve early testing access.
 
 The open-source evaluation harness scripts ([`harness/`](../harness/)), sanitized raw JSON benchmark logs ([`results/raw/`](../results/raw/)), and table audit script ([`scripts/verify_benchmark_tables.py`](../scripts/verify_benchmark_tables.py)) remain publicly inspectable in this repository:
 
 | Resource | Status | Purpose |
 | :--- | :---: | :--- |
-| **Invite-Only Hosted API Endpoint** | Upcoming | Zero-setup OpenAI-compatible evaluation endpoint for next-generation sSAM; request early access via email |
+| **External Testing API Endpoint (OpenAI-Compatible)** | Opening Soon (近期开放) | Zero-setup external API endpoint for live testing of sSAM v0.4.2+; email or open an issue to request early access |
 | `harness/*.py` | Public | Inspectable evaluation scripts (`verify_blackbox_suite.py`, `bench_oom_scaling.py`, `bench_long_recall.py`, `bench_spec_decode.py`, `bench_continuous_batch.py`) |
 | `results/raw/` + `scripts/verify_benchmark_tables.py` | Public | Sanitized raw JSON run logs and automated verification script for all published benchmark tables |
 | `v0.2.1` public wheels, CPU Docker archive & Colab notebook | Retired | Public binary downloads removed; historical SHA256 record archived in [`artifacts/SHA256SUMS.txt`](../artifacts/SHA256SUMS.txt) |

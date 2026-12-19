@@ -11,14 +11,14 @@
 [![Speculative Speedup](https://img.shields.io/badge/Zero--Draft--Model%20Speculative-12.72x%20Bit--Exact-16A34A?style=flat-square)](#3-zero-draft-model-vram-speculative-decoding-k-sweep)
 [![A100 30B MoE](https://img.shields.io/badge/1x%20A100%2080GB%2030B--A3B%20MoE-4M%20Context%20(4%2C013.6x%20KV)-6D28D9?style=flat-square)](#cross-tier-hardware-scaling)
 [![Black-Box Audit](https://img.shields.io/badge/Offline%20Black--Box%20Audit-5%2F5%20Gates%20PASS-0F766E?style=flat-square)](docs/BLACKBOX_VERIFICATION.md)
-[![Hosted API Preview](https://img.shields.io/badge/Evaluation%20Access-Invite--Only%20Hosted%20API%20(Upcoming)-2563EB?style=flat-square)](docs/BLACKBOX_VERIFICATION.md)
+[![External API](https://img.shields.io/badge/External%20API-Opening%20Soon%20for%20Testing-2563EB?style=flat-square)](docs/BLACKBOX_VERIFICATION.md)
 [![Technical Report PDF](https://img.shields.io/badge/Technical%20Report%20v0.2.1-English%20PDF-374151?style=flat-square)](reports/sSAM_Technical_Report_External_v0.2.1_EN.pdf)
 [![Contact](https://img.shields.io/badge/Research%20Contact-mtj5576%40gmail.com-EA580C?style=flat-square)](mailto:mtj5576@gmail.com)
 
 [Official RULER v0.4.2 Spotlight](#official-nvidiaruler-13-task-benchmark-spotlight-ssam-v042) •
 [RULER Report EN (PDF)](reports/sSAM_v0.4.2_Official_RULER_External_Report_EN.pdf) •
 [Technical Report EN (PDF)](reports/sSAM_Technical_Report_External_v0.2.1_EN.pdf) •
-[Hosted API Access](docs/BLACKBOX_VERIFICATION.md) •
+[External API (Opening Soon)](docs/BLACKBOX_VERIFICATION.md) •
 [Harness Scripts](harness/) •
 [Raw JSON Logs](results/raw/) •
 [A100 72B Dense Spotlight](#spotlight-single-nvidia-a100-80gb--72b-dense-model) •
@@ -32,8 +32,9 @@
 
 ---
 
-> **Repository Scope & Hosted API Evaluation Notice**  
-> This repository publishes the external English Technical Report v0.2.1 ([PDF](reports/sSAM_Technical_Report_External_v0.2.1_EN.pdf)), sanitized raw JSON benchmark logs ([`results/raw/`](results/raw/) + [`results/manifest.json`](results/manifest.json) + [`scripts/verify_benchmark_tables.py`](scripts/verify_benchmark_tables.py)), and transparent open-source **evaluation harness scripts** ([`harness/`](harness/)). Public v0.2.1 black-box binary downloads (wheels, offline Docker image, and the release-linked Colab notebook) have been taken offline as we transition evaluation access to an **upcoming invite-only hosted API endpoint** (OpenAI-compatible) for the next-generation sSAM architecture. Core proprietary engine source code is not open-sourced here. Reach out anytime at **[mtj5576@gmail.com](mailto:mtj5576@gmail.com)** to request early API evaluation access or discuss joint benchmarks.
+> **External API Testing Notice / 外部 API 测试开放公告**  
+> **An external OpenAI-compatible API endpoint for sSAM v0.4.2+ will open soon for independent testing (近期将开放外部 API 测试接口，支持 OpenAI 兼容协议，供外部研究者与工程团队直接在线实测 sSAM 长上下文推理表现).**  
+> This repository publishes our external English technical reports ([v0.4.2 Official RULER Report PDF](reports/sSAM_v0.4.2_Official_RULER_External_Report_EN.pdf) • [v0.2.1 Cross-Hardware Report PDF](reports/sSAM_Technical_Report_External_v0.2.1_EN.pdf)), sanitized raw JSON benchmark logs ([`results/raw/`](results/raw/) + [`results/manifest.json`](results/manifest.json) + [`scripts/verify_benchmark_tables.py`](scripts/verify_benchmark_tables.py)), and open-source evaluation harness scripts ([`harness/`](harness/)). Public v0.2.1 binary downloads have been retired, and proprietary core engine source code is not open-sourced here. Reach out at **[mtj5576@gmail.com](mailto:mtj5576@gmail.com)** or open an [evaluation access issue](.github/ISSUE_TEMPLATE/blackbox_eval_request.yml) to reserve early API testing access.
 
 ---
 
